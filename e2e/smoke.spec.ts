@@ -10,6 +10,11 @@ test("home page loads with the site navigation", async ({ page }) => {
   await expect(nav.getByRole("link", { name: "System Design" })).toBeVisible();
 });
 
+test("landing hero plays the scenario on its own", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByText("2 / 6")).toBeVisible({ timeout: 6000 });
+});
+
 test("unknown URLs return a real 404", async ({ request, page }) => {
   for (const path of ["/system-design/typo", "/nope", "/concepts/nope"]) {
     expect((await request.get(path)).status()).toBe(404);
@@ -86,4 +91,9 @@ test("mobile menu opens the site navigation @mobile", async ({ page }) => {
   await expect(
     page.getByRole("dialog").getByRole("link", { name: "Problems" }),
   ).toBeVisible();
+  await page
+    .getByRole("dialog")
+    .getByRole("button", { name: "Dark theme" })
+    .click();
+  await expect(page.locator("html")).toHaveClass(/dark/);
 });

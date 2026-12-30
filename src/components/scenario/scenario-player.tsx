@@ -43,8 +43,11 @@ export function ScenarioPlayer({
   loop?: boolean;
 }) {
   const [index, setIndex] = useState(0);
-  const [playing, setPlaying] = useState(autoPlay);
+  const [playRequested, setPlaying] = useState(autoPlay);
   const reduceMotion = useReducedMotion();
+  // Autoplay waits for an explicit Play when the reader prefers reduced motion.
+  const [userStarted, setUserStarted] = useState(false);
+  const playing = playRequested && (!reduceMotion || userStarted);
   const frame = frames[index];
   const isLast = index === frames.length - 1;
 
@@ -214,6 +217,7 @@ export function ScenarioPlayer({
             aria-label={playing ? "Pause" : "Play"}
             onClick={() => {
               if (!playing && isLast) setIndex(0);
+              setUserStarted(true);
               setPlaying(!playing);
             }}
           >

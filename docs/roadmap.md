@@ -76,7 +76,7 @@ Steps run in order. A step's scope can be split further if it turns out larger t
 | 26 | ☑ | `feat: generate OG images per page` | Each lesson, problem, and concept has a generated preview image |
 | 27 | ☑ | `feat: add analytics and Sentry` | Page views and errors reported in production only |
 | 28 | ☑ | `test: add Playwright smoke tests to CI` | Key pages load and core interactions pass in CI |
-| 29 | ☐ | `feat: build landing page with live scenario hero` | Landing page complete with live scenario |
+| 29 | ☑ | `feat: build landing page with live scenario hero` | Landing page complete with live scenario |
 | 30 | ☐ | Vercel deployment and domain | Production deploys on merge; previews on pull requests; domain live |
 
 Step 30 is mostly configuration in Vercel and the domain registrar by the owner, with guidance.

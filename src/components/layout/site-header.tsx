@@ -21,12 +21,20 @@ export function SiteHeader() {
         />
         <div className="ml-auto flex items-center gap-2">
           <SearchPalette />
-          <Button variant="ghost" size="icon-sm" asChild>
+          {/* Below md, bookmarks and the theme toggle move into the menu. */}
+          <Button
+            variant="ghost"
+            size="icon-sm"
+            asChild
+            className="hidden md:inline-flex"
+          >
             <Link href="/bookmarks" aria-label="Bookmarks" title="Bookmarks">
               <Bookmark aria-hidden="true" />
             </Link>
           </Button>
-          <ThemeToggle />
+          <div className="hidden md:block">
+            <ThemeToggle />
+          </div>
           <MobileNav />
         </div>
       </div>
