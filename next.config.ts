@@ -11,6 +11,12 @@ const nextConfig: NextConfig = {
   // navigate instantly. Partial prefetching only prefetches an app shell and
   // suits pages with request-time content, which this site doesn't have.
   partialPrefetching: false,
+  // The Coding hub lists every problem, so there's no separate index page.
+  async redirects() {
+    return [
+      { source: "/coding/problems", destination: "/coding", permanent: true },
+    ];
+  },
   turbopack: {
     rules: {
       "*.css": {
