@@ -1,0 +1,5 @@
+id: hashing
+title: Hashing
+summary: Trade memory for constant-time lookups by remembering what you've already seen.
+problems:
+  - two-sum

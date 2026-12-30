@@ -1,3 +1,6 @@
 title: Coding
-summary: LeetCode-style problems grouped by pattern, each solved three ways in C++ and Python with the complexity explained.
-patterns: []
+summary: LeetCode-style problems grouped by pattern, each solved from brute force to optimal in C++ and Python, with the complexity explained.
+patterns:
+  - hashing
+  - two-pointers
+  - sliding-window

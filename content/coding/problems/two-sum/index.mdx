@@ -1,0 +1,156 @@
+---
+id: two-sum
+type: coding-problem
+title: Two Sum
+summary: Find the two positions in an array whose values add up to a target, in one pass with a hash map.
+difficulty: easy
+pattern: hashing
+tags: [array, hash-map]
+leetcode:
+  number: 1
+  url: https://leetcode.com/problems/two-sum/
+approaches:
+  - id: brute-force
+    name: Check every pair
+    time: O(n²)
+    space: O(1)
+  - id: optimal
+    name: One-pass hash map
+    time: O(n)
+    space: O(n)
+related: [trapping-rain-water]
+status: draft
+authors: [akshay]
+updated: 2026-12-31
+---
+
+## Problem statement
+
+You get an array of integers `nums` and an integer `target`. Return the indices of the two different elements whose values add up to `target`.
+
+Every input has exactly one valid pair, and you can't use the same element twice. You can return the two indices in any order.
+
+## Examples
+
+**Example 1**
+
+- Input: `nums = [2, 7, 11, 15]`, `target = 9`
+- Output: `[0, 1]`
+- Why: `nums[0] + nums[1] = 2 + 7 = 9`.
+
+**Example 2**
+
+- Input: `nums = [3, 2, 4]`, `target = 6`
+- Output: `[1, 2]`
+- Why: `2 + 4 = 6`. Index 0 can't pair with itself to make `3 + 3`.
+
+**Example 3**
+
+- Input: `nums = [3, 3]`, `target = 6`
+- Output: `[0, 1]`
+- Why: equal values are fine as long as they sit at different indices.
+
+## Constraints
+
+- `2 ≤ nums.length ≤ 10⁴`
+- `-10⁹ ≤ nums[i] ≤ 10⁹`
+- `-10⁹ ≤ target ≤ 10⁹`
+- Exactly one valid answer exists.
+
+## How to approach it
+
+With at most 10⁴ elements, even an O(n²) scan (about 5 × 10⁷ pair checks) passes. The interviewer expects you to state it, then improve it.
+
+The key observation: for each number `x`, you aren't looking for _any_ pair. You're looking for one specific value, `target − x`. The question becomes "have I already seen `target − x`, and where?"
+
+<ThinkFirst
+  question="Which data structure answers “have I seen this value before, and at what index?” in constant time?"
+  hints={[
+    "Sorting would answer “does it exist” in O(log n), but it scrambles the original indices.",
+    "You need to map a value to the index where you saw it.",
+  ]}
+>
+
+A hash map from value to index. Walk the array once; for each element, look up its complement before storing the element itself.
+
+</ThinkFirst>
+
+## Brute force
+
+### Intuition
+
+Every answer is some pair `(i, j)` with `i < j`. Try them all and stop at the first pair that sums to `target`.
+
+### Algorithm
+
+1. For each index `i` from `0` to `n − 1`:
+2. For each index `j` from `i + 1` to `n − 1`:
+3. If `nums[i] + nums[j] == target`, return `[i, j]`.
+
+Starting `j` at `i + 1` skips pairing an element with itself and checking the same pair twice.
+
+### Code
+
+<Solution approach="brute-force" />
+
+### Complexity
+
+- **Time: O(n²).** The inner loop runs `n − 1`, then `n − 2`, …, then `0` times: `n(n − 1) / 2` checks in the worst case.
+- **Space: O(1).** Only two loop indices, whatever the input size.
+
+## Optimal
+
+### Intuition
+
+The inner loop of the brute force searches for one value, `target − nums[i]`. A hash map answers that in O(1) on average, so the second loop disappears.
+
+Store each number _after_ checking for its complement. That way an element can never pair with itself, and duplicates like `[3, 3]` still work: the first `3` is in the map when you reach the second.
+
+### Algorithm
+
+1. Create an empty map `seen` from value to index.
+2. For each index `i` with value `x`:
+   1. Let `complement = target − x`.
+   2. If `complement` is in `seen`, return `[seen[complement], i]`.
+   3. Otherwise store `seen[x] = i`.
+
+### Code
+
+<Solution approach="optimal" />
+
+### Complexity
+
+- **Time: O(n).** One pass, and each lookup and insert costs O(1) on average.
+- **Space: O(n).** In the worst case the answer is the last pair, and the map holds almost every element first.
+
+<Callout type="tip" title="Average, not worst case">
+
+Hash map operations are O(1) on average. Adversarial inputs can force collisions and degrade them, but interviewers accept O(n) here. Mention the caveat if you're asked about guarantees.
+
+</Callout>
+
+## Worked example
+
+`nums = [3, 2, 4]`, `target = 6`:
+
+| `i` | `x` | `complement` | `seen` before  | Action                            |
+| --- | --- | ------------ | -------------- | --------------------------------- |
+| 0   | 3   | 3            | `{}`           | Not found; store `3 → 0`          |
+| 1   | 2   | 4            | `{3: 0}`       | Not found; store `2 → 1`          |
+| 2   | 4   | 2            | `{3: 0, 2: 1}` | Found at index 1; return `[1, 2]` |
+
+Index 0 never matches itself: when `i = 0` checks for `3`, the map is still empty.
+
+## Edge cases & common mistakes
+
+- **Storing before checking.** If you insert `x` and then look up `target − x`, an element can pair with itself when `x` is exactly `target / 2`.
+- **Duplicates.** `[3, 3]` with `target = 6` must return `[0, 1]`. Checking first, then storing, handles it.
+- **Sorting to use two pointers.** Sorting loses the original indices. You'd have to sort `(value, index)` pairs, which costs O(n log n) and is slower than the hash map.
+- **Overflow.** With values up to 10⁹, `target − x` stays within a 32-bit `int`. Don't assume that for wider ranges.
+
+## Follow-up questions
+
+- **The array is sorted.** Use two pointers from both ends: O(n) time and O(1) space, no map needed.
+- **Return all pairs, not just one.** Keep a count per value instead of a single index, and watch out for counting pairs twice.
+- **Three numbers instead of two.** Sort, fix one element, and run the two-pointer search on the rest: O(n²).
+- **The data doesn't fit in memory.** Partition both values and complements by hash so matching pairs land in the same partition, then solve each partition separately.

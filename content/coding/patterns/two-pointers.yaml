@@ -1,0 +1,5 @@
+id: two-pointers
+title: Two pointers
+summary: Move two indices toward each other or in step to avoid nested loops over sorted or bounded data.
+problems:
+  - trapping-rain-water

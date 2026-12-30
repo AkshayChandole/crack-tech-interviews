@@ -1,0 +1,5 @@
+id: sliding-window
+title: Sliding window
+summary: Keep a window over a contiguous range and slide it forward instead of re-scanning from scratch.
+problems:
+  - longest-substring-without-repeating-characters
