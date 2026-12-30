@@ -19,6 +19,19 @@ Open [http://localhost:3000](http://localhost:3000).
 
 In development, [http://localhost:3000/dev/tokens](http://localhost:3000/dev/tokens) previews the design tokens (colors, typography, diagram palette) in both themes. Design tokens live in `src/styles/tokens.css`.
 
+## Environment variables
+
+All optional; see [`.env.example`](.env.example).
+
+| Variable                                | Purpose                                                                |
+| --------------------------------------- | ---------------------------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL`                  | Absolute URL for canonical links, the sitemap, and social cards        |
+| `SHOW_DRAFTS`                           | `true` shows drafts and in-review content (use on preview deployments) |
+| `NEXT_PUBLIC_PLAUSIBLE_DOMAIN`          | Enables Plausible analytics (cookieless) for this domain               |
+| `NEXT_PUBLIC_SENTRY_DSN` / `SENTRY_DSN` | Enables Sentry error monitoring in the browser / on the server         |
+
+Without the analytics and Sentry variables, neither is loaded.
+
 ## Scripts
 
 | Command             | Description                                                          |

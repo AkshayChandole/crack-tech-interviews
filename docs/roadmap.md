@@ -74,7 +74,7 @@ Steps run in order. A step's scope can be split further if it turns out larger t
 |---|---|---|---|
 | 25 | ☑ | `feat: add SEO metadata, sitemap and structured data` | Metadata, sitemap, robots, and structured data on all page types |
 | 26 | ☑ | `feat: generate OG images per page` | Each lesson, problem, and concept has a generated preview image |
-| 27 | ☐ | `feat: add analytics and Sentry` | Page views and errors reported in production only |
+| 27 | ☑ | `feat: add analytics and Sentry` | Page views and errors reported in production only |
 | 28 | ☐ | `test: add Playwright smoke tests to CI` | Key pages load and core interactions pass in CI |
 | 29 | ☐ | `feat: build landing page with live scenario hero` | Landing page complete with live scenario |
 | 30 | ☐ | Vercel deployment and domain | Production deploys on merge; previews on pull requests; domain live |
