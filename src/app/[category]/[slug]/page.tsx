@@ -7,6 +7,10 @@ import {
 } from "@/components/content-page/content-layout";
 import { ItemHeader } from "@/components/content-page/item-header";
 import { ItemPager } from "@/components/content-page/item-pager";
+import {
+  Prerequisites,
+  RelatedContent,
+} from "@/components/content-page/related-items";
 import { LessonSidebar } from "@/components/lesson/lesson-sidebar";
 import {
   MobileTableOfContents,
@@ -99,9 +103,17 @@ export default async function LessonPage({
 
       <MobileTableOfContents items={toc} />
 
+      <Prerequisites items={content.getItems(lesson.prerequisites)} />
+
       <div className={proseClassName}>
         <MDXContent code={lesson.body} components={mdxComponents} />
       </div>
+
+      <RelatedContent
+        related={content.getItems(lesson.related)}
+        referencedBy={content.getBacklinks(lesson.id)}
+        concepts={lesson.concepts.flatMap((id) => content.getConcept(id) ?? [])}
+      />
 
       <ItemPager
         label="Previous and next lessons"

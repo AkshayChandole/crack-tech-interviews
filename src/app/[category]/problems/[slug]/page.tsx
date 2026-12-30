@@ -8,6 +8,10 @@ import {
 import { ItemHeader } from "@/components/content-page/item-header";
 import { ItemPager } from "@/components/content-page/item-pager";
 import {
+  Prerequisites,
+  RelatedContent,
+} from "@/components/content-page/related-items";
+import {
   MobileTableOfContents,
   TableOfContents,
 } from "@/components/lesson/table-of-contents";
@@ -112,9 +116,19 @@ export default async function ProblemPage({
 
       <MobileTableOfContents items={timeline} />
 
+      <Prerequisites items={content.getItems(problem.prerequisites)} />
+
       <div className={proseClassName}>
         <MDXContent code={problem.body} components={mdxComponents} />
       </div>
+
+      <RelatedContent
+        related={content.getItems(problem.related)}
+        referencedBy={content.getBacklinks(problem.id)}
+        concepts={problem.concepts.flatMap(
+          (id) => content.getConcept(id) ?? [],
+        )}
+      />
 
       <ItemPager
         label="Previous and next problems"

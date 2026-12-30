@@ -1,0 +1,9 @@
+---
+id: replication-lag
+term: Replication lag
+aliases: [follower lag]
+definition: The delay between a write being applied on the leader and becoming visible on a follower, during which reads from that follower return stale data.
+lesson: replication
+---
+
+Lag is usually milliseconds but can grow to seconds or minutes under load or network trouble. Patterns like read-your-writes (route a user's reads to the leader right after they write) hide it from the user who made the change.

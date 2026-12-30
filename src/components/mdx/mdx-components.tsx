@@ -4,6 +4,7 @@ import { ThinkFirst } from "@/components/problem/think-first";
 
 import { Callout } from "./callout";
 import { CodeBlock } from "./code-block";
+import { Concept } from "./concept";
 import { LevelComparison, Senior, Staff } from "./level-comparison";
 import { Table } from "./table";
 import { Takeaways } from "./takeaways";
@@ -12,6 +13,7 @@ import { Takeaways } from "./takeaways";
 // isn't listed here fails the page render, and therefore the build.
 export const mdxComponents: MDXComponents = {
   Callout,
+  Concept,
   Takeaways,
   ThinkFirst,
   LevelComparison,

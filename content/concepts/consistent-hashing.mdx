@@ -1,0 +1,8 @@
+---
+id: consistent-hashing
+term: Consistent hashing
+aliases: [hash ring]
+definition: A hashing scheme that places keys and nodes on the same ring, so adding or removing a node only remaps a small fraction of keys.
+---
+
+With plain modulo hashing (`hash(key) % N`), changing the number of nodes remaps almost every key. Consistent hashing maps both keys and nodes onto a ring and assigns each key to the next node clockwise, so a node change only moves the keys in one arc. Virtual nodes (many points per physical node) smooth out uneven load.
