@@ -10,6 +10,7 @@ import {
   moduleSchema,
   pathSchema,
   problemFrontmatter,
+  scenarioSchema,
 } from "./src/lib/content/schema";
 import { validateContent } from "./src/lib/content/validate";
 
@@ -81,6 +82,12 @@ const diagrams = defineCollection({
   schema: diagramMeta.extend({ light: s.file(), dark: s.file() }),
 });
 
+const scenarios = defineCollection({
+  name: "Scenario",
+  pattern: "scenarios/*.yaml",
+  schema: scenarioSchema,
+});
+
 export default defineConfig({
   root: "content",
   output: {
@@ -98,6 +105,7 @@ export default defineConfig({
     modules,
     categories,
     diagrams,
+    scenarios,
   },
   // Validation errors fail the build instead of only being logged.
   strict: true,

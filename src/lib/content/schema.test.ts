@@ -7,6 +7,7 @@ import {
   moduleSchema,
   pathSchema,
   problemFrontmatter,
+  scenarioSchema,
 } from "@/lib/content/schema";
 
 const validLesson = {
@@ -231,5 +232,48 @@ describe("categorySchema", () => {
     expect(
       issuePaths(categorySchema, { ...validCategory, id: "dsa" }),
     ).toContain("id");
+  });
+});
+
+describe("scenarioSchema", () => {
+  const validScenario = {
+    id: "lb",
+    title: "Load balancer",
+    nodes: [
+      { id: "client", label: "Client", type: "client", at: [0, 0] },
+      { id: "lb", label: "LB", type: "service", at: [1, 0] },
+    ],
+    edges: [["client", "lb"]],
+    steps: [
+      { action: "request", from: "client", to: "lb", narration: "Send" },
+      { action: "fail", node: "lb", narration: "LB fails" },
+    ],
+  };
+
+  it("accepts a valid scenario", () => {
+    expect(scenarioSchema.safeParse(validScenario).success).toBe(true);
+  });
+
+  it.each([
+    ["an unknown action", { action: "explode", node: "lb", narration: "x" }],
+    [
+      "a traffic step without `to`",
+      { action: "request", from: "client", narration: "x" },
+    ],
+    ["a node step with `from`", { action: "fail", from: "lb", narration: "x" }],
+  ])("rejects %s", (_, step) => {
+    expect(
+      scenarioSchema.safeParse({ ...validScenario, steps: [step] }).success,
+    ).toBe(false);
+  });
+
+  it("rejects an unknown node type and off-grid positions", () => {
+    const nodes = [
+      { id: "client", label: "Client", type: "browser", at: [0, 0] },
+      { id: "lb", label: "LB", type: "service", at: [9, 0] },
+    ];
+    expect(issuePaths(scenarioSchema, { ...validScenario, nodes })).toEqual(
+      expect.arrayContaining(["nodes.0.type", "nodes.1.at.0"]),
+    );
   });
 });

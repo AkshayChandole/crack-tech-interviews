@@ -1,3 +1,5 @@
+import { type Scenario, validateScenario } from "@/lib/scenarios/engine";
+
 // Cross-content checks that a per-file schema can't express: references must
 // resolve, ids must be unique, prerequisites must not form cycles, published
 // content must be reviewed, and problems must follow the required structure.
@@ -26,6 +28,7 @@ export interface ContentData {
   paths: { id: string; groups: { items: string[] }[] }[];
   modules: { id: string; category: string; items: string[] }[];
   categories: { id: string; modules: string[]; problems: string[] }[];
+  scenarios: Scenario[];
 }
 
 // Top-level (h2) headings every problem must have, in this order.
@@ -223,6 +226,14 @@ export function validateContent(data: ContentData): string[] {
         }
       }
     }
+  }
+
+  checkUnique(
+    "scenario",
+    data.scenarios.map((scenario) => scenario.id),
+  );
+  for (const scenario of data.scenarios) {
+    errors.push(...validateScenario(scenario));
   }
 
   errors.push(...findPrerequisiteCycles(items));

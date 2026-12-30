@@ -115,3 +115,58 @@ export const diagramMeta = s
     caption: s.string().max(300).optional(),
   })
   .strict();
+
+// Animated scenarios (content/scenarios/<id>.yaml): authors describe nodes on a
+// grid and a list of steps; src/lib/scenarios/engine.ts compiles them to frames.
+export const scenarioNodeTypes = [
+  "client",
+  "service",
+  "database",
+  "cache",
+  "queue",
+  "external",
+] as const;
+
+const gridCoordinate = s.number().int().min(0).max(7);
+const narration = s.string().min(1).max(280);
+
+const scenarioStep = s.discriminatedUnion("action", [
+  // A request or response travels along an edge.
+  s
+    .object({
+      action: s.enum(["request", "response"]),
+      from: slug,
+      to: slug,
+      narration,
+    })
+    .strict(),
+  // A node fails, recovers, or is highlighted without traffic.
+  s
+    .object({
+      action: s.enum(["fail", "recover", "highlight"]),
+      node: slug,
+      narration,
+    })
+    .strict(),
+]);
+
+export const scenarioSchema = s
+  .object({
+    id: slug,
+    title,
+    nodes: s
+      .array(
+        s
+          .object({
+            id: slug,
+            label: s.string().min(1).max(40),
+            type: s.enum(scenarioNodeTypes),
+            at: s.tuple([gridCoordinate, gridCoordinate]),
+          })
+          .strict(),
+      )
+      .min(2),
+    edges: s.array(s.tuple([slug, slug])).min(1),
+    steps: s.array(scenarioStep).min(1),
+  })
+  .strict();

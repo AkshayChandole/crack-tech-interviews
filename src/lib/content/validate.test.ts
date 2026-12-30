@@ -49,6 +49,20 @@ function validData(): ContentData {
     categories: [
       { id: "system-design", modules: ["data"], problems: ["url-shortener"] },
     ],
+    scenarios: [
+      {
+        id: "lb",
+        title: "LB",
+        nodes: [
+          { id: "client", label: "Client", type: "client", at: [0, 0] },
+          { id: "lb", label: "LB", type: "service", at: [1, 0] },
+        ],
+        edges: [["client", "lb"]],
+        steps: [
+          { action: "request", from: "client", to: "lb", narration: "x" },
+        ],
+      },
+    ],
   };
 }
 
@@ -174,6 +188,14 @@ describe("validateContent", () => {
         'problem "url-shortener": not listed in the problems of category "system-design"',
       );
     });
+  });
+
+  it("includes scenario errors", () => {
+    const data = validData();
+    data.scenarios[0].edges = [];
+    expect(validateContent(data)).toContain(
+      'scenario "lb" step 1: no edge between "client" and "lb"',
+    );
   });
 
   describe("prerequisite cycles", () => {
