@@ -50,7 +50,7 @@ Steps run in order. A step's scope can be split further if it turns out larger t
 | 15 | ☑ | `feat: add problem page with interview timeline and think-first mode` | Sample problem renders with timeline rail, senior vs. staff comparison, and think-first prompts |
 | 16 | ☑ | `feat: add System Design hub and problems index with filters` | Hub shows modules; problems filter by difficulty and focus area |
 | 17 | ☑ | `feat: add concept hover cards, glossary and backlinks` | Hover cards work by mouse, keyboard, and touch |
-| 18 | ☐ | `feat: add paths index and path pages` | Sample path renders with grouped items |
+| 18 | ☑ | `feat: add paths index and path pages` | Sample path renders with grouped items |
 
 ## M3 · Diagrams
 
