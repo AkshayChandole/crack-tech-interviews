@@ -17,6 +17,7 @@ import {
 } from "@/components/lesson/table-of-contents";
 import { flattenToc } from "@/components/lesson/toc";
 import { mdxComponents } from "@/components/mdx/mdx-components";
+import { PageFeedback } from "@/features/feedback/page-feedback";
 import { ProgressActions } from "@/features/progress/components";
 import { MDXContent } from "@/components/mdx/mdx-content";
 import { ProblemSidebar } from "@/components/problem/problem-sidebar";
@@ -132,6 +133,12 @@ export default async function ProblemPage({
         concepts={problem.concepts.flatMap(
           (id) => content.getConcept(id) ?? [],
         )}
+      />
+
+      <PageFeedback
+        id={problem.id}
+        title={problem.title}
+        path={problemHref(problem)}
       />
 
       <ItemPager

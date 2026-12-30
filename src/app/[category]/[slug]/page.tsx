@@ -18,6 +18,7 @@ import {
 } from "@/components/lesson/table-of-contents";
 import { flattenToc } from "@/components/lesson/toc";
 import { mdxComponents } from "@/components/mdx/mdx-components";
+import { PageFeedback } from "@/features/feedback/page-feedback";
 import { ProgressActions } from "@/features/progress/components";
 import { MDXContent } from "@/components/mdx/mdx-content";
 import {
@@ -116,6 +117,12 @@ export default async function LessonPage({
         related={content.getItems(lesson.related)}
         referencedBy={content.getBacklinks(lesson.id)}
         concepts={lesson.concepts.flatMap((id) => content.getConcept(id) ?? [])}
+      />
+
+      <PageFeedback
+        id={lesson.id}
+        title={lesson.title}
+        path={lessonHref(lesson)}
       />
 
       <ItemPager
