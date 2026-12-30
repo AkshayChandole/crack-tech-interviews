@@ -6,6 +6,7 @@ import { ArrowRight, BookOpen, Route } from "lucide-react";
 import { ProblemCard } from "@/components/problem/problem-card";
 import { CompletedCount } from "@/features/progress/components";
 import {
+  categoryHref,
   content,
   countLabel,
   lessonHref,
@@ -13,6 +14,7 @@ import {
   problemsHref,
 } from "@/lib/content";
 import { toProblemSummary } from "@/lib/content/summaries";
+import { pageMetadata } from "@/lib/seo/metadata";
 
 export function generateStaticParams() {
   return content.getCategories().map((category) => ({ category: category.id }));
@@ -23,7 +25,11 @@ export async function generateMetadata({
 }: PageProps<"/[category]">): Promise<Metadata> {
   const category = content.getCategory((await params).category);
   if (!category) return { title: "Page not found" };
-  return { title: category.title, description: category.summary };
+  return pageMetadata({
+    title: category.title,
+    description: category.summary,
+    path: categoryHref(category.id),
+  });
 }
 
 export default async function CategoryPage({

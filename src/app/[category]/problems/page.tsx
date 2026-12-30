@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { ProblemsBrowser } from "@/components/problem/problems-browser";
-import { content } from "@/lib/content";
+import { content, problemsHref } from "@/lib/content";
 import { toProblemSummary } from "@/lib/content/summaries";
+import { pageMetadata } from "@/lib/seo/metadata";
 
 export function generateStaticParams() {
   return content.getCategories().map((category) => ({ category: category.id }));
@@ -14,10 +15,11 @@ export async function generateMetadata({
 }: PageProps<"/[category]/problems">): Promise<Metadata> {
   const category = content.getCategory((await params).category);
   if (!category) return { title: "Page not found" };
-  return {
+  return pageMetadata({
     title: `${category.title} problems`,
     description: `Real ${category.title.toLowerCase()} interview problems, solved step by step with senior and staff-level depth.`,
-  };
+    path: problemsHref(category.id),
+  });
 }
 
 export default async function ProblemsPage({

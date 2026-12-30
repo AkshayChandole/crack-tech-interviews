@@ -18,6 +18,7 @@ import {
 import { flattenToc } from "@/components/lesson/toc";
 import { mdxComponents } from "@/components/mdx/mdx-components";
 import { PageFeedback } from "@/features/feedback/page-feedback";
+import { JsonLd } from "@/components/seo/json-ld";
 import { ProgressActions } from "@/features/progress/components";
 import { MDXContent } from "@/components/mdx/mdx-content";
 import { ProblemSidebar } from "@/components/problem/problem-sidebar";
@@ -31,6 +32,9 @@ import {
   seniorityLabel,
 } from "@/lib/content";
 import { sectionTimeLabel } from "@/lib/content/problem-timeline";
+import { articleJsonLd, breadcrumbJsonLd } from "@/lib/seo/json-ld";
+import { pageMetadata } from "@/lib/seo/metadata";
+import { siteConfig } from "@/lib/site";
 
 export function generateStaticParams() {
   const params = content.getCategories().flatMap((category) =>
@@ -57,7 +61,13 @@ export async function generateMetadata({
 }: PageProps<"/[category]/problems/[slug]">): Promise<Metadata> {
   const problem = await getProblemFromParams(params);
   if (!problem) return { title: "Page not found" };
-  return { title: problem.title, description: problem.summary };
+  return pageMetadata({
+    title: problem.title,
+    description: problem.summary,
+    path: problemHref(problem),
+    type: "article",
+    modifiedTime: problem.updated,
+  });
 }
 
 export default async function ProblemPage({
@@ -118,6 +128,29 @@ export default async function ProblemPage({
           <ThinkFirstToggle />
         </div>
       </ItemHeader>
+
+      <JsonLd
+        data={[
+          articleJsonLd(
+            { ...problem, url: `${siteConfig.url}${problemHref(problem)}` },
+            siteConfig.name,
+          ),
+          breadcrumbJsonLd([
+            {
+              name: category?.title ?? problem.category,
+              url: `${siteConfig.url}${categoryHref(problem.category)}`,
+            },
+            {
+              name: "Problems",
+              url: `${siteConfig.url}${problemsHref(problem.category)}`,
+            },
+            {
+              name: problem.title,
+              url: `${siteConfig.url}${problemHref(problem)}`,
+            },
+          ]),
+        ]}
+      />
 
       <MobileTableOfContents items={timeline} />
 

@@ -19,6 +19,7 @@ import {
 import { flattenToc } from "@/components/lesson/toc";
 import { mdxComponents } from "@/components/mdx/mdx-components";
 import { PageFeedback } from "@/features/feedback/page-feedback";
+import { JsonLd } from "@/components/seo/json-ld";
 import { ProgressActions } from "@/features/progress/components";
 import { MDXContent } from "@/components/mdx/mdx-content";
 import {
@@ -30,6 +31,9 @@ import {
   readingTimeLabel,
   seniorityLabel,
 } from "@/lib/content";
+import { articleJsonLd, breadcrumbJsonLd } from "@/lib/seo/json-ld";
+import { pageMetadata } from "@/lib/seo/metadata";
+import { siteConfig } from "@/lib/site";
 
 export function generateStaticParams() {
   const params = content.getCategories().flatMap((category) =>
@@ -57,7 +61,13 @@ export async function generateMetadata({
 }: PageProps<"/[category]/[slug]">): Promise<Metadata> {
   const lesson = await getLessonFromParams(params);
   if (!lesson) return { title: "Page not found" };
-  return { title: lesson.title, description: lesson.summary };
+  return pageMetadata({
+    title: lesson.title,
+    description: lesson.summary,
+    path: lessonHref(lesson),
+    type: "article",
+    modifiedTime: lesson.updated,
+  });
 }
 
 export default async function LessonPage({
@@ -104,6 +114,25 @@ export default async function LessonPage({
       >
         <ProgressActions id={lesson.id} />
       </ItemHeader>
+
+      <JsonLd
+        data={[
+          articleJsonLd(
+            { ...lesson, url: `${siteConfig.url}${lessonHref(lesson)}` },
+            siteConfig.name,
+          ),
+          breadcrumbJsonLd([
+            {
+              name: category?.title ?? lesson.category,
+              url: `${siteConfig.url}${categoryHref(lesson.category)}`,
+            },
+            {
+              name: lesson.title,
+              url: `${siteConfig.url}${lessonHref(lesson)}`,
+            },
+          ]),
+        ]}
+      />
 
       <MobileTableOfContents items={toc} />
 

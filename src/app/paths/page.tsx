@@ -3,12 +3,14 @@ import Link from "next/link";
 import { Route } from "lucide-react";
 
 import { content, countLabel, pathHref } from "@/lib/content";
+import { pageMetadata } from "@/lib/seo/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Paths",
   description:
     "Curated study paths through lessons and problems, ordered for a specific interview goal.",
-};
+  path: "/paths",
+});
 
 export default function PathsPage() {
   const paths = content

@@ -7,8 +7,10 @@ import {
   content,
   difficultyLabel,
   itemHref,
+  pathHref,
   readingTimeLabel,
 } from "@/lib/content";
+import { pageMetadata } from "@/lib/seo/metadata";
 
 export function generateStaticParams() {
   const params = content.getPaths().map((path) => ({ id: path.id }));
@@ -21,10 +23,11 @@ export async function generateMetadata({
 }: PageProps<"/paths/[id]">): Promise<Metadata> {
   const resolved = content.getPath((await params).id);
   if (!resolved) return { title: "Page not found" };
-  return {
+  return pageMetadata({
     title: resolved.path.title,
     description: resolved.path.description,
-  };
+    path: pathHref(resolved.path.id),
+  });
 }
 
 export default async function PathPage({ params }: PageProps<"/paths/[id]">) {

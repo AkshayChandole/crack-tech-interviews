@@ -6,7 +6,8 @@ import { ArrowRight } from "lucide-react";
 import { proseClassName } from "@/components/content-page/content-layout";
 import { mdxComponents } from "@/components/mdx/mdx-components";
 import { MDXContent } from "@/components/mdx/mdx-content";
-import { content, itemHref, lessonHref } from "@/lib/content";
+import { conceptHref, content, itemHref, lessonHref } from "@/lib/content";
+import { pageMetadata } from "@/lib/seo/metadata";
 
 export function generateStaticParams() {
   const params = content.getConcepts().map((concept) => ({ id: concept.id }));
@@ -19,7 +20,11 @@ export async function generateMetadata({
 }: PageProps<"/concepts/[id]">): Promise<Metadata> {
   const concept = content.getConcept((await params).id);
   if (!concept) return { title: "Page not found" };
-  return { title: concept.term, description: concept.definition };
+  return pageMetadata({
+    title: concept.term,
+    description: concept.definition,
+    path: conceptHref(concept.id),
+  });
 }
 
 export default async function ConceptPage({

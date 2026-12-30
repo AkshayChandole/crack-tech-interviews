@@ -1,6 +1,18 @@
 import { categoryHref, problemsHref } from "@/lib/content/urls";
 
+// Absolute site URL for canonical links, the sitemap, and social cards. Set
+// NEXT_PUBLIC_SITE_URL in production; Vercel's production URL is the
+// fallback, then localhost for development.
+function resolveSiteUrl() {
+  if (process.env.NEXT_PUBLIC_SITE_URL) return process.env.NEXT_PUBLIC_SITE_URL;
+  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) {
+    return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
+  }
+  return "http://localhost:3000";
+}
+
 export const siteConfig = {
+  url: resolveSiteUrl().replace(/\/$/, ""),
   name: "CrackTechInterviews",
   description:
     "Deep, visual system design interview preparation for senior and staff engineers.",

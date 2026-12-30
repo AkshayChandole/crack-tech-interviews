@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { conceptHref, content } from "@/lib/content";
+import { pageMetadata } from "@/lib/seo/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Concepts",
   description:
     "A glossary of system design concepts, each with a short definition and links to the lessons that cover it.",
-};
+  path: "/concepts",
+});
 
 export default function ConceptsPage() {
   const concepts = content.getConcepts();
