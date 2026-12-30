@@ -47,39 +47,39 @@ Steps run in order. A step's scope can be split further if it turns out larger t
 | 12 | ☑ | `feat: add module sidebar and prev/next navigation` | Sidebar tree and prev/next follow module order; mobile drawer |
 | 13 | ☑ | `feat: add scroll-aware TOC and reading progress bar` | TOC highlights the current section |
 | 14 | ☑ | `feat: add MDX components (callouts, takeaways, comparisons, code blocks)` | All components render in a sample lesson |
-| 15 | ☐ | `feat: add problem page with interview timeline and think-first mode` | Sample problem renders with timeline rail, senior vs. staff comparison, and think-first prompts |
-| 16 | ☐ | `feat: add System Design hub and problems index with filters` | Hub shows modules; problems filter by difficulty and focus area |
-| 17 | ☐ | `feat: add concept hover cards, glossary and backlinks` | Hover cards work by mouse, keyboard, and touch |
-| 18 | ☐ | `feat: add paths index and path pages` | Sample path renders with grouped items |
+| 15 | ☑ | `feat: add problem page with interview timeline and think-first mode` | Sample problem renders with timeline rail, senior vs. staff comparison, and think-first prompts |
+| 16 | ☑ | `feat: add System Design hub and problems index with filters` | Hub shows modules; problems filter by difficulty and focus area |
+| 17 | ☑ | `feat: add concept hover cards, glossary and backlinks` | Hover cards work by mouse, keyboard, and touch |
+| 18 | ☑ | `feat: add paths index and path pages` | Sample path renders with grouped items |
 
 ## M3 · Diagrams
 
 | # | Status | Pull request | Done when |
 |---|---|---|---|
-| 19 | ☐ | `feat: add diagram registry with zoomable lightbox` | `<Diagram>` renders light/dark SVG; lightbox supports pan, zoom, and keyboard |
-| 20 | ☐ | `feat(scenarios): add scenario schema and timeline engine with tests` | Engine compiles sample scenarios into frames; unit tested |
-| 21 | ☐ | `feat(scenarios): add SVG renderer and player controls` | Load balancer scenario plays, pauses, steps; reduced-motion fallback |
+| 19 | ☑ | `feat: add diagram registry with zoomable lightbox` | `<Diagram>` renders light/dark SVG; lightbox supports pan, zoom, and keyboard |
+| 20 | ☑ | `feat(scenarios): add scenario schema and timeline engine with tests` | Engine compiles sample scenarios into frames; unit tested |
+| 21 | ☑ | `feat(scenarios): add SVG renderer and player controls` | Load balancer scenario plays, pauses, steps; reduced-motion fallback |
 
 ## M4 · Engagement
 
 | # | Status | Pull request | Done when |
 |---|---|---|---|
-| 22 | ☐ | `feat: add local progress tracking and bookmarks` | Mark complete and bookmark persist across reloads and sync across tabs |
-| 23 | ☐ | `feat: add search index and ⌘K palette` | Search finds lessons, problems, and concepts, including aliases |
-| 24 | ☐ | `feat: add page feedback and report-issue link` | Feedback recorded; issue link pre-fills page details |
+| 22 | ☑ | `feat: add local progress tracking and bookmarks` | Mark complete and bookmark persist across reloads and sync across tabs |
+| 23 | ☑ | `feat: add search index and ⌘K palette` | Search finds lessons, problems, and concepts, including aliases |
+| 24 | ☑ | `feat: add page feedback and report-issue link` | Feedback recorded; issue link pre-fills page details |
 
 ## M5 · Production readiness
 
 | # | Status | Pull request | Done when |
 |---|---|---|---|
-| 25 | ☐ | `feat: add SEO metadata, sitemap and structured data` | Metadata, sitemap, robots, and structured data on all page types |
-| 26 | ☐ | `feat: generate OG images per page` | Each lesson, problem, and concept has a generated preview image |
-| 27 | ☐ | `feat: add analytics and Sentry` | Page views and errors reported in production only |
-| 28 | ☐ | `test: add Playwright smoke tests to CI` | Key pages load and core interactions pass in CI |
-| 29 | ☐ | `feat: build landing page with live scenario hero` | Landing page complete with live scenario |
-| 30 | ☐ | Vercel deployment and domain | Production deploys on merge; previews on pull requests; domain live |
+| 25 | ☑ | `feat: add SEO metadata, sitemap and structured data` | Metadata, sitemap, robots, and structured data on all page types |
+| 26 | ☑ | `feat: generate OG images per page` | Each lesson, problem, and concept has a generated preview image |
+| 27 | ☑ | `feat: add analytics and Sentry` | Page views and errors reported in production only |
+| 28 | ☑ | `test: add Playwright smoke tests to CI` | Key pages load and core interactions pass in CI |
+| 29 | ☑ | `feat: build landing page with live scenario hero` | Landing page complete with live scenario |
+| 30 | ◐ | Vercel deployment and domain | Production deploys on merge; previews on pull requests; domain live |
 
-Step 30 is mostly configuration in Vercel and the domain registrar by the owner, with guidance.
+Step 30 is mostly configuration in Vercel and the domain registrar by the owner. The code is ready and [deployment.md](deployment.md) has the step-by-step guide; the step completes when production is live.
 
 ---
 
@@ -98,7 +98,7 @@ Runs in parallel from M2 onward, once lessons can be rendered.
 | Task | When |
 |---|---|
 | Protect `main` (pull request required) | ☑ Done |
-| Require CI checks to pass before merge | After step 3 |
+| Require CI checks to pass before merge | ☑ Done |
 | Create Vercel project and connect the repo | Before step 30 (can be done earlier for previews) |
 | Set `SHOW_DRAFTS=true` for the Vercel Preview environment, so drafts can be reviewed on preview deployments | With the Vercel project |
 | Choose and register a domain | Before step 30 |

@@ -1,8 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { Menu } from "lucide-react";
+import Link from "next/link";
+import { Bookmark, Menu } from "lucide-react";
 
+import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -39,6 +41,20 @@ export function MobileNav() {
           className="flex flex-col gap-1 px-2"
           onNavigate={() => setOpen(false)}
         />
+        <div className="mt-2 flex flex-col gap-4 border-t px-4 pt-4">
+          <Link
+            href="/bookmarks"
+            onClick={() => setOpen(false)}
+            className="flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+          >
+            <Bookmark aria-hidden="true" className="size-4" />
+            Bookmarks
+          </Link>
+          <div className="flex items-center justify-between text-sm">
+            <span className="text-muted-foreground">Theme</span>
+            <ThemeToggle />
+          </div>
+        </div>
       </SheetContent>
     </Sheet>
   );

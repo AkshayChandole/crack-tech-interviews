@@ -44,8 +44,18 @@ Clients reach stateless app servers behind a load balancer. Writes generate a co
 
 ## Deep dives
 
+<ThinkFirst
+  question="Before reading on: how would you generate short codes so they never collide, even across many app servers?"
+  hints={[
+    "Compare deriving the code from the URL (hashing) with assigning it from a counter.",
+    "A single counter is simple but becomes a bottleneck. How could each server get its own range?",
+  ]}
+>
+
 - **Code generation:** a counter encoded in base62 versus hashing the URL; trade-offs in collisions and predictability.
 - **Caching:** most traffic hits a small set of hot links, so a read-through cache absorbs the bulk of redirects.
+
+</ThinkFirst>
 
 ## Bottlenecks & failure modes
 
@@ -57,7 +67,18 @@ Hot links can overload a single cache shard; a central counter becomes a write b
 
 ## Senior vs. staff: what a staff-level answer adds
 
-A staff-level answer covers abuse prevention, multi-region writes and code-space partitioning, and how the design evolves as analytics becomes a product.
+<LevelComparison>
+<Senior>
+
+Clear requirements and estimates, a working design with a cache in front of the database, and a sound code-generation scheme with its collision story.
+
+</Senior>
+<Staff>
+
+Abuse prevention (malicious links, rate limits), multi-region writes with partitioned code ranges, and how the system evolves when analytics becomes a product of its own.
+
+</Staff>
+</LevelComparison>
 
 ## Follow-up questions
 
@@ -65,4 +86,9 @@ How would you support link analytics in near real time? How do you prevent malic
 
 ## 45-minute interview timeline
 
-- 0–5 min: requirements · 5–10 min: estimates and API · 10–25 min: high-level design · 25–40 min: deep dives · 40–45 min: trade-offs and wrap-up
+- 0–7 min: problem statement and requirements
+- 7–16 min: estimates, API, and data model
+- 16–25 min: high-level design
+- 25–36 min: deep dives
+- 36–43 min: bottlenecks, failure modes, and trade-offs
+- 43–45 min: follow-up questions

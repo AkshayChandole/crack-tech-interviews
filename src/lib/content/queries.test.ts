@@ -118,6 +118,15 @@ function source(): ContentSource {
         items: ["load-balancing"],
       },
     ],
+    scenarios: [],
+    diagrams: [
+      {
+        id: "lb",
+        alt: "A load balancer in front of servers.",
+        light: "/static/light.svg",
+        dark: "/static/dark.svg",
+      },
+    ],
     categories: [
       {
         id: "system-design",
@@ -208,6 +217,11 @@ describe("draft visibility", () => {
 });
 
 describe("lookups", () => {
+  it("finds a diagram by id", () => {
+    expect(production.getDiagram("lb")?.alt).toContain("load balancer");
+    expect(production.getDiagram("missing")).toBeUndefined();
+  });
+
   it("finds a module by id", () => {
     expect(production.getModule("data")?.title).toBe("Data");
     expect(production.getModule("missing")).toBeUndefined();
@@ -266,6 +280,21 @@ describe("getLessonNeighbors", () => {
       previous: undefined,
       next: undefined,
     });
+  });
+});
+
+describe("getProblemNeighbors", () => {
+  it("follows the category's problem order and skips hidden problems", () => {
+    expect(
+      production.getProblemNeighbors("system-design", "url-shortener").next?.id,
+    ).toBe("chat");
+    expect(
+      development.getProblemNeighbors("system-design", "url-shortener").next
+        ?.id,
+    ).toBe("draft-problem");
+    expect(
+      production.getProblemNeighbors("system-design", "chat").previous?.id,
+    ).toBe("url-shortener");
   });
 });
 

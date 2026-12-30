@@ -36,6 +36,11 @@ function TocList({
               )}
             >
               {item.title}
+              {item.note && (
+                <span className="block text-xs text-muted-foreground">
+                  {item.note}
+                </span>
+              )}
             </a>
           </li>
         );
@@ -45,7 +50,13 @@ function TocList({
 }
 
 // Right-hand column on wide screens.
-export function TableOfContents({ items }: { items: TocItem[] }) {
+export function TableOfContents({
+  items,
+  heading = "On this page",
+}: {
+  items: TocItem[];
+  heading?: string;
+}) {
   const activeId = useActiveHeading(items.map((item) => item.id));
   if (items.length === 0) return null;
   return (
@@ -54,7 +65,7 @@ export function TableOfContents({ items }: { items: TocItem[] }) {
         id="toc-heading"
         className="text-xs font-medium tracking-wide text-muted-foreground uppercase"
       >
-        On this page
+        {heading}
       </h2>
       <TocList items={items} activeId={activeId} />
     </nav>

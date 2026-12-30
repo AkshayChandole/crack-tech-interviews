@@ -9,6 +9,7 @@ kind: concept
 difficulty: intermediate
 seniority: [senior, staff]
 prerequisites: [scaling-fundamentals]
+concepts: [replication-lag]
 tags: [databases, availability, consistency]
 status: draft
 authors: [akshay]
@@ -40,7 +41,7 @@ Every write is copied to several nodes. The design questions are who accepts wri
 
 ## In interviews
 
-Name the replication model when you choose a database, and say what a reader sees right after a write (replication lag). At the staff level, discuss failover: how a new leader is elected and what happens to writes that were never replicated.
+Name the replication model when you choose a database, and say what a reader sees right after a write (<Concept id="replication-lag" />). At the staff level, discuss failover: how a new leader is elected and what happens to writes that were never replicated.
 
 <Callout type="mistake">
   Promising "strong consistency" while serving reads from asynchronous

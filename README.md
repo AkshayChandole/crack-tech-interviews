@@ -19,20 +19,34 @@ Open [http://localhost:3000](http://localhost:3000).
 
 In development, [http://localhost:3000/dev/tokens](http://localhost:3000/dev/tokens) previews the design tokens (colors, typography, diagram palette) in both themes. Design tokens live in `src/styles/tokens.css`.
 
+## Environment variables
+
+All optional; see [`.env.example`](.env.example).
+
+| Variable                                | Purpose                                                                |
+| --------------------------------------- | ---------------------------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL`                  | Absolute URL for canonical links, the sitemap, and social cards        |
+| `SHOW_DRAFTS`                           | `true` shows drafts and in-review content (use on preview deployments) |
+| `NEXT_PUBLIC_PLAUSIBLE_DOMAIN`          | Enables Plausible analytics (cookieless) for this domain               |
+| `NEXT_PUBLIC_SENTRY_DSN` / `SENTRY_DSN` | Enables Sentry error monitoring in the browser / on the server         |
+
+Without the analytics and Sentry variables, neither is loaded.
+
 ## Scripts
 
-| Command             | Description                                                          |
-| ------------------- | -------------------------------------------------------------------- |
-| `pnpm dev`          | Start the development server                                         |
-| `pnpm build`        | Create a production build                                            |
-| `pnpm start`        | Serve the production build                                           |
-| `pnpm content`      | Build and validate content with Velite                               |
-| `pnpm lint`         | Run ESLint                                                           |
-| `pnpm typecheck`    | Build content, generate route types, and run the TypeScript compiler |
-| `pnpm format`       | Format all files with Prettier                                       |
-| `pnpm format:check` | Check formatting without changing files                              |
-| `pnpm test`         | Run unit tests once                                                  |
-| `pnpm test:watch`   | Run unit tests in watch mode                                         |
+| Command             | Description                                                                                 |
+| ------------------- | ------------------------------------------------------------------------------------------- |
+| `pnpm dev`          | Start the development server                                                                |
+| `pnpm build`        | Create a production build                                                                   |
+| `pnpm start`        | Serve the production build                                                                  |
+| `pnpm content`      | Build and validate content with Velite                                                      |
+| `pnpm lint`         | Run ESLint                                                                                  |
+| `pnpm typecheck`    | Build content, generate route types, and run the TypeScript compiler                        |
+| `pnpm format`       | Format all files with Prettier                                                              |
+| `pnpm format:check` | Check formatting without changing files                                                     |
+| `pnpm test`         | Run unit tests once                                                                         |
+| `pnpm test:watch`   | Run unit tests in watch mode                                                                |
+| `pnpm test:e2e`     | Run Playwright smoke tests against a production build (build with `SHOW_DRAFTS=true` first) |
 
 ## Content
 
@@ -78,6 +92,11 @@ upstream app { least_conn; server 10.0.1.10:8080; }
 
 - **Callout** types: `tip` (Interview tip), `staff` (Staff insight), `mistake` (Common mistake). An optional `title` overrides the label.
 - **Takeaways** wraps the list under the `## Key takeaways` heading, so the heading stays in the table of contents.
+- **Concept**: `<Concept id="health-check">health checks</Concept>` (or self-closing, showing the concept's term) renders the term with a definition card. An unknown id fails the build. Also list the concept in the frontmatter `concepts`, so it appears under "Concepts" and on the concept's page.
+- **Diagram**: `<Diagram id="load-balancer-overview" />` shows a registered diagram (`content/diagrams/<id>/` with `meta.yaml`, `light.svg`, `dark.svg`) in the current theme, with a zoomable full-screen view. `alt` text is required; an unknown id fails the build.
+- **Scenario**: `<Scenario id="lb-round-robin" />` plays an animated, step-through scenario from `content/scenarios/<id>.yaml` (format in the [content model](docs/content-model.md#42-interactive--animated-scenarios)). An unknown id fails the build.
+- **ThinkFirst** (problems): `<ThinkFirst question="…" hints={["…", "…"]}>solution</ThinkFirst>` pauses the reader with a question and optional hints before revealing the wrapped solution. Readers can turn prompts off.
+- **LevelComparison** (problems): `<LevelComparison><Senior>…</Senior><Staff>…</Staff></LevelComparison>` shows what a senior answer covers next to what a staff answer adds.
 - **Code blocks** are highlighted at build time (Shiki) with a language label and a copy button. A language Shiki doesn't know renders as plain, unhighlighted code.
 - **Tables** scroll horizontally on narrow screens.
 
@@ -99,13 +118,20 @@ Review the diff before committing: if the CLI adds color variables to `src/app/g
 - [MVP features & UI/UX](docs/mvp-features-ux.md)
 - [Architecture](docs/architecture.md)
 - [Roadmap](docs/roadmap.md)
+- [Deployment](docs/deployment.md)
 
 ## Contributing
 
 `main` is protected. Every change goes through a pull request from its own branch, one focused commit per pull request. See the [roadmap](docs/roadmap.md) for the delivery workflow.
 
-CI runs on every pull request and on pushes to `main`: format check, lint, typecheck, unit tests, and build. Run the same checks locally before pushing:
+CI runs on every pull request and on pushes to `main`: format check, lint, typecheck, unit tests, build, and Playwright smoke tests. Run the same checks locally before pushing:
 
 ```bash
-pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build
+pnpm format:check && pnpm lint && pnpm typecheck && pnpm test
 ```
+
+```bash
+SHOW_DRAFTS=true pnpm build && pnpm test:e2e
+```
+
+The first run of `pnpm test:e2e` needs Playwright's browser: `pnpm exec playwright install chromium`.

@@ -1,0 +1,36 @@
+id: lb-round-robin
+title: Round-robin load balancing with a failing server
+nodes:
+  - { id: client, label: Client, type: client, at: [0, 1] }
+  - { id: lb, label: Load balancer, type: service, at: [1, 1] }
+  - { id: server-a, label: Server A, type: service, at: [2, 0] }
+  - { id: server-b, label: Server B, type: service, at: [2, 1] }
+  - { id: server-c, label: Server C, type: service, at: [2, 2] }
+edges:
+  - [client, lb]
+  - [lb, server-a]
+  - [lb, server-b]
+  - [lb, server-c]
+steps:
+  - action: request
+    from: client
+    to: lb
+    narration: The client sends a request to the load balancer's single, stable address.
+  - action: request
+    from: lb
+    to: server-a
+    narration: Round robin picks the next server in rotation, Server A.
+  - action: response
+    from: server-a
+    to: lb
+    narration: Server A responds, and the load balancer relays the response to the client.
+  - action: fail
+    node: server-b
+    narration: Server B starts failing its health checks, so it is taken out of rotation.
+  - action: request
+    from: lb
+    to: server-c
+    narration: The next request skips Server B and goes to Server C.
+  - action: recover
+    node: server-b
+    narration: Server B passes its health checks again and rejoins the rotation.

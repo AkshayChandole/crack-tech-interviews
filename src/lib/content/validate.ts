@@ -1,3 +1,5 @@
+import { type Scenario, validateScenario } from "@/lib/scenarios/engine";
+
 // Cross-content checks that a per-file schema can't express: references must
 // resolve, ids must be unique, prerequisites must not form cycles, published
 // content must be reviewed, and problems must follow the required structure.
@@ -26,6 +28,7 @@ export interface ContentData {
   paths: { id: string; groups: { items: string[] }[] }[];
   modules: { id: string; category: string; items: string[] }[];
   categories: { id: string; modules: string[]; problems: string[] }[];
+  scenarios: Scenario[];
 }
 
 // Top-level (h2) headings every problem must have, in this order.
@@ -44,8 +47,19 @@ export const requiredProblemSections = [
   "45-minute interview timeline",
 ] as const;
 
+// Lesson ids become /<category>/<id>, so they can't shadow static routes.
+export const reservedLessonIds = ["problems"] as const;
+
 export function validateContent(data: ContentData): string[] {
   const errors: string[] = [];
+
+  for (const lesson of data.lessons) {
+    if ((reservedLessonIds as readonly string[]).includes(lesson.id)) {
+      errors.push(
+        `lesson "${lesson.id}": id is reserved for a route (/${lesson.category}/${lesson.id})`,
+      );
+    }
+  }
   const items = [
     ...data.lessons.map((item) => ({ ...item, kind: "lesson" })),
     ...data.problems.map((item) => ({ ...item, kind: "problem" })),
@@ -212,6 +226,14 @@ export function validateContent(data: ContentData): string[] {
         }
       }
     }
+  }
+
+  checkUnique(
+    "scenario",
+    data.scenarios.map((scenario) => scenario.id),
+  );
+  for (const scenario of data.scenarios) {
+    errors.push(...validateScenario(scenario));
   }
 
   errors.push(...findPrerequisiteCycles(items));

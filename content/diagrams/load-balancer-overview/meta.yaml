@@ -1,0 +1,5 @@
+id: load-balancer-overview
+alt: Clients send requests to a load balancer, which spreads them across app servers A and B. App server C is failing its health checks and has been removed from rotation.
+caption: A layer-7 load balancer spreading traffic with least connections. A server that fails health checks stops receiving requests.
+light: ./light.svg
+dark: ./dark.svg

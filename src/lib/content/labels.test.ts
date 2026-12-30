@@ -1,10 +1,12 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  countLabel,
   difficultyLabel,
   lessonKindLabel,
   readingTimeLabel,
   seniorityLabel,
+  slugLabel,
   statusLabel,
 } from "@/lib/content/labels";
 
@@ -27,5 +29,16 @@ describe("content labels", () => {
     [7.6, "8 min read"],
   ])("formats %s minutes as %s", (minutes, label) => {
     expect(readingTimeLabel(minutes)).toBe(label);
+  });
+
+  it("turns slugs into sentence-case labels", () => {
+    expect(slugLabel("key-generation")).toBe("Key generation");
+    expect(slugLabel("caching")).toBe("Caching");
+  });
+
+  it("pluralizes counts", () => {
+    expect(countLabel(1, "problem")).toBe("1 problem");
+    expect(countLabel(0, "lesson")).toBe("0 lessons");
+    expect(countLabel(3, "module")).toBe("3 modules");
   });
 });

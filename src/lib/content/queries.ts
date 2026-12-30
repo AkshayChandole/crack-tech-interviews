@@ -1,10 +1,12 @@
 import type {
   Category,
   Concept,
+  Diagram,
   Lesson,
   Module,
   Path,
   Problem,
+  Scenario,
 } from "#site/content";
 
 // Pure query functions over validated content. src/lib/content/index.ts binds
@@ -19,6 +21,8 @@ export interface ContentSource {
   paths: Path[];
   modules: Module[];
   categories: Category[];
+  diagrams: Diagram[];
+  scenarios: Scenario[];
 }
 
 export interface QueryOptions {
@@ -51,6 +55,8 @@ export function createContentQueries(
   );
   const conceptsById = new Map(source.concepts.map((c) => [c.id, c]));
   const pathsById = new Map(source.paths.map((p) => [p.id, p]));
+  const diagramsById = new Map(source.diagrams.map((d) => [d.id, d]));
+  const scenariosById = new Map(source.scenarios.map((s) => [s.id, s]));
 
   // Lessons and problems share one id namespace (enforced by validate.ts).
   const getItem = (id: string): Item | undefined => {
@@ -123,6 +129,19 @@ export function createContentQueries(
       };
     },
 
+    // Previous and next problem in the category's problem order.
+    getProblemNeighbors: (categoryId: string, id: string) => {
+      const problems = getProblems(categoryId);
+      const index = problems.findIndex((problem) => problem.id === id);
+      return {
+        previous: index > 0 ? problems[index - 1] : undefined,
+        next:
+          index >= 0 && index < problems.length - 1
+            ? problems[index + 1]
+            : undefined,
+      };
+    },
+
     // Visible items that list `id` as a prerequisite or related item.
     getBacklinks: (id: string): Item[] =>
       [...source.lessons, ...source.problems].filter(
@@ -140,6 +159,9 @@ export function createContentQueries(
       [...source.lessons, ...source.problems].filter(
         (item) => isVisible(item) && item.concepts.includes(conceptId),
       ),
+
+    getDiagram: (id: string): Diagram | undefined => diagramsById.get(id),
+    getScenario: (id: string): Scenario | undefined => scenariosById.get(id),
 
     getPaths: (): Path[] => source.paths,
     getPath: (id: string): PathWithItems | undefined => {

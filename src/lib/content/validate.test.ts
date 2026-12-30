@@ -49,12 +49,36 @@ function validData(): ContentData {
     categories: [
       { id: "system-design", modules: ["data"], problems: ["url-shortener"] },
     ],
+    scenarios: [
+      {
+        id: "lb",
+        title: "LB",
+        nodes: [
+          { id: "client", label: "Client", type: "client", at: [0, 0] },
+          { id: "lb", label: "LB", type: "service", at: [1, 0] },
+        ],
+        edges: [["client", "lb"]],
+        steps: [
+          { action: "request", from: "client", to: "lb", narration: "x" },
+        ],
+      },
+    ],
   };
 }
 
 describe("validateContent", () => {
   it("accepts consistent content", () => {
     expect(validateContent(validData())).toEqual([]);
+  });
+
+  it("rejects lesson ids reserved for routes", () => {
+    const data = validData();
+    data.lessons[0].id = "problems";
+    data.modules[0].items[0] = "problems";
+    data.lessons[1].prerequisites = ["problems"];
+    expect(validateContent(data)).toContain(
+      'lesson "problems": id is reserved for a route (/system-design/problems)',
+    );
   });
 
   describe("unique ids", () => {
@@ -164,6 +188,14 @@ describe("validateContent", () => {
         'problem "url-shortener": not listed in the problems of category "system-design"',
       );
     });
+  });
+
+  it("includes scenario errors", () => {
+    const data = validData();
+    data.scenarios[0].edges = [];
+    expect(validateContent(data)).toContain(
+      'scenario "lb" step 1: no edge between "client" and "lb"',
+    );
   });
 
   describe("prerequisite cycles", () => {

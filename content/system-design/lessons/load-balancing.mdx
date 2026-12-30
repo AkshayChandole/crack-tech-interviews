@@ -8,6 +8,7 @@ type: lesson
 kind: building-block
 difficulty: foundational
 seniority: [senior, staff]
+concepts: [health-check, consistent-hashing]
 tags: [scalability, availability, networking]
 status: draft
 authors: [akshay]
@@ -24,9 +25,15 @@ Clients talk to one stable address. The load balancer forwards each request to a
 
 ## How it works
 
+<Diagram id="load-balancer-overview" />
+
 - **Layer 4 vs. layer 7:** L4 balancers route on IP and port and are fast and protocol-agnostic. L7 balancers understand HTTP, so they can route by path or header, terminate TLS, and retry idempotent requests.
-- **Algorithms:** round robin, weighted round robin, least connections, and consistent hashing when requests for the same key should land on the same server.
-- **Health checks:** active probes (e.g. `GET /healthz` every few seconds) plus passive detection from failed requests.
+- **Algorithms:** round robin, weighted round robin, least connections, and <Concept id="consistent-hashing">consistent hashing</Concept> when requests for the same key should land on the same server.
+- **<Concept id="health-check">Health checks</Concept>:** active probes (e.g. `GET /healthz` every few seconds) plus passive detection from failed requests.
+
+Step through what happens when one server starts failing:
+
+<Scenario id="lb-round-robin" />
 
 A minimal L7 setup in NGINX: least-connections balancing, with a server taken out of rotation after repeated failures.
 
