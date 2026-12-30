@@ -3,6 +3,7 @@ import { Bookmark } from "lucide-react";
 
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { Button } from "@/components/ui/button";
+import { SearchPalette } from "@/features/search/search-palette";
 import { siteConfig } from "@/lib/site";
 
 import { MainNav } from "./main-nav";
@@ -19,6 +20,7 @@ export function SiteHeader() {
           className="hidden items-center gap-1 md:flex"
         />
         <div className="ml-auto flex items-center gap-2">
+          <SearchPalette />
           <Button variant="ghost" size="icon-sm" asChild>
             <Link href="/bookmarks" aria-label="Bookmarks" title="Bookmarks">
               <Bookmark aria-hidden="true" />
