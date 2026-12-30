@@ -52,6 +52,10 @@ const textPairs: [string, string][] = [
   ["destructive", "background"],
   ["link", "background"],
   ["brand-subtle-foreground", "brand-subtle"],
+  ["foreground", "brand-subtle"],
+  ["callout-tip", "muted"],
+  ["callout-staff", "muted"],
+  ["callout-mistake", "muted"],
   ...diagramRoles.map((role): [string, string] => [
     `diagram-${role}`,
     `diagram-${role}-subtle`,

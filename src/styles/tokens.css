@@ -35,6 +35,11 @@
   --brand-subtle: #ccfbf1;
   --brand-subtle-foreground: #115e59;
 
+  /* Callout accents (icon, title, and left border); text sits on --muted. */
+  --callout-tip: #0f766e;
+  --callout-staff: #6d28d9;
+  --callout-mistake: #b91c1c;
+
   /* Diagram palette: one fixed color per component type. */
   --diagram-client: #334155;
   --diagram-client-subtle: #f1f5f9;
@@ -78,6 +83,10 @@
   --link: #2dd4bf;
   --brand-subtle: #042f2e;
   --brand-subtle-foreground: #99f6e4;
+
+  --callout-tip: #2dd4bf;
+  --callout-staff: #c4b5fd;
+  --callout-mistake: #fca5a5;
 
   --diagram-client: #e2e8f0;
   --diagram-client-subtle: #1e293b;

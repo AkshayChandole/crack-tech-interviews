@@ -42,6 +42,9 @@
   --color-link: var(--link);
   --color-brand-subtle: var(--brand-subtle);
   --color-brand-subtle-foreground: var(--brand-subtle-foreground);
+  --color-callout-tip: var(--callout-tip);
+  --color-callout-staff: var(--callout-staff);
+  --color-callout-mistake: var(--callout-mistake);
 
   --color-diagram-client: var(--diagram-client);
   --color-diagram-client-subtle: var(--diagram-client-subtle);
@@ -89,6 +92,16 @@
   body {
     @apply bg-background font-sans text-foreground antialiased;
   }
+}
+
+/* Shiki code blocks: pick the token color for the active theme. */
+.shiki,
+.shiki span {
+  color: var(--shiki-light);
+}
+.dark .shiki,
+.dark .shiki span {
+  color: var(--shiki-dark);
 }
 
 /* Smooth in-page jumps (e.g. table of contents), unless reduced motion is requested. */
