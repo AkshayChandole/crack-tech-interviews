@@ -57,6 +57,22 @@ test("search palette finds and opens a concept", async ({ page }) => {
   await expect(page).toHaveURL(/\/concepts\/consistent-hashing$/);
 });
 
+test("search shows results for a query typed while the index loads", async ({
+  page,
+}) => {
+  // Delay the index so the query is typed before it arrives.
+  await page.route("/search-index.json", async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 800));
+    await route.continue();
+  });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Search" }).click();
+  await page.getByRole("combobox", { name: "Search" }).fill("replication");
+  await expect(
+    page.getByRole("option", { name: /Replication lag/ }),
+  ).toBeVisible();
+});
+
 test("concept hover card shows the definition", async ({ page }) => {
   await page.goto(lesson);
   await page.getByRole("button", { name: "Health checks" }).click();

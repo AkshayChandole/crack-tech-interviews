@@ -61,11 +61,13 @@ export function SearchPalette() {
   const listId = useId();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
-  const [results, setResults] = useState<SearchResult[]>([]);
   const [active, setActive] = useState(0);
   const [index, setIndex] = useState<Awaited<ReturnType<typeof loadIndex>>>();
   const [failed, setFailed] = useState(false);
   const status = index ? "ready" : failed ? "error" : "loading";
+  // Derived, so a query typed before the index finished loading still gets
+  // results once it arrives.
+  const results: SearchResult[] = index ? search(index, query) : [];
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -95,7 +97,6 @@ export function SearchPalette() {
     setFailed(false);
     if (!next) {
       setQuery("");
-      setResults([]);
       setActive(0);
     }
   };
@@ -103,7 +104,6 @@ export function SearchPalette() {
   const update = (value: string) => {
     setQuery(value);
     setActive(0);
-    setResults(index ? search(index, value) : []);
   };
 
   const go = (result: SearchResult) => {
