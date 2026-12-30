@@ -34,18 +34,19 @@ Without the analytics and Sentry variables, neither is loaded.
 
 ## Scripts
 
-| Command             | Description                                                          |
-| ------------------- | -------------------------------------------------------------------- |
-| `pnpm dev`          | Start the development server                                         |
-| `pnpm build`        | Create a production build                                            |
-| `pnpm start`        | Serve the production build                                           |
-| `pnpm content`      | Build and validate content with Velite                               |
-| `pnpm lint`         | Run ESLint                                                           |
-| `pnpm typecheck`    | Build content, generate route types, and run the TypeScript compiler |
-| `pnpm format`       | Format all files with Prettier                                       |
-| `pnpm format:check` | Check formatting without changing files                              |
-| `pnpm test`         | Run unit tests once                                                  |
-| `pnpm test:watch`   | Run unit tests in watch mode                                         |
+| Command             | Description                                                                                 |
+| ------------------- | ------------------------------------------------------------------------------------------- |
+| `pnpm dev`          | Start the development server                                                                |
+| `pnpm build`        | Create a production build                                                                   |
+| `pnpm start`        | Serve the production build                                                                  |
+| `pnpm content`      | Build and validate content with Velite                                                      |
+| `pnpm lint`         | Run ESLint                                                                                  |
+| `pnpm typecheck`    | Build content, generate route types, and run the TypeScript compiler                        |
+| `pnpm format`       | Format all files with Prettier                                                              |
+| `pnpm format:check` | Check formatting without changing files                                                     |
+| `pnpm test`         | Run unit tests once                                                                         |
+| `pnpm test:watch`   | Run unit tests in watch mode                                                                |
+| `pnpm test:e2e`     | Run Playwright smoke tests against a production build (build with `SHOW_DRAFTS=true` first) |
 
 ## Content
 
@@ -122,7 +123,7 @@ Review the diff before committing: if the CLI adds color variables to `src/app/g
 
 `main` is protected. Every change goes through a pull request from its own branch, one focused commit per pull request. See the [roadmap](docs/roadmap.md) for the delivery workflow.
 
-CI runs on every pull request and on pushes to `main`: format check, lint, typecheck, unit tests, and build. Run the same checks locally before pushing:
+CI runs on every pull request and on pushes to `main`: format check, lint, typecheck, unit tests, build, and Playwright smoke tests. Run the same checks locally before pushing:
 
 ```bash
 pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build

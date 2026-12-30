@@ -1,0 +1,89 @@
+import { expect, test } from "@playwright/test";
+
+const lesson = "/system-design/load-balancing";
+const problem = "/system-design/problems/url-shortener";
+
+test("home page loads with the site navigation", async ({ page }) => {
+  await page.goto("/");
+  await expect(page).toHaveTitle(/CrackTechInterviews/);
+  const nav = page.getByRole("navigation", { name: "Main" });
+  await expect(nav.getByRole("link", { name: "System Design" })).toBeVisible();
+});
+
+test("unknown URLs return a real 404", async ({ request, page }) => {
+  for (const path of ["/system-design/typo", "/nope", "/concepts/nope"]) {
+    expect((await request.get(path)).status()).toBe(404);
+  }
+  await page.goto("/system-design/typo");
+  await expect(
+    page.getByRole("heading", { name: "Page not found" }),
+  ).toBeVisible();
+});
+
+test("lesson page renders content, navigation, and a TOC", async ({ page }) => {
+  await page.goto(lesson);
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Load Balancing" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("navigation", { name: "Lessons", exact: true }),
+  ).toBeVisible();
+  const toc = page.getByRole("navigation", { name: "On this page" }).last();
+  await toc.getByRole("link", { name: "Trade-offs" }).click();
+  await expect(page).toHaveURL(/#trade-offs$/);
+});
+
+test("theme toggle switches to dark and remembers it", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Dark theme" }).click();
+  await expect(page.locator("html")).toHaveClass(/dark/);
+  await page.reload();
+  await expect(page.locator("html")).toHaveClass(/dark/);
+});
+
+test("search palette finds and opens a concept", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Search" }).click();
+  await page.getByRole("combobox", { name: "Search" }).fill("hash ring");
+  await expect(
+    page.getByRole("option", { name: /Consistent hashing/ }),
+  ).toBeVisible();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/\/concepts\/consistent-hashing$/);
+});
+
+test("concept hover card shows the definition", async ({ page }) => {
+  await page.goto(lesson);
+  await page.getByRole("button", { name: "Health checks" }).click();
+  await expect(page.getByText(/A periodic probe/)).toBeVisible();
+});
+
+test("scenario player steps through frames", async ({ page }) => {
+  await page.goto(lesson);
+  const next = page.getByRole("button", { name: "Next step" });
+  await expect(page.getByText("1 / 6")).toBeVisible();
+  await next.click();
+  await expect(page.getByText("2 / 6")).toBeVisible();
+});
+
+test("think-first hides the answer until revealed", async ({ page }) => {
+  await page.goto(problem);
+  await expect(page.getByText("Think first")).toBeVisible();
+  await page.getByRole("button", { name: "Reveal the answer" }).click();
+  await expect(page.getByText(/a counter encoded in base62/)).toBeVisible();
+});
+
+test("progress persists across reloads", async ({ page }) => {
+  await page.goto(lesson);
+  await page.getByRole("button", { name: "Mark complete" }).click();
+  await page.reload();
+  await expect(page.getByRole("button", { name: "Completed" })).toBeVisible();
+});
+
+test("mobile menu opens the site navigation @mobile", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Open menu" }).click();
+  await expect(
+    page.getByRole("dialog").getByRole("link", { name: "Problems" }),
+  ).toBeVisible();
+});
