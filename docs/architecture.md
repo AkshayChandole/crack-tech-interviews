@@ -62,30 +62,35 @@ All heavy lifting happens at **build time**. At runtime the site is pre-rendered
 
 ```
 content/                             authored content (see content-model.md)
-diagrams/
-scenarios/
+  <category>/ concepts/ paths/
+  diagrams/ scenarios/
+e2e/                                 Playwright smoke tests
 src/
   app/                               routes only
     page.tsx                         landing
     [category]/page.tsx              category hub
-    [category]/[slug]/page.tsx       lesson
-    [category]/problems/page.tsx     problems index
-    [category]/problems/[slug]/      problem
-    concepts/                        glossary + concept pages
-    paths/                           paths index + path pages
-    about/
+    [category]/[slug]/               lesson (+ opengraph-image)
+    [category]/problems/             problems index and problem pages
+    concepts/  paths/  bookmarks/
+    search-index.json/route.ts       build-time search index
+    sitemap.ts  robots.ts  not-found.tsx
   components/
     ui/                              shadcn/ui primitives
-    layout/                          header, sidebar, TOC, footer
-    mdx/                             Callout, Concept, Diagram, Scenario, ThinkFirst, Comparison, …
+    layout/                          header, nav, footer
+    content-page/                    shared lesson/problem layout, header, pager, related
+    lesson/  problem/  concept/  diagram/  scenario/
+    mdx/                             components available in MDX
   features/
-    progress/                        ProgressStore interface, localStorage adapter, hooks
-    search/                          index loading + ⌘K palette
-    scenarios/                       engine (pure TS) + renderer (React SVG + Motion)
+    progress/                        ProgressStore interface, localStorage store, UI
+    search/                          MiniSearch index + ⌘K palette
+    feedback/                        "Was this helpful?" and report-issue link
   lib/
-    content/                         content query layer
-    seo/                             metadata, structured data, OG helpers
-  styles/                            design tokens and theme
+    content/                         content query layer, schemas, validation
+    scenarios/                       scenario engine and layout (pure TS)
+    seo/                             metadata, JSON-LD, sitemap, OG images
+    analytics.ts                     custom events (Plausible)
+  instrumentation*.ts                Sentry (only when a DSN is set)
+  styles/                            design tokens
 ```
 
 Single Next.js application — not a monorepo. A monorepo is reconsidered only when the FastAPI service is introduced.
@@ -131,6 +136,7 @@ Split into two layers:
 
 ## 6. Quality and delivery
 
+- **Partial prefetching** is off (see rule 2). Next.js plans to enable it everywhere in the next major version and remove the option; revisit then, keeping `ensureStatic` so unknown URLs still return 404.
 - **Branching:** `main` is protected. Every change is one branch → one commit → pull request.
 - **CI (GitHub Actions)** on every pull request: install → lint → typecheck → unit tests → build (which includes content validation). Playwright smoke tests are added in M5.
 - **Previews:** Vercel deploys a preview for every pull request; merging to `main` deploys production.

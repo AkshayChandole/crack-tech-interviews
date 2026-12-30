@@ -118,6 +118,7 @@ Review the diff before committing: if the CLI adds color variables to `src/app/g
 - [MVP features & UI/UX](docs/mvp-features-ux.md)
 - [Architecture](docs/architecture.md)
 - [Roadmap](docs/roadmap.md)
+- [Deployment](docs/deployment.md)
 
 ## Contributing
 
@@ -126,5 +127,11 @@ Review the diff before committing: if the CLI adds color variables to `src/app/g
 CI runs on every pull request and on pushes to `main`: format check, lint, typecheck, unit tests, build, and Playwright smoke tests. Run the same checks locally before pushing:
 
 ```bash
-pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build
+pnpm format:check && pnpm lint && pnpm typecheck && pnpm test
 ```
+
+```bash
+SHOW_DRAFTS=true pnpm build && pnpm test:e2e
+```
+
+The first run of `pnpm test:e2e` needs Playwright's browser: `pnpm exec playwright install chromium`.

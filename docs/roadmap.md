@@ -77,9 +77,9 @@ Steps run in order. A step's scope can be split further if it turns out larger t
 | 27 | ☑ | `feat: add analytics and Sentry` | Page views and errors reported in production only |
 | 28 | ☑ | `test: add Playwright smoke tests to CI` | Key pages load and core interactions pass in CI |
 | 29 | ☑ | `feat: build landing page with live scenario hero` | Landing page complete with live scenario |
-| 30 | ☐ | Vercel deployment and domain | Production deploys on merge; previews on pull requests; domain live |
+| 30 | ◐ | Vercel deployment and domain | Production deploys on merge; previews on pull requests; domain live |
 
-Step 30 is mostly configuration in Vercel and the domain registrar by the owner, with guidance.
+Step 30 is mostly configuration in Vercel and the domain registrar by the owner. The code is ready and [deployment.md](deployment.md) has the step-by-step guide; the step completes when production is live.
 
 ---
 
@@ -98,7 +98,7 @@ Runs in parallel from M2 onward, once lessons can be rendered.
 | Task | When |
 |---|---|
 | Protect `main` (pull request required) | ☑ Done |
-| Require CI checks to pass before merge | After step 3 |
+| Require CI checks to pass before merge | ☑ Done |
 | Create Vercel project and connect the repo | Before step 30 (can be done earlier for previews) |
 | Set `SHOW_DRAFTS=true` for the Vercel Preview environment, so drafts can be reviewed on preview deployments | With the Vercel project |
 | Choose and register a domain | Before step 30 |
