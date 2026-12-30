@@ -39,3 +39,14 @@ export function statusLabel(value: keyof typeof statusLabels) {
 export function readingTimeLabel(minutes: number) {
   return `${Math.max(1, Math.round(minutes))} min read`;
 }
+
+// "key-generation" → "Key generation", for slug-valued metadata (focus areas).
+export function slugLabel(slug: string) {
+  const words = slug.replace(/-/g, " ");
+  return words.charAt(0).toUpperCase() + words.slice(1);
+}
+
+// "1 lesson", "3 lessons".
+export function countLabel(count: number, noun: string) {
+  return `${count} ${noun}${count === 1 ? "" : "s"}`;
+}
