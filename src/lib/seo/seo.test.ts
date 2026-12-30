@@ -85,6 +85,9 @@ const source = {
   ],
   diagrams: [],
   scenarios: [],
+  codingProblems: [],
+  codingPatterns: [],
+  codingTrack: { title: "Coding", summary: "x", patterns: [] },
 };
 
 describe("buildSitemap", () => {

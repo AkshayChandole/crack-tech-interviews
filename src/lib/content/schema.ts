@@ -106,6 +106,86 @@ export const categorySchema = s
   })
   .strict();
 
+// Coding track (content/coding/). Coding problems are LeetCode-style problems
+// grouped by pattern; each one ships tested C++ and Python solutions for up to
+// three approaches. See docs/content-model.md.
+export const codingDifficulties = ["easy", "medium", "hard"] as const;
+// Approaches always appear in this order; "better" is optional.
+export const approachIds = ["brute-force", "better", "optimal"] as const;
+export const codeLanguages = ["cpp", "python"] as const;
+
+// Big-O expression shown in complexity badges, e.g. "O(n log n)".
+const bigO = s.string().regex(/^O\(.+\)$/, 'Must look like "O(…)"');
+
+export const approachSchema = s
+  .object({
+    id: s.enum(approachIds),
+    // Short name of the technique, e.g. "One-pass hash map".
+    name: s.string().min(1).max(60),
+    time: bigO,
+    space: bigO,
+  })
+  .strict();
+
+export const codingProblemFrontmatter = s
+  .object({
+    id: slug,
+    type: s.literal("coding-problem"),
+    title,
+    summary,
+    difficulty: s.enum(codingDifficulties),
+    // Primary pattern; the problem is listed under it on the Coding hub.
+    pattern: slug,
+    tags: slugList,
+    leetcode: s
+      .object({
+        number: s.number().int().positive(),
+        url: s
+          .string()
+          .regex(
+            /^https:\/\/leetcode\.com\/problems\/[a-z0-9-]+\/$/,
+            "Must be https://leetcode.com/problems/<slug>/",
+          ),
+      })
+      .strict(),
+    approaches: s
+      .array(approachSchema)
+      .min(2)
+      .max(3)
+      .refine(
+        (list) =>
+          list[0]?.id === "brute-force" &&
+          list[list.length - 1]?.id === "optimal" &&
+          (list.length === 2 || list[1].id === "better"),
+        "Approaches must be brute-force, optional better, then optimal",
+      ),
+    related: slugList,
+    status: s.enum(statuses),
+    authors: s.array(s.string().min(1)).min(1),
+    review: s.object({ by: s.string().min(1), date: isoDate }).optional(),
+    updated: isoDate,
+  })
+  .strict();
+
+// A pattern owns the order of its problems.
+export const codingPatternSchema = s
+  .object({
+    id: slug,
+    title,
+    summary,
+    problems: slugList,
+  })
+  .strict();
+
+// content/coding/track.yaml owns the order of patterns.
+export const codingTrackSchema = s
+  .object({
+    title,
+    summary,
+    patterns: slugList,
+  })
+  .strict();
+
 // Diagram metadata (content/diagrams/<id>/meta.yaml). velite.config.ts adds
 // the light and dark SVG files, which it copies to public/static.
 export const diagramMeta = s

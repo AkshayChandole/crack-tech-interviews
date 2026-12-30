@@ -4,6 +4,10 @@ import { defineCollection, defineConfig, s } from "velite";
 
 import {
   categorySchema,
+  codeLanguages,
+  codingPatternSchema,
+  codingProblemFrontmatter,
+  codingTrackSchema,
   conceptFrontmatter,
   diagramMeta,
   lessonFrontmatter,
@@ -12,6 +16,7 @@ import {
   problemFrontmatter,
   scenarioSchema,
 } from "./src/lib/content/schema";
+import { loadSolutionCode } from "./src/lib/content/solution-code";
 import { validateContent } from "./src/lib/content/validate";
 
 // Code blocks are highlighted at build time. With defaultColor: false, tokens
@@ -41,12 +46,61 @@ const lessons = defineCollection({
 
 const problems = defineCollection({
   name: "Problem",
-  pattern: "*/problems/**/*.mdx",
+  // Coding problems have their own schema (below).
+  pattern: ["*/problems/**/*.mdx", "!coding/**"],
   schema: problemFrontmatter.extend({
     toc: s.toc(),
     metadata: s.metadata(),
     body: s.mdx(),
   }),
+});
+
+// Each coding problem is a folder: index.mdx plus solutions/ and tests/.
+// Solution files are read and highlighted here, so a missing file fails the build.
+const codingProblems = defineCollection({
+  name: "CodingProblem",
+  pattern: "coding/problems/*/index.mdx",
+  schema: codingProblemFrontmatter
+    .extend({
+      toc: s.toc(),
+      metadata: s.metadata(),
+      body: s.mdx(),
+    })
+    .transform(async (problem, { meta }) => ({
+      ...problem,
+      approaches: await Promise.all(
+        problem.approaches.map(async (approach) => ({
+          ...approach,
+          code: Object.fromEntries(
+            await Promise.all(
+              codeLanguages.map(
+                async (language) =>
+                  [
+                    language,
+                    await loadSolutionCode(meta.path, approach.id, language),
+                  ] as const,
+              ),
+            ),
+          ) as Record<
+            (typeof codeLanguages)[number],
+            Awaited<ReturnType<typeof loadSolutionCode>>
+          >,
+        })),
+      ),
+    })),
+});
+
+const codingPatterns = defineCollection({
+  name: "CodingPattern",
+  pattern: "coding/patterns/*.yaml",
+  schema: codingPatternSchema,
+});
+
+const codingTrack = defineCollection({
+  name: "CodingTrack",
+  pattern: "coding/track.yaml",
+  single: true,
+  schema: codingTrackSchema,
 });
 
 const concepts = defineCollection({
@@ -100,6 +154,9 @@ export default defineConfig({
   collections: {
     lessons,
     problems,
+    codingProblems,
+    codingPatterns,
+    codingTrack,
     concepts,
     paths,
     modules,

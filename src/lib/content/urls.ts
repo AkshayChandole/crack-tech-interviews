@@ -32,3 +32,13 @@ export function conceptHref(conceptId: string): string {
 export function pathHref(pathId: string): string {
   return `/paths/${pathId}`;
 }
+
+export const codingHref = "/coding";
+
+export function codingPatternHref(patternId: string): string {
+  return `${codingHref}#${patternId}`;
+}
+
+export function codingProblemHref(problemId: string): string {
+  return `${codingHref}/problems/${problemId}`;
+}

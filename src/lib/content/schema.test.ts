@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 
 import {
   categorySchema,
+  codingPatternSchema,
+  codingProblemFrontmatter,
   conceptFrontmatter,
   lessonFrontmatter,
   moduleSchema,
@@ -275,5 +277,89 @@ describe("scenarioSchema", () => {
     expect(issuePaths(scenarioSchema, { ...validScenario, nodes })).toEqual(
       expect.arrayContaining(["nodes.0.type", "nodes.1.at.0"]),
     );
+  });
+});
+
+const validCodingProblem = {
+  id: "two-sum",
+  type: "coding-problem",
+  title: "Two Sum",
+  summary: "Find two numbers that add up to a target.",
+  difficulty: "easy",
+  pattern: "hashing",
+  leetcode: { number: 1, url: "https://leetcode.com/problems/two-sum/" },
+  approaches: [
+    {
+      id: "brute-force",
+      name: "Check every pair",
+      time: "O(n²)",
+      space: "O(1)",
+    },
+    { id: "optimal", name: "One-pass hash map", time: "O(n)", space: "O(n)" },
+  ],
+  status: "draft",
+  authors: ["akshay"],
+  updated: "2026-12-31",
+};
+
+describe("codingProblemFrontmatter", () => {
+  it("accepts a valid problem and defaults tags and related", () => {
+    const problem = codingProblemFrontmatter.parse(validCodingProblem);
+    expect(problem.tags).toEqual([]);
+    expect(problem.related).toEqual([]);
+  });
+
+  it("accepts brute force, better, and optimal in order", () => {
+    const [bruteForce, optimal] = validCodingProblem.approaches;
+    const better = {
+      id: "better",
+      name: "Sort",
+      time: "O(n log n)",
+      space: "O(n)",
+    };
+    expect(
+      codingProblemFrontmatter.safeParse({
+        ...validCodingProblem,
+        approaches: [bruteForce, better, optimal],
+      }).success,
+    ).toBe(true);
+  });
+
+  it("rejects approaches out of order or without an optimal one", () => {
+    const [bruteForce, optimal] = validCodingProblem.approaches;
+    for (const approaches of [
+      [optimal, bruteForce],
+      [bruteForce],
+      [bruteForce, bruteForce],
+    ]) {
+      expect(
+        issuePaths(codingProblemFrontmatter, {
+          ...validCodingProblem,
+          approaches,
+        }),
+      ).toContain("approaches");
+    }
+  });
+
+  it("rejects malformed complexity and LeetCode links", () => {
+    const [bruteForce, optimal] = validCodingProblem.approaches;
+    expect(
+      issuePaths(codingProblemFrontmatter, {
+        ...validCodingProblem,
+        leetcode: { number: 1, url: "https://example.com/two-sum" },
+        approaches: [{ ...bruteForce, time: "n squared" }, optimal],
+      }),
+    ).toEqual(["leetcode.url", "approaches.0.time"]);
+  });
+});
+
+describe("codingPatternSchema", () => {
+  it("accepts a pattern and defaults its problems", () => {
+    const pattern = codingPatternSchema.parse({
+      id: "hashing",
+      title: "Hashing",
+      summary: "Trade memory for constant-time lookups.",
+    });
+    expect(pattern.problems).toEqual([]);
   });
 });

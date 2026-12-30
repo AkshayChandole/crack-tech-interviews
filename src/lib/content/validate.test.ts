@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 
 import {
   type ContentData,
+  requiredApproachSubsections,
+  requiredCodingSections,
   requiredProblemSections,
   validateContent,
 } from "@/lib/content/validate";
@@ -13,6 +15,22 @@ const item = {
   related: [],
   concepts: [],
 };
+
+const approaches = [{ id: "brute-force" as const }, { id: "optimal" as const }];
+
+// A coding problem TOC with the required sections and sub-sections.
+function codingToc(list: { id: "brute-force" | "better" | "optimal" }[]) {
+  const approachTitles = ["Brute force", "Better", "Optimal"];
+  return requiredCodingSections(list).map((title) => ({
+    title,
+    items: approachTitles.includes(title)
+      ? requiredApproachSubsections.map((child) => ({
+          title: child,
+          items: [],
+        }))
+      : [],
+  }));
+}
 
 // A small, fully consistent content set; each test breaks one thing.
 function validData(): ContentData {
@@ -32,7 +50,7 @@ function validData(): ContentData {
         ...item,
         id: "url-shortener",
         related: ["sharding"],
-        toc: requiredProblemSections.map((title) => ({ title })),
+        toc: requiredProblemSections.map((title) => ({ title, items: [] })),
       },
     ],
     concepts: [{ id: "hotspot", lesson: "sharding" }],
@@ -63,6 +81,26 @@ function validData(): ContentData {
         ],
       },
     ],
+    codingProblems: [
+      {
+        id: "two-sum",
+        status: "draft",
+        pattern: "hashing",
+        related: ["three-sum"],
+        approaches,
+        toc: codingToc(approaches),
+      },
+      {
+        id: "three-sum",
+        status: "draft",
+        pattern: "hashing",
+        related: [],
+        approaches,
+        toc: codingToc(approaches),
+      },
+    ],
+    codingPatterns: [{ id: "hashing", problems: ["two-sum", "three-sum"] }],
+    codingTrack: { patterns: ["hashing"] },
   };
 }
 
@@ -264,7 +302,7 @@ describe("validateContent", () => {
 
     it("reports unexpected sections", () => {
       const data = validData();
-      data.problems[0].toc.push({ title: "Bonus" });
+      data.problems[0].toc.push({ title: "Bonus", items: [] });
       expect(validateContent(data)).toContain(
         'problem "url-shortener": top-level sections must match the required list (unexpected: Bonus)',
       );
@@ -276,6 +314,67 @@ describe("validateContent", () => {
       expect(validateContent(data)).toContain(
         'problem "url-shortener": top-level sections must match the required list (sections are out of order)',
       );
+    });
+  });
+  describe("coding problems", () => {
+    it("reports problems missing from their pattern and unknown patterns", () => {
+      const data = validData();
+      data.codingPatterns[0].problems = ["two-sum"];
+      data.codingProblems[0].pattern = "graphs";
+      expect(validateContent(data)).toEqual(
+        expect.arrayContaining([
+          'coding problem "two-sum": pattern "graphs" does not exist',
+          'coding pattern "hashing": problem "two-sum" belongs to pattern "graphs"',
+          'coding problem "three-sum": not listed in the problems of pattern "hashing"',
+        ]),
+      );
+    });
+
+    it("requires patterns to be listed in the track and to exist", () => {
+      const data = validData();
+      data.codingTrack.patterns = ["graphs"];
+      expect(validateContent(data)).toEqual([
+        'coding pattern "hashing": not listed in coding/track.yaml',
+        'coding/track.yaml: pattern "graphs" does not exist',
+      ]);
+    });
+
+    it("shares the id namespace with lessons and problems", () => {
+      const data = validData();
+      data.codingProblems[1].id = "replication";
+      data.codingPatterns[0].problems[1] = "replication";
+      data.codingProblems[0].related = [];
+      expect(validateContent(data)).toContain(
+        'Duplicate lesson/problem id "replication"',
+      );
+    });
+
+    it("requires related entries to be coding problems", () => {
+      const data = validData();
+      data.codingProblems[0].related = ["sharding"];
+      expect(validateContent(data)).toEqual([
+        'coding problem "two-sum": related entry "sharding" is not a coding problem',
+      ]);
+    });
+
+    it("requires a Better section only when the approach is declared", () => {
+      const data = validData();
+      data.codingProblems[0].approaches = [
+        { id: "brute-force" },
+        { id: "better" },
+        { id: "optimal" },
+      ];
+      expect(validateContent(data)).toEqual([
+        'coding problem "two-sum": top-level sections must match the required list (missing: Better)',
+      ]);
+    });
+
+    it("requires each approach to have the standard sub-sections", () => {
+      const data = validData();
+      data.codingProblems[0].toc[5].items = [{ title: "Code", items: [] }];
+      expect(validateContent(data)).toEqual([
+        'coding problem "two-sum": "Optimal" must have the sub-sections Intuition, Algorithm, Code, Complexity (found: Code)',
+      ]);
     });
   });
 });
