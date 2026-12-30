@@ -13,7 +13,8 @@
     "format:check": "prettier --check .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "test:solutions": "node scripts/test-solutions.mjs"
   },
   "dependencies": {
     "@sentry/nextjs": "^11.30.0",
