@@ -105,3 +105,13 @@ export const categorySchema = s
     problems: slugList,
   })
   .strict();
+
+// Diagram metadata (content/diagrams/<id>/meta.yaml). velite.config.ts adds
+// the light and dark SVG files, which it copies to public/static.
+export const diagramMeta = s
+  .object({
+    id: slug,
+    alt: s.string().min(10).max(400),
+    caption: s.string().max(300).optional(),
+  })
+  .strict();

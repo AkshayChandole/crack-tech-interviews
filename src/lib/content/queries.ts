@@ -1,6 +1,7 @@
 import type {
   Category,
   Concept,
+  Diagram,
   Lesson,
   Module,
   Path,
@@ -19,6 +20,7 @@ export interface ContentSource {
   paths: Path[];
   modules: Module[];
   categories: Category[];
+  diagrams: Diagram[];
 }
 
 export interface QueryOptions {
@@ -51,6 +53,7 @@ export function createContentQueries(
   );
   const conceptsById = new Map(source.concepts.map((c) => [c.id, c]));
   const pathsById = new Map(source.paths.map((p) => [p.id, p]));
+  const diagramsById = new Map(source.diagrams.map((d) => [d.id, d]));
 
   // Lessons and problems share one id namespace (enforced by validate.ts).
   const getItem = (id: string): Item | undefined => {
@@ -153,6 +156,8 @@ export function createContentQueries(
       [...source.lessons, ...source.problems].filter(
         (item) => isVisible(item) && item.concepts.includes(conceptId),
       ),
+
+    getDiagram: (id: string): Diagram | undefined => diagramsById.get(id),
 
     getPaths: (): Path[] => source.paths,
     getPath: (id: string): PathWithItems | undefined => {

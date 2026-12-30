@@ -165,9 +165,9 @@ Diagrams are first-class, registered assets — not loose images.
 ### 4.1 Static diagrams
 
 ```
-diagrams/
+content/diagrams/
   load-balancer-overview/
-    source.excalidraw     # editable source, committed
+    source.excalidraw     # editable source, committed (optional)
     light.svg
     dark.svg
     meta.yaml
@@ -178,6 +178,8 @@ diagrams/
 id: load-balancer-overview
 alt: Clients send requests to a load balancer that distributes them across three servers.
 caption: A load balancer distributing traffic across a server pool.
+light: ./light.svg
+dark: ./dark.svg
 ```
 
 Rules: SVG only (no PNG), light and dark variants, `alt` text required. Usage in MDX: `<Diagram id="load-balancer-overview" />`.
@@ -238,8 +240,8 @@ content/
   paths/
     staff-loop-4-weeks.yaml
   redirects.yaml
-diagrams/
-  load-balancer-overview/
+  diagrams/
+    load-balancer-overview/
 scenarios/
   lb-round-robin.yaml
 ```

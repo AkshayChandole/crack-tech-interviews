@@ -118,6 +118,14 @@ function source(): ContentSource {
         items: ["load-balancing"],
       },
     ],
+    diagrams: [
+      {
+        id: "lb",
+        alt: "A load balancer in front of servers.",
+        light: "/static/light.svg",
+        dark: "/static/dark.svg",
+      },
+    ],
     categories: [
       {
         id: "system-design",
@@ -208,6 +216,11 @@ describe("draft visibility", () => {
 });
 
 describe("lookups", () => {
+  it("finds a diagram by id", () => {
+    expect(production.getDiagram("lb")?.alt).toContain("load balancer");
+    expect(production.getDiagram("missing")).toBeUndefined();
+  });
+
   it("finds a module by id", () => {
     expect(production.getModule("data")?.title).toBe("Data");
     expect(production.getModule("missing")).toBeUndefined();

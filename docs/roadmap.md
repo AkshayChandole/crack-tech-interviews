@@ -56,7 +56,7 @@ Steps run in order. A step's scope can be split further if it turns out larger t
 
 | # | Status | Pull request | Done when |
 |---|---|---|---|
-| 19 | ☐ | `feat: add diagram registry with zoomable lightbox` | `<Diagram>` renders light/dark SVG; lightbox supports pan, zoom, and keyboard |
+| 19 | ☑ | `feat: add diagram registry with zoomable lightbox` | `<Diagram>` renders light/dark SVG; lightbox supports pan, zoom, and keyboard |
 | 20 | ☐ | `feat(scenarios): add scenario schema and timeline engine with tests` | Engine compiles sample scenarios into frames; unit tested |
 | 21 | ☐ | `feat(scenarios): add SVG renderer and player controls` | Load balancer scenario plays, pauses, steps; reduced-motion fallback |
 

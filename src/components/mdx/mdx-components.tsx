@@ -5,6 +5,7 @@ import { ThinkFirst } from "@/components/problem/think-first";
 import { Callout } from "./callout";
 import { CodeBlock } from "./code-block";
 import { Concept } from "./concept";
+import { Diagram } from "./diagram";
 import { LevelComparison, Senior, Staff } from "./level-comparison";
 import { Table } from "./table";
 import { Takeaways } from "./takeaways";
@@ -14,6 +15,7 @@ import { Takeaways } from "./takeaways";
 export const mdxComponents: MDXComponents = {
   Callout,
   Concept,
+  Diagram,
   Takeaways,
   ThinkFirst,
   LevelComparison,
