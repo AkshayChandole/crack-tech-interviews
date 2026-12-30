@@ -51,5 +51,9 @@ jobs:
       - name: Unit tests
         run: pnpm test
 
+      # Include drafts so every lesson is rendered, catching MDX errors
+      # (e.g. an unregistered component) before content is published.
       - name: Build
         run: pnpm build
+        env:
+          SHOW_DRAFTS: "true"

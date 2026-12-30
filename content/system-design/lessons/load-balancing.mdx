@@ -28,6 +28,24 @@ Clients talk to one stable address. The load balancer forwards each request to a
 - **Algorithms:** round robin, weighted round robin, least connections, and consistent hashing when requests for the same key should land on the same server.
 - **Health checks:** active probes (e.g. `GET /healthz` every few seconds) plus passive detection from failed requests.
 
+A minimal L7 setup in NGINX: least-connections balancing, with a server taken out of rotation after repeated failures.
+
+```nginx
+upstream app {
+    least_conn;
+    server 10.0.1.10:8080 max_fails=3 fail_timeout=10s;
+    server 10.0.1.11:8080 max_fails=3 fail_timeout=10s;
+    server 10.0.1.12:8080 max_fails=3 fail_timeout=10s;
+}
+
+server {
+    listen 443 ssl;
+    location / {
+        proxy_pass http://app;
+    }
+}
+```
+
 ## Trade-offs
 
 | Choice             | Gains                                     | Costs                                    |
@@ -38,7 +56,18 @@ Clients talk to one stable address. The load balancer forwards each request to a
 
 ## In interviews
 
-Introduce a load balancer as soon as you have more than one instance of a stateless service, and say which layer it operates at. At the staff level, discuss how the load balancer itself stays highly available (redundant pairs, anycast, or DNS across regions).
+Introduce a load balancer as soon as you have more than one instance of a stateless service, and say which layer it operates at.
+
+<Callout type="tip">
+  Name the algorithm and why it fits the workload: least connections for uneven
+  request costs, consistent hashing when cache locality matters.
+</Callout>
+
+<Callout type="staff">
+  Discuss how the load balancer itself stays highly available: redundant pairs
+  with a floating IP, anycast, or DNS across regions. Then explain what happens
+  to in-flight requests during a failover.
+</Callout>
 
 ## Common mistakes
 
@@ -47,6 +76,10 @@ Introduce a load balancer as soon as you have more than one instance of a statel
 
 ## Key takeaways
 
+<Takeaways>
+
 - Load balancers enable horizontal scaling and failover for stateless services.
 - Pick L4 or L7 deliberately; L7 buys routing features at a CPU cost.
 - The balancer must not become the new single point of failure.
+
+</Takeaways>

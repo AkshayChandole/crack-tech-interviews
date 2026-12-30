@@ -53,6 +53,36 @@ Pages read content only through the query layer in `src/lib/content` (`import { 
 
 `pnpm dev` and `pnpm build` run Velite automatically (watching for changes in dev). Generated output goes to `.velite/` and is imported as `#site/content`.
 
+### Writing lessons
+
+Besides standard Markdown (headings, lists, tables, `inline code`), lessons can use these components. Leave a blank line between a component's tags and any Markdown inside it.
+
+````mdx
+<Callout type="tip">Name the algorithm and why it fits.</Callout>
+<Callout type="staff">What a staff-level answer adds.</Callout>
+<Callout type="mistake">A trap candidates fall into.</Callout>
+
+## Key takeaways
+
+<Takeaways>
+
+- First takeaway.
+- Second takeaway.
+
+</Takeaways>
+
+```nginx
+upstream app { least_conn; server 10.0.1.10:8080; }
+```
+````
+
+- **Callout** types: `tip` (Interview tip), `staff` (Staff insight), `mistake` (Common mistake). An optional `title` overrides the label.
+- **Takeaways** wraps the list under the `## Key takeaways` heading, so the heading stays in the table of contents.
+- **Code blocks** are highlighted at build time (Shiki) with a language label and a copy button. A language Shiki doesn't know renders as plain, unhighlighted code.
+- **Tables** scroll horizontally on narrow screens.
+
+The available components are registered in `src/components/mdx/mdx-components.tsx`; using any other component fails the build when that page is rendered. CI builds with `SHOW_DRAFTS=true`, so this is caught for drafts too.
+
 ## UI components
 
 UI primitives come from [shadcn/ui](https://ui.shadcn.com) (Radix base, Nova style) and live in `src/components/ui/`. Add a component with:

@@ -11,6 +11,7 @@ import {
 } from "@/components/lesson/table-of-contents";
 import { flattenToc } from "@/components/lesson/toc";
 import { LessonsDrawer } from "@/components/lesson/lessons-drawer";
+import { mdxComponents } from "@/components/mdx/mdx-components";
 import { MDXContent } from "@/components/mdx/mdx-content";
 import {
   categoryHref,
@@ -132,7 +133,7 @@ export default async function LessonPage({
         <MobileTableOfContents items={toc} />
 
         <div className="prose prose-lg mt-8 max-w-none prose-tokens prose-headings:scroll-mt-28 prose-code:rounded-md prose-code:bg-muted prose-code:px-1.5 prose-code:py-0.5 prose-code:font-normal prose-code:before:content-none prose-code:after:content-none">
-          <MDXContent code={lesson.body} />
+          <MDXContent code={lesson.body} components={mdxComponents} />
         </div>
 
         <LessonPager previous={previous} next={next} />

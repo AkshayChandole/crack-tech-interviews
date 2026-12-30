@@ -1,3 +1,4 @@
+import rehypeShiki, { type RehypeShikiOptions } from "@shikijs/rehype";
 import rehypeSlug from "rehype-slug";
 import { defineCollection, defineConfig, s } from "velite";
 
@@ -10,6 +11,21 @@ import {
   problemFrontmatter,
 } from "./src/lib/content/schema";
 import { validateContent } from "./src/lib/content/validate";
+
+// Code blocks are highlighted at build time. With defaultColor: false, tokens
+// carry --shiki-light / --shiki-dark, switched by theme in globals.css.
+const shikiOptions: RehypeShikiOptions = {
+  themes: { light: "github-light", dark: "github-dark" },
+  defaultColor: false,
+  transformers: [
+    {
+      name: "language-label",
+      pre(node) {
+        node.properties["data-language"] = this.options.lang;
+      },
+    },
+  ],
+};
 
 const lessons = defineCollection({
   name: "Lesson",
@@ -70,8 +86,13 @@ export default defineConfig({
   collections: { lessons, problems, concepts, paths, modules, categories },
   // Validation errors fail the build instead of only being logged.
   strict: true,
-  // Heading ids use the same slugger as s.toc(), so TOC links match anchors.
-  mdx: { rehypePlugins: [rehypeSlug] },
+  mdx: {
+    rehypePlugins: [
+      // Heading ids use the same slugger as s.toc(), so TOC links match anchors.
+      rehypeSlug,
+      [rehypeShiki, shikiOptions],
+    ],
+  },
   prepare: (data) => {
     const errors = validateContent(data);
     if (errors.length > 0) {
