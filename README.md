@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/AkshayChandole/crack-tech-interviews/actions/workflows/ci.yml/badge.svg)](https://github.com/AkshayChandole/crack-tech-interviews/actions/workflows/ci.yml)
 
-Deep, visual system design interview preparation for senior and staff engineers.
+Deep, visual system design and coding interview preparation for senior and staff engineers.
 
 ## Getting started
 
@@ -34,32 +34,36 @@ Without the analytics and Sentry variables, neither is loaded.
 
 ## Scripts
 
-| Command             | Description                                                                                 |
-| ------------------- | ------------------------------------------------------------------------------------------- |
-| `pnpm dev`          | Start the development server                                                                |
-| `pnpm build`        | Create a production build                                                                   |
-| `pnpm start`        | Serve the production build                                                                  |
-| `pnpm content`      | Build and validate content with Velite                                                      |
-| `pnpm lint`         | Run ESLint                                                                                  |
-| `pnpm typecheck`    | Build content, generate route types, and run the TypeScript compiler                        |
-| `pnpm format`       | Format all files with Prettier                                                              |
-| `pnpm format:check` | Check formatting without changing files                                                     |
-| `pnpm test`         | Run unit tests once                                                                         |
-| `pnpm test:watch`   | Run unit tests in watch mode                                                                |
-| `pnpm test:e2e`     | Run Playwright smoke tests against a production build (build with `SHOW_DRAFTS=true` first) |
+| Command               | Description                                                                                  |
+| --------------------- | -------------------------------------------------------------------------------------------- |
+| `pnpm dev`            | Start the development server                                                                 |
+| `pnpm build`          | Create a production build                                                                    |
+| `pnpm start`          | Serve the production build                                                                   |
+| `pnpm content`        | Build and validate content with Velite                                                       |
+| `pnpm lint`           | Run ESLint                                                                                   |
+| `pnpm typecheck`      | Build content, generate route types, and run the TypeScript compiler                         |
+| `pnpm format`         | Format all files with Prettier                                                               |
+| `pnpm format:check`   | Check formatting without changing files                                                      |
+| `pnpm test`           | Run unit tests once                                                                          |
+| `pnpm test:watch`     | Run unit tests in watch mode                                                                 |
+| `pnpm test:e2e`       | Run Playwright smoke tests against a production build (build with `SHOW_DRAFTS=true` first)  |
+| `pnpm test:solutions` | Compile and test every coding solution (C++ and Python); pass problem ids to test only those |
 
 ## Content
 
 All content lives in `content/` and is validated against the schemas in `src/lib/content/schema.ts` (see the [content model](docs/content-model.md)):
 
-| Type     | Location                               |
-| -------- | -------------------------------------- |
-| Category | `content/<category>/category.yaml`     |
-| Module   | `content/<category>/modules/<id>.yaml` |
-| Lesson   | `content/<category>/lessons/<id>.mdx`  |
-| Problem  | `content/<category>/problems/<id>.mdx` |
-| Concept  | `content/concepts/<id>.mdx`            |
-| Path     | `content/paths/<id>.yaml`              |
+| Type           | Location                                 |
+| -------------- | ---------------------------------------- |
+| Category       | `content/<category>/category.yaml`       |
+| Module         | `content/<category>/modules/<id>.yaml`   |
+| Lesson         | `content/<category>/lessons/<id>.mdx`    |
+| Problem        | `content/<category>/problems/<id>.mdx`   |
+| Concept        | `content/concepts/<id>.mdx`              |
+| Path           | `content/paths/<id>.yaml`                |
+| Coding track   | `content/coding/track.yaml`              |
+| Coding pattern | `content/coding/patterns/<id>.yaml`      |
+| Coding problem | `content/coding/problems/<id>/index.mdx` |
 
 Invalid content fails `pnpm content`, `pnpm typecheck`, and `pnpm build`. Besides per-file schemas, every build checks that references resolve, ids are unique, prerequisites have no cycles, published items are reviewed, and problems use the required sections (`src/lib/content/validate.ts`). In `pnpm dev`, errors are logged and the last valid content stays in place.
 
@@ -100,6 +104,29 @@ upstream app { least_conn; server 10.0.1.10:8080; }
 - **Code blocks** are highlighted at build time (Shiki) with a language label and a copy button. A language Shiki doesn't know renders as plain, unhighlighted code.
 - **Tables** scroll horizontally on narrow screens.
 
+### Writing coding problems
+
+Each coding problem is a folder:
+
+```
+content/coding/problems/two-sum/
+  index.mdx                 # frontmatter, write-up, and <Solution /> tags
+  solutions/
+    brute-force.cpp  brute-force.py
+    better.cpp       better.py      # only if the problem has a better approach
+    optimal.cpp      optimal.py
+  tests/
+    tests.cpp                       # shared by every C++ approach
+    tests.py                        # shared by every Python approach
+```
+
+- Write the problem statement and examples **in your own words** and link the original through `leetcode.url`; don't copy LeetCode's text.
+- Frontmatter lists the `approaches` in order (`brute-force`, optional `better`, `optimal`) with a short `name` and `time` and `space` complexity. List the problem under its pattern in `content/coding/patterns/<id>.yaml`.
+- The page needs these `##` sections in order: Problem statement, Examples, Constraints, How to approach it, Brute force, Better (only when declared), Optimal, Worked example, Edge cases & common mistakes, Follow-up questions. Each approach section has the `###` sub-sections Intuition, Algorithm, Code, and Complexity. The build fails otherwise.
+- Under each `### Code`, `<Solution approach="optimal" />` shows that approach's files as C++ and Python tabs.
+- Solution files hold only the `Solution` class, as on LeetCode. C++ files are compiled with `scripts/solutions/prelude.hpp` (standard headers and `using namespace std`). `tests.cpp` has a `main()` that calls `expect_eq(actual, expected, "label")` and returns `testing::finish()`; `tests.py` defines `run(Solution, expect_eq)`. Keep large cases small enough for the brute force to finish in a few seconds.
+- Run `pnpm test:solutions two-sum` while writing. CI runs every problem, so wrong or non-compiling code can't be merged.
+
 The available components are registered in `src/components/mdx/mdx-components.tsx`; using any other component fails the build when that page is rendered. CI builds with `SHOW_DRAFTS=true`, so this is caught for drafts too.
 
 ## UI components
@@ -124,14 +151,14 @@ Review the diff before committing: if the CLI adds color variables to `src/app/g
 
 `main` is protected. Every change goes through a pull request from its own branch, one focused commit per pull request. See the [roadmap](docs/roadmap.md) for the delivery workflow.
 
-CI runs on every pull request and on pushes to `main`: format check, lint, typecheck, unit tests, build, and Playwright smoke tests. Run the same checks locally before pushing:
+CI runs on every pull request and on pushes to `main`: format check, lint, typecheck, unit tests, solution tests, build, and Playwright smoke tests. Run the same checks locally before pushing:
 
 ```bash
-pnpm format:check && pnpm lint && pnpm typecheck && pnpm test
+pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm test:solutions
 ```
 
 ```bash
 SHOW_DRAFTS=true pnpm build && pnpm test:e2e
 ```
 
-The first run of `pnpm test:e2e` needs Playwright's browser: `pnpm exec playwright install chromium`.
+The first run of `pnpm test:e2e` needs Playwright's browser: `pnpm exec playwright install chromium`. `pnpm test:solutions` needs a C++20 compiler (`c++`, or set `CXX`) and Python 3.9 or later (`python3`, or set `PYTHON`).
