@@ -17,6 +17,7 @@ import {
 } from "@/components/lesson/table-of-contents";
 import { flattenToc } from "@/components/lesson/toc";
 import { mdxComponents } from "@/components/mdx/mdx-components";
+import { ProgressActions } from "@/features/progress/components";
 import { MDXContent } from "@/components/mdx/mdx-content";
 import { ProblemSidebar } from "@/components/problem/problem-sidebar";
 import { ThinkFirstToggle } from "@/components/problem/think-first-toggle";
@@ -111,7 +112,10 @@ export default async function ProblemPage({
         ]}
         meta={`${problem.estimatedInterviewTime} min interview`}
       >
-        <ThinkFirstToggle />
+        <div className="flex flex-wrap gap-2">
+          <ProgressActions id={problem.id} />
+          <ThinkFirstToggle />
+        </div>
       </ItemHeader>
 
       <MobileTableOfContents items={timeline} />

@@ -64,7 +64,7 @@ Steps run in order. A step's scope can be split further if it turns out larger t
 
 | # | Status | Pull request | Done when |
 |---|---|---|---|
-| 22 | ☐ | `feat: add local progress tracking and bookmarks` | Mark complete and bookmark persist across reloads and sync across tabs |
+| 22 | ☑ | `feat: add local progress tracking and bookmarks` | Mark complete and bookmark persist across reloads and sync across tabs |
 | 23 | ☐ | `feat: add search index and ⌘K palette` | Search finds lessons, problems, and concepts, including aliases |
 | 24 | ☐ | `feat: add page feedback and report-issue link` | Feedback recorded; issue link pre-fills page details |
 

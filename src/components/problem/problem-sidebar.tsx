@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { CompletionMark } from "@/features/progress/components";
 import { problemHref, problemsHref } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
@@ -35,13 +36,14 @@ export function ProblemSidebar({
                 href={problemHref(problem)}
                 aria-current={isCurrent ? "page" : undefined}
                 className={cn(
-                  "-ml-px block border-l py-1.5 pr-2 pl-3 transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
+                  "-ml-px flex items-center gap-2 border-l py-1.5 pr-2 pl-3 transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
                   isCurrent
                     ? "border-primary font-medium text-primary"
                     : "border-transparent text-muted-foreground hover:border-border hover:text-foreground",
                 )}
               >
                 {problem.title}
+                <CompletionMark id={problem.id} />
               </Link>
             </li>
           );

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { CompletedCount } from "@/features/progress/components";
 import {
   content,
   difficultyLabel,
@@ -46,6 +47,10 @@ export default async function PathPage({ params }: PageProps<"/paths/[id]">) {
         <h1 className="text-4xl font-semibold tracking-tight">{path.title}</h1>
         <p className="text-lg text-muted-foreground">{path.description}</p>
         <p className="text-sm text-muted-foreground">For: {path.audience}</p>
+        <CompletedCount
+          className="mt-2 max-w-sm"
+          ids={groups.flatMap((group) => group.items.map((item) => item.id))}
+        />
       </header>
 
       <ol className="flex flex-col gap-8">

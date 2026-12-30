@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 
+import { CompletionMark } from "@/features/progress/components";
 import { lessonHref, type ModuleWithLessons } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
@@ -37,13 +38,14 @@ export function LessonSidebar({
                       href={lessonHref(lesson)}
                       aria-current={isCurrent ? "page" : undefined}
                       className={cn(
-                        "-ml-px block border-l py-1.5 pr-2 pl-3 transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
+                        "-ml-px flex items-center gap-2 border-l py-1.5 pr-2 pl-3 transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
                         isCurrent
                           ? "border-primary font-medium text-primary"
                           : "border-transparent text-muted-foreground hover:border-border hover:text-foreground",
                       )}
                     >
                       {lesson.title}
+                      <CompletionMark id={lesson.id} />
                     </Link>
                   </li>
                 );

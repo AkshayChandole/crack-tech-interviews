@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowRight, BookOpen, Route } from "lucide-react";
 
 import { ProblemCard } from "@/components/problem/problem-card";
+import { CompletedCount } from "@/features/progress/components";
 import {
   content,
   countLabel,
@@ -82,6 +83,7 @@ export default async function CategoryPage({
                     <BookOpen aria-hidden="true" className="size-4" />
                     {countLabel(lessons.length, "lesson")}
                   </span>
+                  <CompletedCount ids={lessons.map((lesson) => lesson.id)} />
                 </Link>
               </li>
             ))}

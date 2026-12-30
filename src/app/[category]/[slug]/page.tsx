@@ -18,6 +18,7 @@ import {
 } from "@/components/lesson/table-of-contents";
 import { flattenToc } from "@/components/lesson/toc";
 import { mdxComponents } from "@/components/mdx/mdx-components";
+import { ProgressActions } from "@/features/progress/components";
 import { MDXContent } from "@/components/mdx/mdx-content";
 import {
   categoryHref,
@@ -99,7 +100,9 @@ export default async function LessonPage({
           seniorityLabel(lesson.seniority),
         ]}
         meta={readingTimeLabel(lesson.metadata.readingTime)}
-      />
+      >
+        <ProgressActions id={lesson.id} />
+      </ItemHeader>
 
       <MobileTableOfContents items={toc} />
 
