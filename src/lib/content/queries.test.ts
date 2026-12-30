@@ -118,6 +118,7 @@ function source(): ContentSource {
         items: ["load-balancing"],
       },
     ],
+    scenarios: [],
     diagrams: [
       {
         id: "lb",

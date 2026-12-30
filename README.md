@@ -80,6 +80,7 @@ upstream app { least_conn; server 10.0.1.10:8080; }
 - **Takeaways** wraps the list under the `## Key takeaways` heading, so the heading stays in the table of contents.
 - **Concept**: `<Concept id="health-check">health checks</Concept>` (or self-closing, showing the concept's term) renders the term with a definition card. An unknown id fails the build. Also list the concept in the frontmatter `concepts`, so it appears under "Concepts" and on the concept's page.
 - **Diagram**: `<Diagram id="load-balancer-overview" />` shows a registered diagram (`content/diagrams/<id>/` with `meta.yaml`, `light.svg`, `dark.svg`) in the current theme, with a zoomable full-screen view. `alt` text is required; an unknown id fails the build.
+- **Scenario**: `<Scenario id="lb-round-robin" />` plays an animated, step-through scenario from `content/scenarios/<id>.yaml` (format in the [content model](docs/content-model.md#42-interactive--animated-scenarios)). An unknown id fails the build.
 - **ThinkFirst** (problems): `<ThinkFirst question="…" hints={["…", "…"]}>solution</ThinkFirst>` pauses the reader with a question and optional hints before revealing the wrapped solution. Readers can turn prompts off.
 - **LevelComparison** (problems): `<LevelComparison><Senior>…</Senior><Staff>…</Staff></LevelComparison>` shows what a senior answer covers next to what a staff answer adds.
 - **Code blocks** are highlighted at build time (Shiki) with a language label and a copy button. A language Shiki doesn't know renders as plain, unhighlighted code.

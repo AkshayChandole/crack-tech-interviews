@@ -186,26 +186,31 @@ Rules: SVG only (no PNG), light and dark variants, `alt` text required. Usage in
 
 ### 4.2 Interactive / animated scenarios
 
-Authors describe an animation as **data**; a single scenario engine renders all of them with play / pause / step controls, narration, dark mode, and a `prefers-reduced-motion` fallback.
+Authors describe an animation as **data** in `content/scenarios/<id>.yaml`; one scenario engine (`src/lib/scenarios/engine.ts`) compiles every scenario into frames, and one player renders them with play / pause / step controls, narration, dark mode, and a `prefers-reduced-motion` fallback (an arrow instead of a moving packet).
 
 ```yaml
 id: lb-round-robin
-title: Round-robin load balancing with a failed server
-nodes: [client, lb, server-a, server-b, server-c]
+title: Round-robin load balancing with a failing server
+nodes:                       # placed on a grid: at: [column, row], 0–7
+  - { id: client, label: Client, type: client, at: [0, 1] }
+  - { id: lb, label: Load balancer, type: service, at: [1, 1] }
+  - { id: server-a, label: Server A, type: service, at: [2, 0] }
+edges:                       # connections drawn between nodes
+  - [client, lb]
+  - [lb, server-a]
 steps:
-  - request: client -> lb
+  - action: request          # request | response: a packet travels along an edge
+    from: client
+    to: lb
     narration: The client sends a request to the load balancer.
-  - route: lb -> server-a
-    narration: Round robin picks the next server in rotation.
-  - fail: server-b
-    narration: A health check marks server B as unhealthy.
-  - route: lb -> server-c
-    narration: Traffic skips B and goes to C.
+  - action: fail             # fail | recover | highlight: a node changes state
+    node: server-a
+    narration: Server A starts failing its health checks.
 ```
 
-Usage in MDX: `<Scenario id="lb-round-robin" />`.
+Node `type` picks the diagram palette color: `client`, `service`, `database`, `cache`, `queue`, or `external`. The build fails on unknown nodes, overlapping positions, or traffic between nodes without an edge.
 
-The exact scenario schema (node types, layout, step actions) will be finalized when the scenario engine is designed.
+Usage in MDX: `<Scenario id="lb-round-robin" />`.
 
 ---
 

@@ -6,6 +6,7 @@ import type {
   Module,
   Path,
   Problem,
+  Scenario,
 } from "#site/content";
 
 // Pure query functions over validated content. src/lib/content/index.ts binds
@@ -21,6 +22,7 @@ export interface ContentSource {
   modules: Module[];
   categories: Category[];
   diagrams: Diagram[];
+  scenarios: Scenario[];
 }
 
 export interface QueryOptions {
@@ -54,6 +56,7 @@ export function createContentQueries(
   const conceptsById = new Map(source.concepts.map((c) => [c.id, c]));
   const pathsById = new Map(source.paths.map((p) => [p.id, p]));
   const diagramsById = new Map(source.diagrams.map((d) => [d.id, d]));
+  const scenariosById = new Map(source.scenarios.map((s) => [s.id, s]));
 
   // Lessons and problems share one id namespace (enforced by validate.ts).
   const getItem = (id: string): Item | undefined => {
@@ -158,6 +161,7 @@ export function createContentQueries(
       ),
 
     getDiagram: (id: string): Diagram | undefined => diagramsById.get(id),
+    getScenario: (id: string): Scenario | undefined => scenariosById.get(id),
 
     getPaths: (): Path[] => source.paths,
     getPath: (id: string): PathWithItems | undefined => {

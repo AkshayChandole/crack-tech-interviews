@@ -7,6 +7,7 @@ import { CodeBlock } from "./code-block";
 import { Concept } from "./concept";
 import { Diagram } from "./diagram";
 import { LevelComparison, Senior, Staff } from "./level-comparison";
+import { Scenario } from "./scenario";
 import { Table } from "./table";
 import { Takeaways } from "./takeaways";
 
@@ -16,6 +17,7 @@ export const mdxComponents: MDXComponents = {
   Callout,
   Concept,
   Diagram,
+  Scenario,
   Takeaways,
   ThinkFirst,
   LevelComparison,

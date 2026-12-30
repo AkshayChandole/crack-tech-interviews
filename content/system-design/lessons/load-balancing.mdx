@@ -31,6 +31,10 @@ Clients talk to one stable address. The load balancer forwards each request to a
 - **Algorithms:** round robin, weighted round robin, least connections, and <Concept id="consistent-hashing">consistent hashing</Concept> when requests for the same key should land on the same server.
 - **<Concept id="health-check">Health checks</Concept>:** active probes (e.g. `GET /healthz` every few seconds) plus passive detection from failed requests.
 
+Step through what happens when one server starts failing:
+
+<Scenario id="lb-round-robin" />
+
 A minimal L7 setup in NGINX: least-connections balancing, with a server taken out of rotation after repeated failures.
 
 ```nginx
