@@ -1,4 +1,7 @@
+import { type ApproachId, approachSectionTitles } from "@/lib/content/coding";
 import { type Scenario, validateScenario } from "@/lib/scenarios/engine";
+
+export { approachSectionTitles };
 
 // Cross-content checks that a per-file schema can't express: references must
 // resolve, ids must be unique, prerequisites must not form cycles, published
@@ -61,13 +64,6 @@ export const requiredProblemSections = [
   "45-minute interview timeline",
 ] as const;
 
-// Headings (h2) of an approach section, by approach id.
-export const approachSectionTitles = {
-  "brute-force": "Brute force",
-  better: "Better",
-  optimal: "Optimal",
-} as const;
-
 // Sub-sections (h3) every approach section must have, in this order.
 export const requiredApproachSubsections = [
   "Intuition",
@@ -79,7 +75,7 @@ export const requiredApproachSubsections = [
 // Top-level (h2) headings of a coding problem, in order. The approach
 // sections come from its frontmatter, so "Better" appears only when declared.
 export function requiredCodingSections(
-  approaches: { id: keyof typeof approachSectionTitles }[],
+  approaches: { id: ApproachId }[],
 ): string[] {
   return [
     "Problem statement",

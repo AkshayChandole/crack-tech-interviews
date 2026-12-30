@@ -1,13 +1,13 @@
 import Link from "next/link";
 
-import { conceptHref, itemHref } from "@/lib/content";
+import {
+  conceptHref,
+  itemHref,
+  itemTypeLabel,
+  type LinkableItem,
+} from "@/lib/content";
 
-interface LinkedItem {
-  id: string;
-  title: string;
-  type: "lesson" | "problem";
-  category: string;
-}
+type LinkedItem = LinkableItem & { title: string };
 
 function ItemList({ items }: { items: LinkedItem[] }) {
   return (
@@ -21,7 +21,7 @@ function ItemList({ items }: { items: LinkedItem[] }) {
             {item.title}
           </Link>
           <span className="ml-2 text-xs text-muted-foreground">
-            {item.type === "lesson" ? "Lesson" : "Problem"}
+            {itemTypeLabel(item.type)}
           </span>
         </li>
       ))}

@@ -3,15 +3,14 @@ import { dirname, join, relative } from "node:path";
 
 import { codeToHtml } from "shiki";
 
-import type { approachIds, codeLanguages } from "./schema";
+import type { ApproachId, CodeLanguage } from "./coding";
 
 // Loads a coding problem's solution files at build time (from velite.config.ts).
 // Each approach lives in solutions/<approach>.cpp and solutions/<approach>.py
 // next to the problem's index.mdx; scripts/test-solutions.mjs compiles and
 // tests the same files, so the page only ever shows code that passes.
 
-type ApproachId = (typeof approachIds)[number];
-type Language = (typeof codeLanguages)[number];
+type Language = CodeLanguage;
 
 export interface SolutionCode {
   source: string;

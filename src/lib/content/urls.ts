@@ -17,12 +17,19 @@ export function problemHref(problem: { category: string; id: string }): string {
   return `/${problem.category}/problems/${problem.id}`;
 }
 
-export function itemHref(item: {
-  type: "lesson" | "problem";
-  category: string;
-  id: string;
-}): string {
-  return item.type === "lesson" ? lessonHref(item) : problemHref(item);
+export type LinkableItem =
+  | { type: "lesson" | "problem"; category: string; id: string }
+  | { type: "coding-problem"; id: string };
+
+export function itemHref(item: LinkableItem): string {
+  switch (item.type) {
+    case "lesson":
+      return lessonHref(item);
+    case "problem":
+      return problemHref(item);
+    case "coding-problem":
+      return codingProblemHref(item.id);
+  }
 }
 
 export function conceptHref(conceptId: string): string {

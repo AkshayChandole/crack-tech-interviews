@@ -1,5 +1,9 @@
 import { s } from "velite";
 
+import { approachIds, codingDifficulties } from "./coding";
+
+export { approachIds, codeLanguages, codingDifficulties } from "./coding";
+
 // Frontmatter schemas from docs/content-model.md. Kept free of Velite's
 // context-dependent helpers (s.mdx, s.toc, …) so they can be unit tested;
 // velite.config.ts adds the computed fields.
@@ -109,10 +113,6 @@ export const categorySchema = s
 // Coding track (content/coding/). Coding problems are LeetCode-style problems
 // grouped by pattern; each one ships tested C++ and Python solutions for up to
 // three approaches. See docs/content-model.md.
-export const codingDifficulties = ["easy", "medium", "hard"] as const;
-// Approaches always appear in this order; "better" is optional.
-export const approachIds = ["brute-force", "better", "optimal"] as const;
-export const codeLanguages = ["cpp", "python"] as const;
 
 // Big-O expression shown in complexity badges, e.g. "O(n log n)".
 const bigO = s.string().regex(/^O\(.+\)$/, 'Must look like "O(…)"');

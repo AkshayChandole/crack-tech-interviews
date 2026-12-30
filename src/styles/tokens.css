@@ -40,6 +40,11 @@
   --callout-staff: #6d28d9;
   --callout-mistake: #b91c1c;
 
+  /* Coding problem difficulty (text on --background and --muted). */
+  --difficulty-easy: #047857;
+  --difficulty-medium: #92400e;
+  --difficulty-hard: #b91c1c;
+
   /* Diagram palette: one fixed color per component type. */
   --diagram-client: #334155;
   --diagram-client-subtle: #f1f5f9;
@@ -87,6 +92,10 @@
   --callout-tip: #2dd4bf;
   --callout-staff: #c4b5fd;
   --callout-mistake: #fca5a5;
+
+  --difficulty-easy: #34d399;
+  --difficulty-medium: #fbbf24;
+  --difficulty-hard: #fca5a5;
 
   --diagram-client: #e2e8f0;
   --diagram-client-subtle: #1e293b;
