@@ -44,8 +44,19 @@ export const requiredProblemSections = [
   "45-minute interview timeline",
 ] as const;
 
+// Lesson ids become /<category>/<id>, so they can't shadow static routes.
+export const reservedLessonIds = ["problems"] as const;
+
 export function validateContent(data: ContentData): string[] {
   const errors: string[] = [];
+
+  for (const lesson of data.lessons) {
+    if ((reservedLessonIds as readonly string[]).includes(lesson.id)) {
+      errors.push(
+        `lesson "${lesson.id}": id is reserved for a route (/${lesson.category}/${lesson.id})`,
+      );
+    }
+  }
   const items = [
     ...data.lessons.map((item) => ({ ...item, kind: "lesson" })),
     ...data.problems.map((item) => ({ ...item, kind: "problem" })),

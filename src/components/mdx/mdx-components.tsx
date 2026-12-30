@@ -1,7 +1,10 @@
 import type { MDXComponents } from "mdx/types";
 
+import { ThinkFirst } from "@/components/problem/think-first";
+
 import { Callout } from "./callout";
 import { CodeBlock } from "./code-block";
+import { LevelComparison, Senior, Staff } from "./level-comparison";
 import { Table } from "./table";
 import { Takeaways } from "./takeaways";
 
@@ -10,6 +13,10 @@ import { Takeaways } from "./takeaways";
 export const mdxComponents: MDXComponents = {
   Callout,
   Takeaways,
+  ThinkFirst,
+  LevelComparison,
+  Senior,
+  Staff,
   table: Table,
   pre: CodeBlock,
 };

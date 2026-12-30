@@ -11,6 +11,8 @@ export interface TocItem {
   id: string;
   title: string;
   depth: number;
+  // Optional annotation shown under the title (e.g. "0–3 min").
+  note?: string;
 }
 
 // Flattens Velite's nested TOC, keeping headings up to `maxDepth` (1 = h2).

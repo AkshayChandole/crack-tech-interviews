@@ -123,6 +123,19 @@ export function createContentQueries(
       };
     },
 
+    // Previous and next problem in the category's problem order.
+    getProblemNeighbors: (categoryId: string, id: string) => {
+      const problems = getProblems(categoryId);
+      const index = problems.findIndex((problem) => problem.id === id);
+      return {
+        previous: index > 0 ? problems[index - 1] : undefined,
+        next:
+          index >= 0 && index < problems.length - 1
+            ? problems[index + 1]
+            : undefined,
+      };
+    },
+
     // Visible items that list `id` as a prerequisite or related item.
     getBacklinks: (id: string): Item[] =>
       [...source.lessons, ...source.problems].filter(

@@ -1,26 +1,24 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
-import { lessonHref } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
-interface PagerLesson {
-  id: string;
+export interface PagerTarget {
   title: string;
-  category: string;
+  href: string;
 }
 
 function PagerLink({
-  lesson,
+  target,
   direction,
 }: {
-  lesson: PagerLesson;
+  target: PagerTarget;
   direction: "previous" | "next";
 }) {
   const isNext = direction === "next";
   return (
     <Link
-      href={lessonHref(lesson)}
+      href={target.href}
       rel={isNext ? "next" : "prev"}
       className={cn(
         "group flex flex-col gap-1 rounded-lg border p-4 transition-colors hover:border-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
@@ -33,27 +31,29 @@ function PagerLink({
         {isNext && <ArrowRight aria-hidden="true" className="size-4" />}
       </span>
       <span className="font-medium group-hover:text-primary">
-        {lesson.title}
+        {target.title}
       </span>
     </Link>
   );
 }
 
-export function LessonPager({
+export function ItemPager({
+  label,
   previous,
   next,
 }: {
-  previous?: PagerLesson;
-  next?: PagerLesson;
+  label: string;
+  previous?: PagerTarget;
+  next?: PagerTarget;
 }) {
   if (!previous && !next) return null;
   return (
     <nav
-      aria-label="Previous and next lessons"
+      aria-label={label}
       className="mt-12 grid gap-4 border-t pt-8 sm:grid-cols-2"
     >
-      {previous && <PagerLink lesson={previous} direction="previous" />}
-      {next && <PagerLink lesson={next} direction="next" />}
+      {previous && <PagerLink target={previous} direction="previous" />}
+      {next && <PagerLink target={next} direction="next" />}
     </nav>
   );
 }

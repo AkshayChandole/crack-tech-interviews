@@ -57,6 +57,16 @@ describe("validateContent", () => {
     expect(validateContent(validData())).toEqual([]);
   });
 
+  it("rejects lesson ids reserved for routes", () => {
+    const data = validData();
+    data.lessons[0].id = "problems";
+    data.modules[0].items[0] = "problems";
+    data.lessons[1].prerequisites = ["problems"];
+    expect(validateContent(data)).toContain(
+      'lesson "problems": id is reserved for a route (/system-design/problems)',
+    );
+  });
+
   describe("unique ids", () => {
     it("rejects a lesson and a problem sharing an id", () => {
       const data = validData();

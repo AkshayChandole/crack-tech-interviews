@@ -13,12 +13,14 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 
-// Mobile container for the lesson sidebar. Keyed by pathname so the drawer
-// closes after navigating to another lesson.
-export function LessonsDrawer({
+// Mobile container for a page's left sidebar. Keyed by pathname so the drawer
+// closes after navigating.
+export function NavDrawer({
+  label,
   title,
   children,
 }: {
+  label: string;
   title: string;
   children: React.ReactNode;
 }) {
@@ -29,15 +31,13 @@ export function LessonsDrawer({
       <SheetTrigger asChild>
         <Button variant="outline" size="sm">
           <ListTree aria-hidden="true" />
-          Lessons
+          {label}
         </Button>
       </SheetTrigger>
       <SheetContent side="left" className="overflow-y-auto">
         <SheetHeader>
           <SheetTitle>{title}</SheetTitle>
-          <SheetDescription className="sr-only">
-            Lessons in this category
-          </SheetDescription>
+          <SheetDescription className="sr-only">{label}</SheetDescription>
         </SheetHeader>
         <div className="px-2 pb-6">{children}</div>
       </SheetContent>

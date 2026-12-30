@@ -73,6 +73,7 @@ updated: 2026-10-23
 - All references must resolve, or the build fails: `prerequisites`, `related`, `concepts`, a concept's `lesson`, path items, module items, and category modules and problems.
 - Every lesson is listed in the `items` of the module it names, every module in its category's `modules`, and every problem in its category's `problems`.
 - Prerequisite references must not form a cycle.
+- Lesson ids can't shadow static routes: `problems` is reserved (`/<category>/problems` is the problems index).
 - **Review gate:** an item with `status: published` must have a complete `review` block, and may only list published items as `prerequisites` or `related`. Drafts and in-review items are excluded from production by the content query layer (`lib/content`).
 
 ### 3.2 `lesson`
@@ -110,7 +111,7 @@ estimatedInterviewTime: 45          # minutes
 focusAreas: [sharding, caching, consistency]
 ```
 
-**Required sections, in order** (validated at build time). Each is an `##` heading whose text must match exactly; the list lives in `requiredProblemSections` in `src/lib/content/validate.ts`. Notes in parentheses below are guidance, not part of the heading.
+**Required sections, in order** (validated at build time). Each is an `##` heading whose text must match exactly; the list lives in `requiredProblemSections` in `src/lib/content/validate.ts`. Notes in parentheses below are guidance, not part of the heading. The problem page shows these sections as an interview timeline; the minute ranges live in `src/lib/content/problem-timeline.ts`.
 
 1. Problem statement & clarifying questions
 2. Functional & non-functional requirements

@@ -78,6 +78,8 @@ upstream app { least_conn; server 10.0.1.10:8080; }
 
 - **Callout** types: `tip` (Interview tip), `staff` (Staff insight), `mistake` (Common mistake). An optional `title` overrides the label.
 - **Takeaways** wraps the list under the `## Key takeaways` heading, so the heading stays in the table of contents.
+- **ThinkFirst** (problems): `<ThinkFirst question="…" hints={["…", "…"]}>solution</ThinkFirst>` pauses the reader with a question and optional hints before revealing the wrapped solution. Readers can turn prompts off.
+- **LevelComparison** (problems): `<LevelComparison><Senior>…</Senior><Staff>…</Staff></LevelComparison>` shows what a senior answer covers next to what a staff answer adds.
 - **Code blocks** are highlighted at build time (Shiki) with a language label and a copy button. A language Shiki doesn't know renders as plain, unhighlighted code.
 - **Tables** scroll horizontally on narrow screens.
 

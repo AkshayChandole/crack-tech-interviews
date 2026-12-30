@@ -269,6 +269,21 @@ describe("getLessonNeighbors", () => {
   });
 });
 
+describe("getProblemNeighbors", () => {
+  it("follows the category's problem order and skips hidden problems", () => {
+    expect(
+      production.getProblemNeighbors("system-design", "url-shortener").next?.id,
+    ).toBe("chat");
+    expect(
+      development.getProblemNeighbors("system-design", "url-shortener").next
+        ?.id,
+    ).toBe("draft-problem");
+    expect(
+      production.getProblemNeighbors("system-design", "chat").previous?.id,
+    ).toBe("url-shortener");
+  });
+});
+
 describe("backlinks", () => {
   it("lists visible items that reference an item", () => {
     expect(ids(production.getBacklinks("sharding"))).toEqual(["chat"]);

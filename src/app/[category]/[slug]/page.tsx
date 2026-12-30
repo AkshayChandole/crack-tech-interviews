@@ -1,26 +1,28 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { LessonPager } from "@/components/lesson/lesson-pager";
+import {
+  ContentLayout,
+  proseClassName,
+} from "@/components/content-page/content-layout";
+import { ItemHeader } from "@/components/content-page/item-header";
+import { ItemPager } from "@/components/content-page/item-pager";
 import { LessonSidebar } from "@/components/lesson/lesson-sidebar";
-import { ReadingProgress } from "@/components/lesson/reading-progress";
 import {
   MobileTableOfContents,
   TableOfContents,
 } from "@/components/lesson/table-of-contents";
 import { flattenToc } from "@/components/lesson/toc";
-import { LessonsDrawer } from "@/components/lesson/lessons-drawer";
 import { mdxComponents } from "@/components/mdx/mdx-components";
 import { MDXContent } from "@/components/mdx/mdx-content";
 import {
   categoryHref,
   content,
   difficultyLabel,
+  lessonHref,
   lessonKindLabel,
   readingTimeLabel,
   seniorityLabel,
-  statusLabel,
 } from "@/lib/content";
 
 export function generateStaticParams() {
@@ -65,83 +67,47 @@ export default async function LessonPage({
     lesson.category,
     lesson.id,
   );
-  const sidebar = <LessonSidebar tree={tree} currentLessonId={lesson.id} />;
   const toc = flattenToc(lesson.toc);
+  const toTarget = (item?: typeof previous) =>
+    item && { title: item.title, href: lessonHref(item) };
 
   return (
-    <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[16rem_minmax(0,1fr)] xl:grid-cols-[16rem_minmax(0,1fr)_14rem]">
-      <ReadingProgress targetId="lesson-article" />
+    <ContentLayout
+      sidebar={<LessonSidebar tree={tree} currentLessonId={lesson.id} />}
+      drawerLabel="Lessons"
+      drawerTitle={category?.title ?? "Lessons"}
+      rightRail={<TableOfContents items={toc} />}
+    >
+      <ItemHeader
+        crumbs={[
+          {
+            label: category?.title ?? lesson.category,
+            href: categoryHref(lesson.category),
+          },
+          { label: lessonModule?.title ?? lesson.module },
+        ]}
+        title={lesson.title}
+        summary={lesson.summary}
+        status={lesson.status}
+        pills={[
+          lessonKindLabel(lesson.kind),
+          difficultyLabel(lesson.difficulty),
+          seniorityLabel(lesson.seniority),
+        ]}
+        meta={readingTimeLabel(lesson.metadata.readingTime)}
+      />
 
-      {/* Sticky below the 3.5rem header; scrolls on its own when long. */}
-      <aside className="sticky top-14 hidden h-[calc(100svh-3.5rem)] overflow-y-auto py-10 lg:block">
-        {sidebar}
-      </aside>
+      <MobileTableOfContents items={toc} />
 
-      <article
-        id="lesson-article"
-        className="mx-auto w-full max-w-3xl py-10 sm:py-14"
-      >
-        <div className="mb-6 lg:hidden">
-          <LessonsDrawer title={category?.title ?? "Lessons"}>
-            {sidebar}
-          </LessonsDrawer>
-        </div>
-        <header className="flex flex-col gap-4 border-b pb-8">
-          <nav aria-label="Breadcrumb">
-            <ol className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
-              <li>
-                <Link
-                  href={categoryHref(lesson.category)}
-                  className="hover:text-foreground"
-                >
-                  {category?.title}
-                </Link>
-              </li>
-              <li aria-hidden="true">›</li>
-              <li>{lessonModule?.title}</li>
-            </ol>
-          </nav>
+      <div className={proseClassName}>
+        <MDXContent code={lesson.body} components={mdxComponents} />
+      </div>
 
-          <div className="flex flex-col gap-3">
-            <h1 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
-              {lesson.title}
-            </h1>
-            <p className="text-lg text-muted-foreground">{lesson.summary}</p>
-          </div>
-
-          <ul className="flex flex-wrap items-center gap-2 text-sm">
-            {lesson.status !== "published" && (
-              <li className="rounded-md bg-brand-subtle px-2 py-0.5 font-medium text-brand-subtle-foreground">
-                {statusLabel(lesson.status)}
-              </li>
-            )}
-            <li className="rounded-md bg-secondary px-2 py-0.5 text-secondary-foreground">
-              {lessonKindLabel(lesson.kind)}
-            </li>
-            <li className="rounded-md bg-secondary px-2 py-0.5 text-secondary-foreground">
-              {difficultyLabel(lesson.difficulty)}
-            </li>
-            <li className="rounded-md bg-secondary px-2 py-0.5 text-secondary-foreground">
-              {seniorityLabel(lesson.seniority)}
-            </li>
-            <li className="text-muted-foreground">
-              {readingTimeLabel(lesson.metadata.readingTime)}
-            </li>
-          </ul>
-        </header>
-
-        <MobileTableOfContents items={toc} />
-
-        <div className="prose prose-lg mt-8 max-w-none prose-tokens prose-headings:scroll-mt-28 prose-code:rounded-md prose-code:bg-muted prose-code:px-1.5 prose-code:py-0.5 prose-code:font-normal prose-code:before:content-none prose-code:after:content-none">
-          <MDXContent code={lesson.body} components={mdxComponents} />
-        </div>
-
-        <LessonPager previous={previous} next={next} />
-      </article>
-
-      <aside className="sticky top-14 hidden h-[calc(100svh-3.5rem)] overflow-y-auto py-14 xl:block">
-        <TableOfContents items={toc} />
-      </aside>
-    </div>
+      <ItemPager
+        label="Previous and next lessons"
+        previous={toTarget(previous)}
+        next={toTarget(next)}
+      />
+    </ContentLayout>
   );
 }
