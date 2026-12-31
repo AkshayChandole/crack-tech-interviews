@@ -160,7 +160,26 @@ groups:
 
 ### 3.6 `coding-problem`
 
-LeetCode-style problems live in their own track, `content/coding/`, grouped by **pattern** (hashing, two pointers, sliding window, …) rather than by module. The track file orders patterns, and each pattern file orders its problems.
+Coding interview problems live in their own track, `content/coding/`, grouped by **pattern**, a topic such as arrays, hashing, or sliding window, rather than by module. The track file orders patterns, and each pattern file orders its problems.
+
+A pattern's `problems` list mixes written problems (by id) with **planned** ones that aren't written yet. The Coding hub lists planned problems as "Coming soon", with a link to LeetCode when there is one:
+
+```yaml
+id: arrays
+title: Arrays
+summary: …
+problems:
+  - two-sum                         # written: content/coding/problems/two-sum/
+  - id: rotate-array                # planned
+    title: Rotate Array
+    difficulty: medium
+    leetcode: { number: 189, url: https://leetcode.com/problems/rotate-array/ }
+  - id: second-largest-element      # planned, not on LeetCode
+    title: Second largest element in an array
+    difficulty: easy
+```
+
+To write a planned problem, create its folder with the same id and replace the entry with the id. Drafts are also shown as "Coming soon" in production.
 
 ```yaml
 id: two-sum
@@ -170,7 +189,7 @@ summary: …
 difficulty: easy            # easy | medium | hard
 pattern: hashing            # the pattern it's listed under
 tags: [array, hash-map]
-leetcode: { number: 1, url: https://leetcode.com/problems/two-sum/ }
+leetcode: { number: 1, url: https://leetcode.com/problems/two-sum/ }   # optional; add premium: true for Premium problems
 approaches:                 # brute-force, optional better, optimal, in that order
   - { id: brute-force, name: Check every pair, time: O(n²), space: O(1) }
   - { id: optimal, name: One-pass hash map, time: O(n), space: O(n) }
@@ -184,6 +203,7 @@ updated: 2026-12-31
 - Required `##` sections, in order: Problem statement, Examples, Constraints, How to approach it, one section per approach (Brute force, Better, Optimal), Worked example, Edge cases & common mistakes, Follow-up questions. Each approach section has `###` Intuition, Algorithm, Code, Complexity.
 - Coding problems share the lesson/problem id namespace (progress and bookmarks are keyed by id), but they don't take prerequisites or concepts yet, and `related` links only to other coding problems.
 - Problem statements are written in our own words, with a link to the original.
+- Planned ids reserve their place in the shared namespace, and each LeetCode problem may appear only once across written and planned entries, so the track never repeats a problem.
 
 ## 4. Diagrams
 
@@ -277,7 +297,7 @@ content/
   coding/
     track.yaml                   # ordered pattern ids
     patterns/
-      hashing.yaml               # pattern metadata + ordered problem ids
+      hashing.yaml               # pattern metadata + ordered problems (written ids and planned entries)
     problems/
       two-sum/
         index.mdx

@@ -349,6 +349,46 @@ describe("validateContent", () => {
       );
     });
 
+    it("accepts planned problems mixed in with written ones", () => {
+      const data = validData();
+      data.codingProblems[0].leetcode = {
+        url: "https://leetcode.com/problems/two-sum/",
+      };
+      data.codingPatterns[0].problems.push(
+        {
+          id: "group-anagrams",
+          leetcode: { url: "https://leetcode.com/problems/group-anagrams/" },
+        },
+        { id: "most-frequent-element" },
+      );
+      expect(validateContent(data)).toEqual([]);
+    });
+
+    it("reserves planned ids in the shared namespace", () => {
+      const data = validData();
+      data.codingPatterns[0].problems.push(
+        { id: "two-sum" },
+        { id: "sharding" },
+      );
+      expect(validateContent(data)).toEqual([
+        'Duplicate lesson/problem id "two-sum"',
+        'Duplicate lesson/problem id "sharding"',
+      ]);
+    });
+
+    it("allows each LeetCode problem only once, written or planned", () => {
+      const data = validData();
+      const url = "https://leetcode.com/problems/two-sum/";
+      data.codingProblems[0].leetcode = { url };
+      data.codingPatterns[0].problems.push({
+        id: "two-sum-again",
+        leetcode: { url },
+      });
+      expect(validateContent(data)).toEqual([
+        `coding problem "two-sum-again": LeetCode link ${url} is already used by "two-sum"`,
+      ]);
+    });
+
     it("requires related entries to be coding problems", () => {
       const data = validData();
       data.codingProblems[0].related = ["sharding"];

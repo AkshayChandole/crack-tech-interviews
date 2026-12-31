@@ -120,7 +120,8 @@ content/coding/problems/two-sum/
     tests.py                        # shared by every Python approach
 ```
 
-- Write the problem statement and examples **in your own words** and link the original through `leetcode.url`; don't copy LeetCode's text.
+- Start from a "Coming soon" entry in `content/coding/patterns/<id>.yaml`: create `content/coding/problems/<id>/` with the same id, then replace the planned entry with the bare id. Each LeetCode problem may be listed only once.
+- Write the problem statement and examples **in your own words** and link the original through `leetcode.url` (omit `leetcode` for problems that aren't on LeetCode); don't copy LeetCode's text.
 - Frontmatter lists the `approaches` in order (`brute-force`, optional `better`, `optimal`) with a short `name` and `time` and `space` complexity. List the problem under its pattern in `content/coding/patterns/<id>.yaml`.
 - The page needs these `##` sections in order: Problem statement, Examples, Constraints, How to approach it, Brute force, Better (only when declared), Optimal, Worked example, Edge cases & common mistakes, Follow-up questions. Each approach section has the `###` sub-sections Intuition, Algorithm, Code, and Complexity. The build fails otherwise.
 - Under each `### Code`, `<Solution approach="optimal" />` shows that approach's files as C++ and Python tabs.

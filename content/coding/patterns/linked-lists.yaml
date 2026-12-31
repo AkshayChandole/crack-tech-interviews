@@ -1,0 +1,182 @@
+id: linked-lists
+title: Linked lists
+summary: Pointer manipulation on singly and doubly linked lists, from insertion to cycle detection.
+problems:
+  - id: linked-list-traversal
+    title: Traverse a linked list
+    difficulty: easy
+  - id: linked-list-length
+    title: Length of a linked list
+    difficulty: easy
+  - id: search-in-linked-list
+    title: Search in a linked list
+    difficulty: easy
+  - id: insert-at-head
+    title: Insert at the head of a linked list
+    difficulty: easy
+  - id: insert-at-tail
+    title: Insert at the tail of a linked list
+    difficulty: easy
+  - id: insert-at-position
+    title: Insert at the k-th position of a linked list
+    difficulty: easy
+  - id: insert-before-value
+    title: Insert before a value in a linked list
+    difficulty: easy
+  - id: delete-head
+    title: Delete the head of a linked list
+    difficulty: easy
+  - id: delete-tail
+    title: Delete the tail of a linked list
+    difficulty: easy
+  - id: delete-kth-node
+    title: Delete the k-th node of a linked list
+    difficulty: easy
+  - id: delete-node-with-value
+    title: Delete the first node with a given value
+    difficulty: easy
+  - id: array-to-doubly-linked-list
+    title: Convert an array to a doubly linked list
+    difficulty: easy
+  - id: dll-insert-before-head
+    title: Insert before the head of a doubly linked list
+    difficulty: easy
+  - id: dll-insert-before-tail
+    title: Insert before the tail of a doubly linked list
+    difficulty: easy
+  - id: dll-insert-before-kth-node
+    title: Insert before the k-th node of a doubly linked list
+    difficulty: easy
+  - id: dll-insert-before-node
+    title: Insert before a given node of a doubly linked list
+    difficulty: easy
+  - id: dll-delete-head
+    title: Delete the head of a doubly linked list
+    difficulty: easy
+  - id: dll-delete-tail
+    title: Delete the tail of a doubly linked list
+    difficulty: easy
+  - id: dll-delete-kth-node
+    title: Delete the k-th node of a doubly linked list
+    difficulty: easy
+  - id: dll-delete-node
+    title: Delete a given node of a doubly linked list
+    difficulty: easy
+  - id: reverse-doubly-linked-list
+    title: Reverse a doubly linked list
+    difficulty: easy
+  - id: reverse-linked-list
+    title: Reverse Linked List
+    difficulty: easy
+    leetcode:
+      number: 206
+      url: https://leetcode.com/problems/reverse-linked-list/
+  - id: middle-of-the-linked-list
+    title: Middle of the Linked List
+    difficulty: easy
+    leetcode:
+      number: 876
+      url: https://leetcode.com/problems/middle-of-the-linked-list/
+  - id: add-two-numbers
+    title: Add Two Numbers
+    difficulty: medium
+    leetcode:
+      number: 2
+      url: https://leetcode.com/problems/add-two-numbers/
+  - id: odd-even-linked-list
+    title: Odd Even Linked List
+    difficulty: medium
+    leetcode:
+      number: 328
+      url: https://leetcode.com/problems/odd-even-linked-list/
+  - id: sort-linked-list-of-0s-1s-2s
+    title: Sort a linked list of 0s, 1s, and 2s
+    difficulty: medium
+  - id: remove-nth-node-from-end-of-list
+    title: Remove Nth Node From End of List
+    difficulty: medium
+    leetcode:
+      number: 19
+      url: https://leetcode.com/problems/remove-nth-node-from-end-of-list/
+  - id: plus-one-linked-list
+    title: Plus One Linked List
+    difficulty: medium
+    leetcode:
+      number: 369
+      url: https://leetcode.com/problems/plus-one-linked-list/
+      premium: true
+  - id: delete-the-middle-node-of-a-linked-list
+    title: Delete the Middle Node of a Linked List
+    difficulty: medium
+    leetcode:
+      number: 2095
+      url: https://leetcode.com/problems/delete-the-middle-node-of-a-linked-list/
+  - id: palindrome-linked-list
+    title: Palindrome Linked List
+    difficulty: easy
+    leetcode:
+      number: 234
+      url: https://leetcode.com/problems/palindrome-linked-list/
+  - id: intersection-of-two-linked-lists
+    title: Intersection of Two Linked Lists
+    difficulty: easy
+    leetcode:
+      number: 160
+      url: https://leetcode.com/problems/intersection-of-two-linked-lists/
+  - id: linked-list-cycle
+    title: Linked List Cycle
+    difficulty: easy
+    leetcode:
+      number: 141
+      url: https://leetcode.com/problems/linked-list-cycle/
+  - id: linked-list-cycle-ii
+    title: Linked List Cycle II
+    difficulty: medium
+    leetcode:
+      number: 142
+      url: https://leetcode.com/problems/linked-list-cycle-ii/
+  - id: length-of-loop
+    title: Length of the loop in a linked list
+    difficulty: easy
+  - id: reverse-nodes-in-k-group
+    title: Reverse Nodes in k-Group
+    difficulty: hard
+    leetcode:
+      number: 25
+      url: https://leetcode.com/problems/reverse-nodes-in-k-group/
+  - id: rotate-list
+    title: Rotate List
+    difficulty: medium
+    leetcode:
+      number: 61
+      url: https://leetcode.com/problems/rotate-list/
+  - id: merge-two-sorted-lists
+    title: Merge Two Sorted Lists
+    difficulty: easy
+    leetcode:
+      number: 21
+      url: https://leetcode.com/problems/merge-two-sorted-lists/
+  - id: flatten-a-linked-list
+    title: Flatten a linked list of sorted sublists
+    difficulty: medium
+  - id: sort-list
+    title: Sort List
+    difficulty: medium
+    leetcode:
+      number: 148
+      url: https://leetcode.com/problems/sort-list/
+  - id: copy-list-with-random-pointer
+    title: Copy List with Random Pointer
+    difficulty: medium
+    leetcode:
+      number: 138
+      url: https://leetcode.com/problems/copy-list-with-random-pointer/
+  - id: dll-delete-all-occurrences
+    title: Delete all occurrences of a key in a doubly linked list
+    difficulty: easy
+  - id: dll-remove-duplicates
+    title: Remove duplicates from a sorted doubly linked list
+    difficulty: easy
+  - id: dll-pairs-with-sum
+    title: Pairs with a given sum in a sorted doubly linked list
+    difficulty: medium

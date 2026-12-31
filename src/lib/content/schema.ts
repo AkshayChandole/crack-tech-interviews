@@ -127,6 +127,21 @@ export const approachSchema = s
   })
   .strict();
 
+// Link to the problem on LeetCode. `premium` marks problems that need a
+// LeetCode Premium subscription to open.
+const leetcodeLink = s
+  .object({
+    number: s.number().int().positive(),
+    url: s
+      .string()
+      .regex(
+        /^https:\/\/leetcode\.com\/problems\/[a-z0-9-]+\/$/,
+        "Must be https://leetcode.com/problems/<slug>/",
+      ),
+    premium: s.boolean().optional(),
+  })
+  .strict();
+
 export const codingProblemFrontmatter = s
   .object({
     id: slug,
@@ -137,17 +152,8 @@ export const codingProblemFrontmatter = s
     // Primary pattern; the problem is listed under it on the Coding hub.
     pattern: slug,
     tags: slugList,
-    leetcode: s
-      .object({
-        number: s.number().int().positive(),
-        url: s
-          .string()
-          .regex(
-            /^https:\/\/leetcode\.com\/problems\/[a-z0-9-]+\/$/,
-            "Must be https://leetcode.com/problems/<slug>/",
-          ),
-      })
-      .strict(),
+    // Omitted for problems that aren't on LeetCode.
+    leetcode: leetcodeLink.optional(),
     approaches: s
       .array(approachSchema)
       .min(2)
@@ -167,13 +173,25 @@ export const codingProblemFrontmatter = s
   })
   .strict();
 
-// A pattern owns the order of its problems.
+// A problem that is planned but not written yet. The Coding hub lists it as
+// "Coming soon"; once written, replace the entry with the problem's id.
+export const plannedCodingProblemSchema = s
+  .object({
+    id: slug,
+    title,
+    difficulty: s.enum(codingDifficulties),
+    leetcode: leetcodeLink.optional(),
+  })
+  .strict();
+
+// A pattern owns the order of its problems: ids of written problems and
+// planned entries, mixed in the order learners should solve them.
 export const codingPatternSchema = s
   .object({
     id: slug,
     title,
     summary,
-    problems: slugList,
+    problems: s.array(s.union([slug, plannedCodingProblemSchema])).default([]),
   })
   .strict();
 

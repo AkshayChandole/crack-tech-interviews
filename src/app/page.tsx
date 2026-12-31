@@ -42,7 +42,7 @@ export default function Home() {
   const tree = content.getModuleTree(CATEGORY);
   const firstLesson = tree[0]?.lessons[0];
   const problems = content.getProblems(CATEGORY).map(toProblemSummary);
-  const codingPatterns = content.getCodingPatterns();
+  const codingPatterns = content.getCodingCatalog();
   // The full planned curriculum, including modules whose lessons aren't
   // published yet.
   const modules = (category?.modules ?? []).flatMap(
@@ -184,14 +184,14 @@ export default function Home() {
               id="coding-heading"
               className="text-2xl font-semibold tracking-tight"
             >
-              Coding problems, pattern by pattern
+              Coding problems, topic by topic
             </h2>
             <p className="text-muted-foreground">
               {content.getCodingTrack().summary}
             </p>
           </div>
           <ul className="flex flex-wrap gap-2">
-            {codingPatterns.map(({ pattern, problems: list }) => (
+            {codingPatterns.map(({ pattern, entries }) => (
               <li key={pattern.id}>
                 <Link
                   href={codingPatternHref(pattern.id)}
@@ -199,7 +199,7 @@ export default function Home() {
                 >
                   {pattern.title}
                   <span className="text-sm font-normal text-muted-foreground">
-                    {countLabel(list.length, "problem")}
+                    {countLabel(entries.length, "problem")}
                   </span>
                 </Link>
               </li>

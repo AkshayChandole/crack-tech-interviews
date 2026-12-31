@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Search } from "lucide-react";
+import { ExternalLink, Lock, Search } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { CompletedCount, CompletionMark } from "@/features/progress/components";
@@ -13,6 +13,7 @@ import { DifficultyBadge } from "./difficulty-badge";
 import {
   type CodingFilters,
   type CodingPatternSummary,
+  type CodingProblemSummary,
   filterPatterns,
 } from "./coding-filter";
 
@@ -26,11 +27,13 @@ export function CodingBrowser({
   const [filters, setFilters] = useState<CodingFilters>({});
   const visible = filterPatterns(patterns, filters);
   const count = visible.reduce((sum, p) => sum + p.problems.length, 0);
-  const hasFilters = Boolean(filters.difficulty || filters.query);
+  const hasFilters = Boolean(
+    filters.difficulty || filters.query || filters.writtenOnly,
+  );
 
   return (
     <div className="flex flex-col gap-8">
-      <nav aria-label="Patterns" className="flex flex-wrap gap-2">
+      <nav aria-label="Topics" className="flex flex-wrap gap-2">
         {patterns.map((pattern) => (
           <a
             key={pattern.id}
@@ -91,6 +94,20 @@ export function CodingBrowser({
           ))}
         </div>
 
+        <Button
+          variant={filters.writtenOnly ? "secondary" : "ghost"}
+          size="sm"
+          aria-pressed={Boolean(filters.writtenOnly)}
+          onClick={() =>
+            setFilters({
+              ...filters,
+              writtenOnly: !filters.writtenOnly || undefined,
+            })
+          }
+        >
+          Written only
+        </Button>
+
         {hasFilters && (
           <Button variant="link" size="sm" onClick={() => setFilters({})}>
             Clear filters
@@ -122,30 +139,16 @@ export function CodingBrowser({
                   <p className="text-muted-foreground">{pattern.summary}</p>
                 </div>
                 <CompletedCount
-                  ids={pattern.problems.map((problem) => problem.id)}
+                  ids={pattern.problems.flatMap((problem) =>
+                    problem.href ? [problem.id] : [],
+                  )}
                   className="w-40 shrink-0"
                 />
               </div>
               <ul className="divide-y rounded-lg border">
                 {pattern.problems.map((problem) => (
                   <li key={problem.id}>
-                    <Link
-                      href={problem.href}
-                      className="flex items-center gap-4 px-4 py-3 transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-                    >
-                      <span className="w-10 shrink-0 font-mono text-sm text-muted-foreground">
-                        <span className="sr-only">LeetCode </span>
-                        {problem.leetcodeNumber}
-                      </span>
-                      <span className="flex min-w-0 flex-1 items-center gap-2 font-medium">
-                        <span className="truncate">{problem.title}</span>
-                        <CompletionMark id={problem.id} />
-                      </span>
-                      <DifficultyBadge
-                        difficulty={problem.difficulty}
-                        className="w-16 shrink-0 text-right"
-                      />
-                    </Link>
+                    <ProblemRow problem={problem} />
                   </li>
                 ))}
               </ul>
@@ -157,6 +160,79 @@ export function CodingBrowser({
           No problems match these filters.
         </p>
       )}
+    </div>
+  );
+}
+
+const rowClass = "flex items-center gap-4 px-4 py-3";
+
+// Written problems link to their page; the rest are listed as coming soon,
+// with a link to practice on LeetCode in the meantime.
+function ProblemRow({ problem }: { problem: CodingProblemSummary }) {
+  const number = (
+    <span className="flex w-12 shrink-0 items-center gap-1 font-mono text-sm text-muted-foreground">
+      {problem.leetcode ? (
+        <>
+          <span className="sr-only">LeetCode </span>
+          {problem.leetcode.number}
+          {problem.leetcode.premium && (
+            <Lock aria-label="LeetCode Premium" className="size-3" />
+          )}
+        </>
+      ) : (
+        <span aria-hidden="true">–</span>
+      )}
+    </span>
+  );
+  const difficulty = (
+    <DifficultyBadge
+      difficulty={problem.difficulty}
+      className="w-16 shrink-0 text-right"
+    />
+  );
+
+  if (problem.href) {
+    return (
+      <Link
+        href={problem.href}
+        className={`${rowClass} transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none`}
+      >
+        {number}
+        <span className="flex min-w-0 flex-1 items-center gap-2 font-medium">
+          <span className="truncate">{problem.title}</span>
+          <CompletionMark id={problem.id} />
+        </span>
+        {difficulty}
+      </Link>
+    );
+  }
+
+  return (
+    <div className={rowClass}>
+      {number}
+      <span className="flex min-w-0 flex-1 flex-col gap-1">
+        <span className="truncate text-muted-foreground">{problem.title}</span>
+        <span className="flex items-center gap-3">
+          <span className="rounded-sm bg-secondary px-1.5 py-0.5 text-xs text-secondary-foreground">
+            Coming soon
+          </span>
+          {problem.leetcode && (
+            <a
+              href={problem.leetcode.url}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 rounded-sm text-xs text-muted-foreground hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+            >
+              <ExternalLink aria-hidden="true" className="size-3" />
+              LeetCode
+              <span className="sr-only">
+                : {problem.title} (opens in a new tab)
+              </span>
+            </a>
+          )}
+        </span>
+      </span>
+      {difficulty}
     </div>
   );
 }

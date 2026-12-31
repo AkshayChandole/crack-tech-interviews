@@ -2,4 +2,75 @@ id: sliding-window
 title: Sliding window
 summary: Keep a window over a contiguous range and slide it forward instead of re-scanning from scratch.
 problems:
+  - id: maximum-points-you-can-obtain-from-cards
+    title: Maximum Points You Can Obtain from Cards
+    difficulty: medium
+    leetcode:
+      number: 1423
+      url: https://leetcode.com/problems/maximum-points-you-can-obtain-from-cards/
   - longest-substring-without-repeating-characters
+  - id: max-consecutive-ones-iii
+    title: Max Consecutive Ones III
+    difficulty: medium
+    leetcode:
+      number: 1004
+      url: https://leetcode.com/problems/max-consecutive-ones-iii/
+  - id: fruit-into-baskets
+    title: Fruit Into Baskets
+    difficulty: medium
+    leetcode:
+      number: 904
+      url: https://leetcode.com/problems/fruit-into-baskets/
+  - id: longest-substring-with-at-most-k-distinct-characters
+    title: Longest Substring with At Most K Distinct Characters
+    difficulty: medium
+    leetcode:
+      number: 340
+      url: https://leetcode.com/problems/longest-substring-with-at-most-k-distinct-characters/
+      premium: true
+  - id: longest-repeating-character-replacement
+    title: Longest Repeating Character Replacement
+    difficulty: medium
+    leetcode:
+      number: 424
+      url: https://leetcode.com/problems/longest-repeating-character-replacement/
+  - id: minimum-window-substring
+    title: Minimum Window Substring
+    difficulty: hard
+    leetcode:
+      number: 76
+      url: https://leetcode.com/problems/minimum-window-substring/
+  - id: minimum-window-subsequence
+    title: Minimum Window Subsequence
+    difficulty: hard
+    leetcode:
+      number: 727
+      url: https://leetcode.com/problems/minimum-window-subsequence/
+      premium: true
+  - id: number-of-substrings-containing-all-three-characters
+    title: Number of Substrings Containing All Three Characters
+    difficulty: medium
+    leetcode:
+      number: 1358
+      url: https://leetcode.com/problems/number-of-substrings-containing-all-three-characters/
+  - id: binary-subarrays-with-sum
+    title: Binary Subarrays With Sum
+    difficulty: medium
+    leetcode:
+      number: 930
+      url: https://leetcode.com/problems/binary-subarrays-with-sum/
+  - id: count-number-of-nice-subarrays
+    title: Count Number of Nice Subarrays
+    difficulty: medium
+    leetcode:
+      number: 1248
+      url: https://leetcode.com/problems/count-number-of-nice-subarrays/
+  - id: subarrays-with-k-different-integers
+    title: Subarrays with K Different Integers
+    difficulty: hard
+    leetcode:
+      number: 992
+      url: https://leetcode.com/problems/subarrays-with-k-different-integers/
+  - id: substrings-with-k-distinct-characters
+    title: Count substrings with exactly K distinct characters
+    difficulty: medium

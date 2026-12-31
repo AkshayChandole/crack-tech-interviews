@@ -1,0 +1,31 @@
+id: dp-1d
+title: 1D dynamic programming
+summary: "One changing parameter: recursion first, then memoization, tabulation, and constant space."
+problems:
+  - id: climbing-stairs
+    title: Climbing Stairs
+    difficulty: easy
+    leetcode:
+      number: 70
+      url: https://leetcode.com/problems/climbing-stairs/
+  - id: frog-jump
+    title: Minimum energy to reach the last stair
+    difficulty: easy
+  - id: frog-jump-k
+    title: Minimum energy with jumps of up to K stairs
+    difficulty: medium
+  - id: house-robber
+    title: House Robber
+    difficulty: medium
+    leetcode:
+      number: 198
+      url: https://leetcode.com/problems/house-robber/
+  - id: house-robber-ii
+    title: House Robber II
+    difficulty: medium
+    leetcode:
+      number: 213
+      url: https://leetcode.com/problems/house-robber-ii/
+  - id: daily-activity-points
+    title: Maximum points without repeating an activity two days in a row
+    difficulty: medium

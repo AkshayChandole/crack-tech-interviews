@@ -42,7 +42,7 @@ export function GET() {
         ...new Set([
           ...problem.tags,
           problem.pattern,
-          `leetcode ${problem.leetcode.number}`,
+          ...(problem.leetcode ? [`leetcode ${problem.leetcode.number}`] : []),
         ]),
       ],
     })),

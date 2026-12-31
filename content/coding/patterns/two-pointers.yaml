@@ -2,4 +2,16 @@ id: two-pointers
 title: Two pointers
 summary: Move two indices toward each other or in step to avoid nested loops over sorted or bounded data.
 problems:
+  - id: 3sum
+    title: 3Sum
+    difficulty: medium
+    leetcode:
+      number: 15
+      url: https://leetcode.com/problems/3sum/
+  - id: 4sum
+    title: 4Sum
+    difficulty: medium
+    leetcode:
+      number: 18
+      url: https://leetcode.com/problems/4sum/
   - trapping-rain-water

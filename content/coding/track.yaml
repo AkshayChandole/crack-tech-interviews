@@ -1,6 +1,35 @@
 title: Coding
-summary: LeetCode-style problems grouped by pattern, each solved from brute force to optimal in C++ and Python, with the complexity explained.
+summary: Interview coding problems grouped by topic, each solved from brute force to optimal in C++ and Python, with the complexity explained.
 patterns:
+  - math-basics
+  - pattern-printing
+  - arrays
+  - sorting
   - hashing
   - two-pointers
   - sliding-window
+  - binary-search
+  - binary-search-on-answer
+  - strings
+  - recursion-and-backtracking
+  - linked-lists
+  - bit-manipulation
+  - greedy
+  - stacks-and-queues
+  - monotonic-stack
+  - binary-trees
+  - binary-search-trees
+  - heaps
+  - graph-traversal
+  - topological-sort
+  - shortest-paths
+  - union-find
+  - dp-1d
+  - dp-grids
+  - dp-subsets
+  - dp-stocks
+  - dp-lis
+  - dp-strings
+  - dp-intervals
+  - tries
+  - string-algorithms

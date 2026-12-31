@@ -1,0 +1,64 @@
+id: monotonic-stack
+title: Monotonic stack
+summary: Keep a stack in sorted order to answer “next greater” and “nearest smaller” questions in one pass.
+problems:
+  - id: next-greater-element-i
+    title: Next Greater Element I
+    difficulty: easy
+    leetcode:
+      number: 496
+      url: https://leetcode.com/problems/next-greater-element-i/
+  - id: next-greater-element-ii
+    title: Next Greater Element II
+    difficulty: medium
+    leetcode:
+      number: 503
+      url: https://leetcode.com/problems/next-greater-element-ii/
+  - id: next-smaller-element
+    title: Next smaller element
+    difficulty: easy
+  - id: count-greater-elements-to-the-right
+    title: Count greater elements to the right
+    difficulty: medium
+  - id: asteroid-collision
+    title: Asteroid Collision
+    difficulty: medium
+    leetcode:
+      number: 735
+      url: https://leetcode.com/problems/asteroid-collision/
+  - id: sum-of-subarray-minimums
+    title: Sum of Subarray Minimums
+    difficulty: medium
+    leetcode:
+      number: 907
+      url: https://leetcode.com/problems/sum-of-subarray-minimums/
+  - id: sum-of-subarray-ranges
+    title: Sum of Subarray Ranges
+    difficulty: medium
+    leetcode:
+      number: 2104
+      url: https://leetcode.com/problems/sum-of-subarray-ranges/
+  - id: remove-k-digits
+    title: Remove K Digits
+    difficulty: medium
+    leetcode:
+      number: 402
+      url: https://leetcode.com/problems/remove-k-digits/
+  - id: online-stock-span
+    title: Online Stock Span
+    difficulty: medium
+    leetcode:
+      number: 901
+      url: https://leetcode.com/problems/online-stock-span/
+  - id: largest-rectangle-in-histogram
+    title: Largest Rectangle in Histogram
+    difficulty: hard
+    leetcode:
+      number: 84
+      url: https://leetcode.com/problems/largest-rectangle-in-histogram/
+  - id: maximal-rectangle
+    title: Maximal Rectangle
+    difficulty: hard
+    leetcode:
+      number: 85
+      url: https://leetcode.com/problems/maximal-rectangle/

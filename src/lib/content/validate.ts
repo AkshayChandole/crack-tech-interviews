@@ -31,9 +31,15 @@ interface CodingProblemData {
   pattern: string;
   related: string[];
   review?: { by: string; date: string };
+  leetcode?: { url: string };
   approaches: { id: "brute-force" | "better" | "optimal" }[];
   toc: TocEntry[];
 }
+
+// An entry in a pattern's problem list: a written problem's id, or a planned
+// problem that hasn't been written yet.
+export type PatternEntryData =
+  string | { id: string; leetcode?: { url: string } };
 
 export interface ContentData {
   lessons: (ItemData & { module: string })[];
@@ -44,7 +50,7 @@ export interface ContentData {
   categories: { id: string; modules: string[]; problems: string[] }[];
   scenarios: Scenario[];
   codingProblems: CodingProblemData[];
-  codingPatterns: { id: string; problems: string[] }[];
+  codingPatterns: { id: string; problems: PatternEntryData[] }[];
   codingTrack: { patterns: string[] };
 }
 
@@ -116,10 +122,16 @@ export function validateContent(data: ContentData): string[] {
       seen.add(id);
     }
   };
-  // Coding problems join the namespace too: progress and bookmarks are keyed by id.
+  // Coding problems join the namespace too: progress and bookmarks are keyed by
+  // id. Planned problems reserve the id they'll have once written.
   checkUnique("lesson/problem", [
     ...items.map((item) => item.id),
     ...data.codingProblems.map((problem) => problem.id),
+    ...data.codingPatterns.flatMap((pattern) =>
+      pattern.problems.flatMap((entry) =>
+        typeof entry === "string" ? [] : [entry.id],
+      ),
+    ),
   ]);
   checkUnique(
     "concept",
@@ -303,6 +315,7 @@ function validateCoding(data: ContentData): string[] {
       );
     }
     for (const ref of pattern.problems) {
+      if (typeof ref !== "string") continue;
       const problem = problemsById.get(ref);
       if (!problem) {
         errors.push(
@@ -318,6 +331,30 @@ function validateCoding(data: ContentData): string[] {
   for (const ref of data.codingTrack.patterns) {
     if (!patternsById.has(ref)) {
       errors.push(`coding/track.yaml: pattern "${ref}" does not exist`);
+    }
+  }
+
+  // Each LeetCode problem appears once, written or planned, so the track
+  // never repeats a problem.
+  const leetcodeOwners = new Map<string, string>();
+  const claimLeetcode = (id: string, url: string | undefined) => {
+    if (!url) return;
+    const owner = leetcodeOwners.get(url);
+    if (owner) {
+      errors.push(
+        `coding problem "${id}": LeetCode link ${url} is already used by "${owner}"`,
+      );
+    } else {
+      leetcodeOwners.set(url, id);
+    }
+  };
+  for (const problem of data.codingProblems) {
+    claimLeetcode(problem.id, problem.leetcode?.url);
+  }
+  for (const pattern of data.codingPatterns) {
+    for (const entry of pattern.problems) {
+      if (typeof entry !== "string")
+        claimLeetcode(entry.id, entry.leetcode?.url);
     }
   }
 

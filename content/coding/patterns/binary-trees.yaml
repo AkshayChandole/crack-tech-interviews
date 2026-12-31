@@ -1,0 +1,164 @@
+id: binary-trees
+title: Binary trees
+summary: Traversals, views, and recursive height tricks for trees without ordering guarantees.
+problems:
+  - id: binary-tree-inorder-traversal
+    title: Binary Tree Inorder Traversal
+    difficulty: easy
+    leetcode:
+      number: 94
+      url: https://leetcode.com/problems/binary-tree-inorder-traversal/
+  - id: binary-tree-preorder-traversal
+    title: Binary Tree Preorder Traversal
+    difficulty: easy
+    leetcode:
+      number: 144
+      url: https://leetcode.com/problems/binary-tree-preorder-traversal/
+  - id: binary-tree-postorder-traversal
+    title: Binary Tree Postorder Traversal
+    difficulty: easy
+    leetcode:
+      number: 145
+      url: https://leetcode.com/problems/binary-tree-postorder-traversal/
+  - id: binary-tree-level-order-traversal
+    title: Binary Tree Level Order Traversal
+    difficulty: medium
+    leetcode:
+      number: 102
+      url: https://leetcode.com/problems/binary-tree-level-order-traversal/
+  - id: all-traversals-in-one-pass
+    title: Preorder, inorder, and postorder in one pass
+    difficulty: medium
+  - id: maximum-depth-of-binary-tree
+    title: Maximum Depth of Binary Tree
+    difficulty: easy
+    leetcode:
+      number: 104
+      url: https://leetcode.com/problems/maximum-depth-of-binary-tree/
+  - id: same-tree
+    title: Same Tree
+    difficulty: easy
+    leetcode:
+      number: 100
+      url: https://leetcode.com/problems/same-tree/
+  - id: balanced-binary-tree
+    title: Balanced Binary Tree
+    difficulty: easy
+    leetcode:
+      number: 110
+      url: https://leetcode.com/problems/balanced-binary-tree/
+  - id: diameter-of-binary-tree
+    title: Diameter of Binary Tree
+    difficulty: easy
+    leetcode:
+      number: 543
+      url: https://leetcode.com/problems/diameter-of-binary-tree/
+  - id: binary-tree-maximum-path-sum
+    title: Binary Tree Maximum Path Sum
+    difficulty: hard
+    leetcode:
+      number: 124
+      url: https://leetcode.com/problems/binary-tree-maximum-path-sum/
+  - id: symmetric-tree
+    title: Symmetric Tree
+    difficulty: easy
+    leetcode:
+      number: 101
+      url: https://leetcode.com/problems/symmetric-tree/
+  - id: children-sum-property
+    title: Children sum property
+    difficulty: medium
+  - id: binary-tree-zigzag-level-order-traversal
+    title: Binary Tree Zigzag Level Order Traversal
+    difficulty: medium
+    leetcode:
+      number: 103
+      url: https://leetcode.com/problems/binary-tree-zigzag-level-order-traversal/
+  - id: boundary-of-binary-tree
+    title: Boundary of Binary Tree
+    difficulty: medium
+    leetcode:
+      number: 545
+      url: https://leetcode.com/problems/boundary-of-binary-tree/
+      premium: true
+  - id: vertical-order-traversal-of-a-binary-tree
+    title: Vertical Order Traversal of a Binary Tree
+    difficulty: hard
+    leetcode:
+      number: 987
+      url: https://leetcode.com/problems/vertical-order-traversal-of-a-binary-tree/
+  - id: top-view-of-binary-tree
+    title: Top view of a binary tree
+    difficulty: medium
+  - id: bottom-view-of-binary-tree
+    title: Bottom view of a binary tree
+    difficulty: medium
+  - id: binary-tree-right-side-view
+    title: Binary Tree Right Side View
+    difficulty: medium
+    leetcode:
+      number: 199
+      url: https://leetcode.com/problems/binary-tree-right-side-view/
+  - id: binary-tree-paths
+    title: Binary Tree Paths
+    difficulty: easy
+    leetcode:
+      number: 257
+      url: https://leetcode.com/problems/binary-tree-paths/
+  - id: lowest-common-ancestor-of-a-binary-tree
+    title: Lowest Common Ancestor of a Binary Tree
+    difficulty: medium
+    leetcode:
+      number: 236
+      url: https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/
+  - id: maximum-width-of-binary-tree
+    title: Maximum Width of Binary Tree
+    difficulty: medium
+    leetcode:
+      number: 662
+      url: https://leetcode.com/problems/maximum-width-of-binary-tree/
+  - id: all-nodes-distance-k-in-binary-tree
+    title: All Nodes Distance K in Binary Tree
+    difficulty: medium
+    leetcode:
+      number: 863
+      url: https://leetcode.com/problems/all-nodes-distance-k-in-binary-tree/
+  - id: amount-of-time-for-binary-tree-to-be-infected
+    title: Amount of Time for Binary Tree to Be Infected
+    difficulty: medium
+    leetcode:
+      number: 2385
+      url: https://leetcode.com/problems/amount-of-time-for-binary-tree-to-be-infected/
+  - id: count-complete-tree-nodes
+    title: Count Complete Tree Nodes
+    difficulty: medium
+    leetcode:
+      number: 222
+      url: https://leetcode.com/problems/count-complete-tree-nodes/
+  - id: flatten-binary-tree-to-linked-list
+    title: Flatten Binary Tree to Linked List
+    difficulty: medium
+    leetcode:
+      number: 114
+      url: https://leetcode.com/problems/flatten-binary-tree-to-linked-list/
+  - id: unique-binary-tree-from-traversals
+    title: Which traversal pairs define a unique binary tree?
+    difficulty: easy
+  - id: construct-binary-tree-from-preorder-and-inorder-traversal
+    title: Construct Binary Tree from Preorder and Inorder Traversal
+    difficulty: medium
+    leetcode:
+      number: 105
+      url: https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/
+  - id: construct-binary-tree-from-inorder-and-postorder-traversal
+    title: Construct Binary Tree from Inorder and Postorder Traversal
+    difficulty: medium
+    leetcode:
+      number: 106
+      url: https://leetcode.com/problems/construct-binary-tree-from-inorder-and-postorder-traversal/
+  - id: serialize-and-deserialize-binary-tree
+    title: Serialize and Deserialize Binary Tree
+    difficulty: hard
+    leetcode:
+      number: 297
+      url: https://leetcode.com/problems/serialize-and-deserialize-binary-tree/

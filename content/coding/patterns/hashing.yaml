@@ -2,4 +2,35 @@ id: hashing
 title: Hashing
 summary: Trade memory for constant-time lookups by remembering what you've already seen.
 problems:
+  - id: highest-frequency-element
+    title: Most frequent element in an array
+    difficulty: easy
+  - id: second-highest-frequency-element
+    title: Second most frequent element in an array
+    difficulty: medium
+  - id: sum-of-highest-and-lowest-frequency
+    title: Sum of the highest and lowest frequencies
+    difficulty: easy
   - two-sum
+  - id: longest-consecutive-sequence
+    title: Longest Consecutive Sequence
+    difficulty: medium
+    leetcode:
+      number: 128
+      url: https://leetcode.com/problems/longest-consecutive-sequence/
+  - id: longest-subarray-with-sum-k
+    title: Longest subarray with sum K
+    difficulty: medium
+    leetcode:
+      number: 325
+      url: https://leetcode.com/problems/maximum-size-subarray-sum-equals-k/
+      premium: true
+  - id: subarray-sum-equals-k
+    title: Subarray Sum Equals K
+    difficulty: medium
+    leetcode:
+      number: 560
+      url: https://leetcode.com/problems/subarray-sum-equals-k/
+  - id: count-subarrays-with-xor-k
+    title: Count subarrays with XOR K
+    difficulty: medium

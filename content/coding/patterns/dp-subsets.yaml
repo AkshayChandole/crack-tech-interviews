@@ -1,0 +1,49 @@
+id: dp-subsets
+title: Subsets and knapsack
+summary: "Take-or-skip decisions over items: subset sums, partitions, coins, and the knapsack family."
+problems:
+  - id: subset-sum
+    title: Is there a subset with sum K?
+    difficulty: medium
+  - id: count-subsets-with-sum-k
+    title: Count subsets with sum K
+    difficulty: medium
+  - id: partition-equal-subset-sum
+    title: Partition Equal Subset Sum
+    difficulty: medium
+    leetcode:
+      number: 416
+      url: https://leetcode.com/problems/partition-equal-subset-sum/
+  - id: minimum-subset-sum-difference
+    title: Split into two subsets with the minimum sum difference
+    difficulty: medium
+  - id: count-partitions-with-difference
+    title: Count partitions with a given difference
+    difficulty: medium
+  - id: zero-one-knapsack
+    title: 0/1 knapsack
+    difficulty: medium
+  - id: unbounded-knapsack
+    title: Unbounded knapsack
+    difficulty: medium
+  - id: rod-cutting
+    title: Rod cutting
+    difficulty: medium
+  - id: coin-change
+    title: Coin Change
+    difficulty: medium
+    leetcode:
+      number: 322
+      url: https://leetcode.com/problems/coin-change/
+  - id: coin-change-ii
+    title: Coin Change II
+    difficulty: medium
+    leetcode:
+      number: 518
+      url: https://leetcode.com/problems/coin-change-ii/
+  - id: target-sum
+    title: Target Sum
+    difficulty: medium
+    leetcode:
+      number: 494
+      url: https://leetcode.com/problems/target-sum/

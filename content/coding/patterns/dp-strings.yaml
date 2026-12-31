@@ -1,0 +1,64 @@
+id: dp-strings
+title: Dynamic programming on strings
+summary: "Two-index DP over strings: common subsequences, edits, and pattern matching."
+problems:
+  - id: longest-common-subsequence
+    title: Longest Common Subsequence
+    difficulty: medium
+    leetcode:
+      number: 1143
+      url: https://leetcode.com/problems/longest-common-subsequence/
+  - id: longest-common-substring
+    title: Longest common substring
+    difficulty: medium
+  - id: longest-palindromic-subsequence
+    title: Longest Palindromic Subsequence
+    difficulty: medium
+    leetcode:
+      number: 516
+      url: https://leetcode.com/problems/longest-palindromic-subsequence/
+  - id: minimum-insertion-steps-to-make-a-string-palindrome
+    title: Minimum Insertion Steps to Make a String Palindrome
+    difficulty: hard
+    leetcode:
+      number: 1312
+      url: https://leetcode.com/problems/minimum-insertion-steps-to-make-a-string-palindrome/
+  - id: delete-operation-for-two-strings
+    title: Delete Operation for Two Strings
+    difficulty: medium
+    leetcode:
+      number: 583
+      url: https://leetcode.com/problems/delete-operation-for-two-strings/
+  - id: shortest-common-supersequence
+    title: Shortest Common Supersequence
+    difficulty: hard
+    leetcode:
+      number: 1092
+      url: https://leetcode.com/problems/shortest-common-supersequence/
+  - id: distinct-subsequences
+    title: Distinct Subsequences
+    difficulty: hard
+    leetcode:
+      number: 115
+      url: https://leetcode.com/problems/distinct-subsequences/
+  - id: edit-distance
+    title: Edit Distance
+    difficulty: medium
+    leetcode:
+      number: 72
+      url: https://leetcode.com/problems/edit-distance/
+  - id: wildcard-matching
+    title: Wildcard Matching
+    difficulty: hard
+    leetcode:
+      number: 44
+      url: https://leetcode.com/problems/wildcard-matching/
+  - id: word-break
+    title: Word Break
+    difficulty: medium
+    leetcode:
+      number: 139
+      url: https://leetcode.com/problems/word-break/
+  - id: count-palindromic-subsequences
+    title: Count palindromic subsequences
+    difficulty: hard

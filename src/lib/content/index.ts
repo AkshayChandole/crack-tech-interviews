@@ -16,6 +16,7 @@ export type {
   Item,
   ModuleWithLessons,
   PathWithItems,
+  PatternCatalog,
   PatternWithProblems,
 } from "./queries";
 export * from "./labels";
