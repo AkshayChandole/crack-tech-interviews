@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import { type ApproachId, approachSectionTitles } from "@/lib/content/coding";
 import {
   type ContentData,
   requiredApproachSubsections,
@@ -19,8 +20,8 @@ const item = {
 const approaches = [{ id: "brute-force" as const }, { id: "optimal" as const }];
 
 // A coding problem TOC with the required sections and sub-sections.
-function codingToc(list: { id: "brute-force" | "better" | "optimal" }[]) {
-  const approachTitles = ["Brute force", "Better", "Optimal"];
+function codingToc(list: { id: ApproachId }[]) {
+  const approachTitles: string[] = Object.values(approachSectionTitles);
   return requiredCodingSections(list).map((title) => ({
     title,
     items: approachTitles.includes(title)
@@ -395,6 +396,18 @@ describe("validateContent", () => {
       expect(validateContent(data)).toEqual([
         'coding problem "two-sum": related entry "sharding" is not a coding problem',
       ]);
+    });
+
+    it("requires a single Solution section for single-approach problems", () => {
+      const data = validData();
+      const single = [{ id: "solution" as const }];
+      data.codingProblems[0].approaches = single;
+      data.codingProblems[0].toc = codingToc(single);
+      expect(validateContent(data)).toEqual([]);
+      data.codingProblems[0].toc = codingToc(approaches);
+      expect(validateContent(data)[0]).toMatch(
+        /coding problem "two-sum": top-level sections must match the required list \(missing: Solution/,
+      );
     });
 
     it("requires a Better section only when the approach is declared", () => {

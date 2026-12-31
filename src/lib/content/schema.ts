@@ -156,14 +156,16 @@ export const codingProblemFrontmatter = s
     leetcode: leetcodeLink.optional(),
     approaches: s
       .array(approachSchema)
-      .min(2)
+      .min(1)
       .max(3)
       .refine(
         (list) =>
-          list[0]?.id === "brute-force" &&
-          list[list.length - 1]?.id === "optimal" &&
-          (list.length === 2 || list[1].id === "better"),
-        "Approaches must be brute-force, optional better, then optimal",
+          (list.length === 1 && list[0].id === "solution") ||
+          (list.length >= 2 &&
+            list[0].id === "brute-force" &&
+            list[list.length - 1].id === "optimal" &&
+            (list.length === 2 || list[1].id === "better")),
+        "Approaches must be brute-force, optional better, then optimal, or a single solution",
       ),
     related: slugList,
     status: s.enum(statuses),

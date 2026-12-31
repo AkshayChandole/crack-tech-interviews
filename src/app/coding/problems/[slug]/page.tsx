@@ -164,7 +164,9 @@ export default async function CodingProblemPage({
         <MDXContent code={problem.body} components={components} />
       </div>
 
-      <ApproachTable approaches={problem.approaches} />
+      {problem.approaches.length > 1 && (
+        <ApproachTable approaches={problem.approaches} />
+      )}
 
       <RelatedContent
         related={content.getCodingProblemsByIds(problem.related)}

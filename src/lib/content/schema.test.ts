@@ -325,12 +325,26 @@ describe("codingProblemFrontmatter", () => {
     ).toBe(true);
   });
 
+  it("accepts a single solution for problems with one sensible approach", () => {
+    const [, optimal] = validCodingProblem.approaches;
+    expect(
+      codingProblemFrontmatter.safeParse({
+        ...validCodingProblem,
+        approaches: [{ ...optimal, id: "solution" }],
+      }).success,
+    ).toBe(true);
+  });
+
   it("rejects approaches out of order or without an optimal one", () => {
     const [bruteForce, optimal] = validCodingProblem.approaches;
+    const solution = { ...optimal, id: "solution" };
     for (const approaches of [
       [optimal, bruteForce],
       [bruteForce],
+      [optimal],
       [bruteForce, bruteForce],
+      [bruteForce, solution],
+      [solution, solution],
     ]) {
       expect(
         issuePaths(codingProblemFrontmatter, {

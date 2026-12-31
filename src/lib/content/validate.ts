@@ -32,7 +32,7 @@ interface CodingProblemData {
   related: string[];
   review?: { by: string; date: string };
   leetcode?: { url: string };
-  approaches: { id: "brute-force" | "better" | "optimal" }[];
+  approaches: { id: ApproachId }[];
   toc: TocEntry[];
 }
 
