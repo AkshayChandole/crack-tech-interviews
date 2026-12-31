@@ -1,0 +1,136 @@
+---
+id: second-highest-frequency-element
+type: coding-problem
+title: Second most frequent element in an array
+summary: Find the value with the second-highest distinct count, breaking ties by the smaller value, or return -1 if there's none.
+difficulty: medium
+pattern: hashing
+tags: [array, hash-map, counting]
+approaches:
+  - id: brute-force
+    name: Count each element with a nested loop
+    time: O(n²)
+    space: O(1)
+  - id: optimal
+    name: Count with a hash map, then two scans
+    time: O(n)
+    space: O(n)
+related: [highest-frequency-element, sum-of-highest-and-lowest-frequency]
+status: draft
+authors: [akshay]
+updated: 2026-12-31
+---
+
+## Problem statement
+
+You get a non-empty array of non-negative integers `nums`. Return the value whose count is the **second-highest distinct count** in the array.
+
+- If several values share that count, return the smallest of them.
+- If every value has the same count, there's no second-highest count: return `-1`.
+
+## Examples
+
+**Example 1**
+
+- Input: `nums = [1, 2, 2, 3, 3, 3]`
+- Output: `2`
+- Why: the counts are 3 (for `3`), 2 (for `2`) and 1 (for `1`). The second-highest count is 2.
+
+**Example 2**
+
+- Input: `nums = [4, 4, 5, 5, 6]`
+- Output: `6`
+- Why: `4` and `5` share the highest count, 2. The next distinct count is 1, held by `6`.
+
+**Example 3**
+
+- Input: `nums = [1, 2, 3]`
+- Output: `-1`
+- Why: every value appears once.
+
+## Constraints
+
+- `1 ≤ nums.length ≤ 10⁵`
+- `0 ≤ nums[i] ≤ 10⁴`
+
+## How to approach it
+
+Like the most frequent element, everything depends on counts. The twist is reading the problem precisely: "second most frequent" means the second-highest _count_, not the runner-up value. Two values tied for first place don't make either of them second.
+
+<ThinkFirst
+  question="Once you have every value's count, how do you find the second-highest distinct count and its smallest value?"
+  hints={["Find the maximum count first.", "Then look only at counts strictly below it."]}
+>
+
+Two scans over the counts. The first finds `maxCount`. The second finds the largest count strictly below `maxCount`, preferring the smaller value on ties. If no count is below `maxCount`, return `-1`.
+
+</ThinkFirst>
+
+## Brute force
+
+### Intuition
+
+Count each element by scanning the array. Do it twice: once to learn the maximum count, and once to pick the best value whose count is below it.
+
+### Algorithm
+
+1. For each `i`, count `nums[i]`; let `maxCount` be the largest count.
+2. Set `answer = −1`, `secondCount = 0`.
+3. For each `i`, count `nums[i]` again as `c`. If `c < maxCount` and (`c > secondCount`, or `c == secondCount` and `nums[i] < answer`), set `answer = nums[i]` and `secondCount = c`.
+4. Return `answer`.
+
+### Code
+
+<Solution approach="brute-force" />
+
+### Complexity
+
+- **Time: O(n²).** Each element is counted with a full scan, twice.
+- **Space: O(1).**
+
+## Optimal
+
+### Intuition
+
+Count each value once in a hash map. Then the same two scans run over the map, which has at most `n` entries.
+
+### Algorithm
+
+1. Build `count` with one pass over `nums`.
+2. `maxCount` = the largest value in `count`.
+3. Scan `count` again, keeping the value with the largest count below `maxCount` (smaller value on ties).
+4. Return it, or `-1` if no count was below `maxCount`.
+
+### Code
+
+<Solution approach="optimal" />
+
+### Complexity
+
+- **Time: O(n)** on average.
+- **Space: O(n)** for the map.
+
+## Worked example
+
+`nums = [4, 4, 5, 5, 6, 7]`: the counts are `4 → 2`, `5 → 2`, `6 → 1`, `7 → 1`, so `maxCount = 2`.
+
+| Value | Count | Below `maxCount`? | Answer so far | Why                      |
+| ----- | ----- | ----------------- | ------------- | ------------------------ |
+| 4     | 2     | No                | −1            | Ties for first           |
+| 5     | 2     | No                | −1            | Ties for first           |
+| 6     | 1     | Yes               | 6             | First candidate          |
+| 7     | 1     | Yes               | 6             | Same count, larger value |
+
+Answer: `6`.
+
+## Edge cases & common mistakes
+
+- **Treating a tie for first as second place.** In `[4, 4, 5, 5, 6]` the answer is `6`, not `5`.
+- **All counts equal.** Return `-1`; that includes a single-element array.
+- **Tracking the top two in one pass carelessly.** It's possible, but when a new maximum arrives the old maximum must slide into second place, and equal counts must not. Two scans are easier to get right.
+
+## Follow-up questions
+
+- **Do it in a single pass over the counts.** Track `(firstCount, secondCount)` and their values; on a new maximum, demote the old first to second.
+- **Return the k-th most frequent distinct count.** Collect the distinct counts, sort them (or use a heap of size k), then pick.
+- **Values are negative too.** `-1` stops being a safe sentinel; return an optional or a flag instead.

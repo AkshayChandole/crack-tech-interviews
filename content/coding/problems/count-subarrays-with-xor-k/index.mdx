@@ -1,0 +1,128 @@
+---
+id: count-subarrays-with-xor-k
+type: coding-problem
+title: Count subarrays with XOR K
+summary: Count the contiguous subarrays whose XOR equals k in one pass, using prefix XORs and a count map.
+difficulty: medium
+pattern: hashing
+tags: [array, hash-map, prefix-sum, bit-manipulation]
+approaches:
+  - id: brute-force
+    name: Try every start with a running XOR
+    time: O(n²)
+    space: O(1)
+  - id: optimal
+    name: Prefix XORs with a count map
+    time: O(n)
+    space: O(n)
+related: [subarray-sum-equals-k, longest-subarray-with-sum-k]
+status: draft
+authors: [akshay]
+updated: 2026-12-31
+---
+
+## Problem statement
+
+You get an array of non-negative integers `nums` and an integer `k`. Return the number of contiguous, non-empty subarrays whose bitwise XOR of all elements equals `k`.
+
+## Examples
+
+**Example 1**
+
+- Input: `nums = [4, 2, 2, 6, 4]`, `k = 6`
+- Output: `4`
+- Why: `[4, 2]`, `[4, 2, 2, 6, 4]`, `[2, 2, 6]` and `[6]`.
+
+**Example 2**
+
+- Input: `nums = [5, 6, 7, 8, 9]`, `k = 5`
+- Output: `2`
+- Why: `[5]` and `[5, 6, 7, 8, 9]`.
+
+## Constraints
+
+- `1 ≤ nums.length ≤ 10⁵`
+- `0 ≤ nums[i], k ≤ 10⁹`
+
+## How to approach it
+
+This is Subarray Sum Equals K with XOR in place of addition. XOR has the property that makes prefix sums work: it can be undone. If `prefix[j]` is the XOR of the first `j` elements, the subarray `nums[i..j−1]` has XOR `prefix[j] ^ prefix[i]`.
+
+<ThinkFirst
+  question="For a subarray ending here to have XOR k, what must the earlier prefix XOR equal?"
+  hints={["Solve prefix ^ earlier = k for earlier.", "XOR is its own inverse: a ^ b ^ b = a."]}
+>
+
+`earlier = prefix ^ k`. XOR both sides of `prefix ^ earlier = k` with `prefix ^ k`. So count how many earlier prefixes equal `prefix ^ k`, exactly like `prefix − k` for sums.
+
+</ThinkFirst>
+
+## Brute force
+
+### Intuition
+
+Fix each start, extend the end with a running XOR, and count every time it equals `k`.
+
+### Algorithm
+
+1. For each `i`: set `x = 0`; for each `j ≥ i`, `x ^= nums[j]`; if `x == k`, increment `count`.
+2. Return `count`.
+
+### Code
+
+<Solution approach="brute-force" />
+
+### Complexity
+
+- **Time: O(n²).**
+- **Space: O(1).**
+
+## Optimal
+
+### Intuition
+
+Walk once with the running prefix XOR and a map of how often each prefix XOR has occurred. Each earlier prefix equal to `prefix ^ k` starts a valid subarray ending here.
+
+### Algorithm
+
+1. `seen = {0: 1}`, `prefix = 0`, `count = 0`.
+2. For each `x`:
+   1. `prefix ^= x`.
+   2. `count += seen[prefix ^ k]` (0 if absent).
+   3. `seen[prefix] += 1`.
+3. Return `count`.
+
+### Code
+
+<Solution approach="optimal" />
+
+### Complexity
+
+- **Time: O(n)** on average.
+- **Space: O(n)** for the map.
+
+## Worked example
+
+`nums = [4, 2, 2, 6, 4]`, `k = 6`:
+
+| `x` | `prefix` | `prefix ^ k` | Occurrences | `count` |
+| --- | -------- | ------------ | ----------- | ------- |
+| 4   | 4        | 2            | 0           | 0       |
+| 2   | 6        | 0            | 1           | 1       |
+| 2   | 4        | 2            | 0           | 1       |
+| 6   | 2        | 4            | 2           | 3       |
+| 4   | 6        | 0            | 1           | 4       |
+
+At `x = 6`, the prefix `4` occurred twice (after index 0 and index 2), giving `[2, 2, 6]` and `[6]`.
+
+## Edge cases & common mistakes
+
+- **Missing `{0: 1}`.** Subarrays starting at index 0 aren't counted.
+- **Overflowing the count.** With `n = 10⁵` zeros and `k = 0`, every subarray qualifies: about 5 × 10⁹, beyond a 32-bit int. Return a 64-bit count.
+- **Writing `prefix − k`.** Copying the sum version too literally; the target is `prefix ^ k`.
+
+## Follow-up questions
+
+- **Longest subarray with XOR k.** Store first indices instead of counts.
+- **Maximum XOR of any subarray.** Insert prefix XORs into a binary trie and query greedily bit by bit.
+- **Count subarrays with XOR less than k.** Also a trie over prefix XORs, storing subtree counts.

@@ -1,0 +1,175 @@
+---
+id: longest-consecutive-sequence
+type: coding-problem
+title: Longest Consecutive Sequence
+summary: Find the length of the longest run of consecutive integers in an unsorted array in O(n), by only counting up from run starts.
+difficulty: medium
+pattern: hashing
+tags: [array, hash-set]
+leetcode:
+  number: 128
+  url: https://leetcode.com/problems/longest-consecutive-sequence/
+approaches:
+  - id: brute-force
+    name: Extend from every element with linear search
+    time: O(n³)
+    space: O(1)
+  - id: better
+    name: Sort, then count runs
+    time: O(n log n)
+    space: O(1)
+  - id: optimal
+    name: Hash set, count up from run starts
+    time: O(n)
+    space: O(n)
+related: [two-sum, highest-frequency-element]
+status: draft
+authors: [akshay]
+updated: 2026-12-31
+---
+
+## Problem statement
+
+You get an unsorted array of integers `nums`. Return the length of the longest sequence of consecutive integers (`x, x + 1, x + 2, …`) whose values all appear in `nums`. The values don't need to be adjacent in the array.
+
+Your algorithm must run in O(n) time.
+
+## Examples
+
+**Example 1**
+
+- Input: `nums = [100, 4, 200, 1, 3, 2]`
+- Output: `4`
+- Why: `1, 2, 3, 4` are all present.
+
+**Example 2**
+
+- Input: `nums = [0, 3, 7, 2, 5, 8, 4, 6, 0, 1]`
+- Output: `9`
+- Why: `0` through `8`. The duplicate `0` doesn't extend the run.
+
+**Example 3**
+
+- Input: `nums = []`
+- Output: `0`
+
+## Constraints
+
+- `0 ≤ nums.length ≤ 10⁵`
+- `-10⁹ ≤ nums[i] ≤ 10⁹`
+
+## How to approach it
+
+Sorting makes runs adjacent, which gives O(n log n), but the problem asks for O(n). That rules out sorting, so you need constant-time "is `x + 1` present?" checks: a hash set.
+
+The remaining trap is repeated work. If you count up from _every_ element, a run of length `n` gets walked `n` times.
+
+<ThinkFirst
+  question="With a hash set, which elements should you start counting from, so each run is walked only once?"
+  hints={["Every run has exactly one smallest element.", "How can you tell that x is the smallest element of its run?"]}
+>
+
+Only from **run starts**: values `x` where `x − 1` is not in the set. Every other value lies inside some run and would only re-walk part of it. Each value is then visited by at most one walk, so the total work is O(n).
+
+</ThinkFirst>
+
+## Brute force
+
+### Intuition
+
+Treat every element as a possible start, and keep checking whether the next integer exists by scanning the array.
+
+### Algorithm
+
+1. For each `x` in `nums`: set `length = 1`, then while `x + length` is in `nums` (linear search), increase `length`.
+2. Track the maximum `length`; return it (`0` for an empty array).
+
+### Code
+
+<Solution approach="brute-force" />
+
+### Complexity
+
+- **Time: O(n³).** For `[1, 2, …, n]`, the walk from each start takes up to `n` steps, and each step is an O(n) search.
+- **Space: O(1).**
+
+## Better
+
+### Intuition
+
+After sorting, consecutive values sit next to each other. One pass counts the length of each run, skipping duplicates.
+
+### Algorithm
+
+1. Sort `nums`. If it's empty, return `0`.
+2. Walk with `current = 1`, `longest = 1`. For each `i ≥ 1`:
+   - If `nums[i] == nums[i − 1]`, skip it (a duplicate).
+   - Else if `nums[i] == nums[i − 1] + 1`, increase `current`.
+   - Else reset `current = 1`.
+   - Update `longest`.
+
+### Code
+
+<Solution approach="better" />
+
+### Complexity
+
+- **Time: O(n log n)** for the sort.
+- **Space: O(1)** beyond the sort, but it reorders the caller's array. Copy first if that matters.
+
+## Optimal
+
+### Intuition
+
+Put every value in a hash set. For each value that starts a run (its predecessor is missing), count upward while the next value is present.
+
+### Algorithm
+
+1. Insert all values into `seen`.
+2. For each `x` in `seen`:
+   1. If `x − 1` is in `seen`, skip: `x` is inside a run.
+   2. Otherwise count `length` while `x + length` is in `seen`, and update `longest`.
+3. Return `longest`.
+
+Loop over the _set_, not the array, so a duplicated run start isn't walked twice.
+
+### Code
+
+<Solution approach="optimal" />
+
+### Complexity
+
+- **Time: O(n)** on average. Each value is checked once as a possible start and stepped over at most once by a walk.
+- **Space: O(n)** for the set.
+
+<Callout type="mistake" title="The nested loop looks quadratic">
+
+Interviewers often ask why a `while` inside a `for` is O(n). Answer with the counting argument: the `while` only runs from run starts, and runs don't overlap, so all walks together take at most `n` steps.
+
+</Callout>
+
+## Worked example
+
+`nums = [100, 4, 200, 1, 3, 2]`, `seen = {100, 4, 200, 1, 3, 2}`:
+
+| `x` | `x − 1` in set? | Walk          | Length | `longest` |
+| --- | --------------- | ------------- | ------ | --------- |
+| 100 | No              | 100           | 1      | 1         |
+| 4   | Yes             | skip          | —      | 1         |
+| 200 | No              | 200           | 1      | 1         |
+| 1   | No              | 1 → 2 → 3 → 4 | 4      | 4         |
+| 3   | Yes             | skip          | —      | 4         |
+| 2   | Yes             | skip          | —      | 4         |
+
+## Edge cases & common mistakes
+
+- **Empty array.** Return `0`, not `1`.
+- **Duplicates.** In the sorted approach, a repeat must neither extend nor reset the run.
+- **Walking from every element.** Without the run-start check, `[1, 2, …, n]` costs O(n²).
+- **Overflow at `x + 1`.** Values stay within ±10⁹ here, but near `INT_MAX` use a wider type.
+
+## Follow-up questions
+
+- **Return the sequence itself.** Remember the start of the best run and its length.
+- **A stream of numbers.** Union-find over consecutive values, or a map from run endpoints to lengths, updates in near-O(1) per insert.
+- **Longest consecutive path in a binary tree** (LeetCode 298). Same idea on a tree, with DFS.

@@ -1,0 +1,131 @@
+---
+id: subarray-sum-equals-k
+type: coding-problem
+title: Subarray Sum Equals K
+summary: Count the contiguous subarrays that sum to k in one pass, by counting how often each prefix sum has appeared.
+difficulty: medium
+pattern: hashing
+tags: [array, hash-map, prefix-sum]
+leetcode:
+  number: 560
+  url: https://leetcode.com/problems/subarray-sum-equals-k/
+approaches:
+  - id: brute-force
+    name: Try every start with a running sum
+    time: O(n²)
+    space: O(1)
+  - id: optimal
+    name: Prefix sums with a count map
+    time: O(n)
+    space: O(n)
+related: [longest-subarray-with-sum-k, count-subarrays-with-xor-k, two-sum]
+status: draft
+authors: [akshay]
+updated: 2026-12-31
+---
+
+## Problem statement
+
+You get an array of integers `nums` and an integer `k`. Return the number of contiguous, non-empty subarrays whose elements sum to `k`.
+
+## Examples
+
+**Example 1**
+
+- Input: `nums = [1, 1, 1]`, `k = 2`
+- Output: `2`
+- Why: `[1, 1]` starting at index 0, and `[1, 1]` starting at index 1.
+
+**Example 2**
+
+- Input: `nums = [1, 2, 3]`, `k = 3`
+- Output: `2`
+- Why: `[1, 2]` and `[3]`.
+
+## Constraints
+
+- `1 ≤ nums.length ≤ 2 × 10⁴`
+- `-1000 ≤ nums[i] ≤ 1000`
+- `-10⁷ ≤ k ≤ 10⁷`
+
+## How to approach it
+
+Negatives rule out a sliding window. Use prefix sums instead: a subarray ending at `j` sums to `k` exactly when some earlier prefix equals `prefix − k`. That's Two Sum over prefix sums.
+
+<ThinkFirst
+  question="To count every subarray ending at j, what must the map store for each prefix sum?"
+  hints={["Several earlier prefixes can have the same value.", "Each of them starts a different valid subarray."]}
+>
+
+How many times each prefix sum has occurred. Every earlier occurrence of `prefix − k` starts a different subarray ending here, so add that count to the answer. Start with `{0: 1}` for the empty prefix.
+
+</ThinkFirst>
+
+## Brute force
+
+### Intuition
+
+Fix each start and extend the end with a running sum, counting every time it equals `k`.
+
+### Algorithm
+
+1. For each `i`: set `sum = 0`; for each `j ≥ i`, add `nums[j]`; if `sum == k`, increment `count`.
+2. Return `count`.
+
+### Code
+
+<Solution approach="brute-force" />
+
+### Complexity
+
+- **Time: O(n²).** About 2 × 10⁸ steps at the limit: borderline, which is why interviewers want better.
+- **Space: O(1).**
+
+## Optimal
+
+### Intuition
+
+Walk once with a running prefix sum and a map of how often each prefix sum has occurred so far. Before recording the current prefix, add the number of earlier prefixes equal to `prefix − k`.
+
+### Algorithm
+
+1. `seen = {0: 1}`, `prefix = 0`, `count = 0`.
+2. For each `x`:
+   1. `prefix += x`.
+   2. `count += seen[prefix − k]` (0 if absent).
+   3. `seen[prefix] += 1`.
+3. Return `count`.
+
+### Code
+
+<Solution approach="optimal" />
+
+### Complexity
+
+- **Time: O(n)** on average.
+- **Space: O(n)** for the map.
+
+## Worked example
+
+`nums = [1, 2, 3]`, `k = 3`:
+
+| `x` | `prefix` | `prefix − k` | Occurrences | `count` | `seen` after               |
+| --- | -------- | ------------ | ----------- | ------- | -------------------------- |
+| 1   | 1        | −2           | 0           | 0       | `{0: 1, 1: 1}`             |
+| 2   | 3        | 0            | 1           | 1       | `{0: 1, 1: 1, 3: 1}`       |
+| 3   | 6        | 3            | 1           | 2       | `{0: 1, 1: 1, 3: 1, 6: 1}` |
+
+Answer: `2`.
+
+## Edge cases & common mistakes
+
+- **Missing `{0: 1}`.** Subarrays starting at index 0 aren't counted.
+- **Recording before looking up.** With `k = 0`, the current prefix would match itself and count an empty subarray.
+- **Reaching for a sliding window.** Negatives and zeros make it wrong.
+- **`k = 0` with zeros.** `[0, 0, 0]` has 6 subarrays summing to 0; the count map handles it.
+
+## Follow-up questions
+
+- **Longest such subarray.** Store first indices instead of counts (see Longest subarray with sum K).
+- **Count subarrays with XOR k.** The same pattern with `^` (see Count subarrays with XOR K).
+- **Subarray sums divisible by k** (LeetCode 974). Key the map by `prefix mod k`, adjusted to be non-negative.
