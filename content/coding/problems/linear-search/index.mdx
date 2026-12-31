@@ -1,0 +1,96 @@
+---
+id: linear-search
+type: coding-problem
+title: Linear search
+summary: Find the first index of a value in an unsorted array by checking elements one by one.
+difficulty: easy
+pattern: arrays
+tags: [array, search]
+approaches:
+  - id: solution
+    name: Scan from the left
+    time: O(n)
+    space: O(1)
+related: [largest-element]
+status: draft
+authors: [akshay]
+updated: 2026-12-31
+---
+
+## Problem statement
+
+You get an array of integers `nums` and an integer `target`. Return the index of the **first** occurrence of `target` in `nums`, or `-1` if it doesn't appear.
+
+## Examples
+
+**Example 1**
+
+- Input: `nums = [4, 7, 1, 7]`, `target = 7`
+- Output: `1`
+- Why: `7` appears at indices 1 and 3; the first is 1.
+
+**Example 2**
+
+- Input: `nums = [4, 7, 1]`, `target = 5`
+- Output: `-1`
+
+## Constraints
+
+- `1 ≤ nums.length ≤ 10⁵`
+- `-10⁹ ≤ nums[i], target ≤ 10⁹`
+
+## How to approach it
+
+The array isn't sorted, so an element's value tells you nothing about where the target might be. In the worst case the target is at the end or missing, and you must look at every element.
+
+<ThinkFirst
+  question="Could binary search help here?"
+  hints={["Binary search throws away half the array based on one comparison. What makes that safe?"]}
+>
+
+No. Binary search relies on order: if the middle is smaller than the target, everything to its left is too. Without sorting, no comparison rules anything out. Sorting first costs O(n log n) and loses the original indices, so a single O(n) scan is the best you can do for one query.
+
+</ThinkFirst>
+
+## Solution
+
+### Intuition
+
+Check positions from left to right and stop at the first match. Scanning from the left guarantees the first match you find is the first occurrence.
+
+### Algorithm
+
+1. For each index `i` from `0` to `n − 1`:
+2. If `nums[i] == target`, return `i`.
+3. After the loop, return `-1`.
+
+### Code
+
+<Solution approach="solution" />
+
+### Complexity
+
+- **Time: O(n).** `n` comparisons in the worst case, fewer when the target appears early.
+- **Space: O(1).**
+
+## Worked example
+
+`nums = [4, 7, 1, 7]`, `target = 7`:
+
+| `i` | `nums[i]` | Match?          |
+| --- | --------- | --------------- |
+| 0   | 4         | No              |
+| 1   | 7         | Yes: return `1` |
+
+The second `7` is never examined.
+
+## Edge cases & common mistakes
+
+- **Returning the last occurrence.** If you keep scanning after a match and overwrite the answer, you return index 3 in the example. Return immediately.
+- **Missing target.** Return `-1` only after the loop finishes, not inside an `else` branch on the first mismatch.
+
+## Follow-up questions
+
+- **Many queries on the same array.** Build a hash map from value to first index in O(n); each query is then O(1).
+- **The array is sorted.** Use binary search for O(log n) per query (see lower bound).
+- **Find all occurrences.** Collect every matching index instead of returning at the first.

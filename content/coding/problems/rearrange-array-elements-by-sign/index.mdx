@@ -1,0 +1,131 @@
+---
+id: rearrange-array-elements-by-sign
+type: coding-problem
+title: Rearrange Array Elements by Sign
+summary: Interleave positives and negatives while keeping each group's order, writing straight to even and odd positions.
+difficulty: medium
+pattern: arrays
+tags: [array, two-pointers, simulation]
+leetcode:
+  number: 2149
+  url: https://leetcode.com/problems/rearrange-array-elements-by-sign/
+approaches:
+  - id: brute-force
+    name: Split into two lists, then interleave
+    time: O(n)
+    space: O(n)
+  - id: optimal
+    name: Write to even and odd slots in one pass
+    time: O(n)
+    space: O(n)
+related: [move-zeroes]
+status: draft
+authors: [akshay]
+updated: 2026-12-31
+---
+
+## Problem statement
+
+You get an array `nums` of even length with equally many positive and negative integers (no zeros). Return a new array where:
+
+- positive and negative numbers alternate, starting with a positive one, and
+- the positives keep their original relative order, and so do the negatives.
+
+## Examples
+
+**Example 1**
+
+- Input: `nums = [3, 1, -2, -5, 2, -4]`
+- Output: `[3, -2, 1, -5, 2, -4]`
+- Why: positives in order are `3, 1, 2`; negatives are `-2, -5, -4`. Interleave them.
+
+**Example 2**
+
+- Input: `nums = [-1, 1]`
+- Output: `[1, -1]`
+
+## Constraints
+
+- `2 ≤ nums.length ≤ 2 × 10⁵`, and the length is even.
+- `1 ≤ |nums[i]| ≤ 10⁵`
+- Half the elements are positive and half negative.
+
+## How to approach it
+
+Keeping the order in each group rules out swapping tricks inside the array. But the result positions are fixed: positives go to indices `0, 2, 4, …` and negatives to `1, 3, 5, …`.
+
+<ThinkFirst
+  question="The k-th positive number in the input: what index does it land on in the output?"
+  hints={["Positives fill the even indices in order."]}
+>
+
+Index `2k`. The k-th negative lands on `2k + 1`. So keep two write pointers, `pos = 0` and `neg = 1`, and send each element straight to its slot, advancing that pointer by 2. One pass, no intermediate lists.
+
+</ThinkFirst>
+
+## Brute force
+
+### Intuition
+
+Split the input into a list of positives and a list of negatives, each in original order, then zip them together.
+
+### Algorithm
+
+1. Collect `positives` and `negatives` in order.
+2. For each `i` from `0` to `n / 2 − 1`, set `result[2i] = positives[i]` and `result[2i + 1] = negatives[i]`.
+
+### Code
+
+<Solution approach="brute-force" />
+
+### Complexity
+
+- **Time: O(n).** Two passes.
+- **Space: O(n)** for the two lists plus the result.
+
+## Optimal
+
+### Intuition
+
+Skip the intermediate lists. Each positive goes to the next free even index and each negative to the next free odd index, so two write pointers place everything in a single pass.
+
+### Algorithm
+
+1. Create `result` of size `n`. Set `pos = 0` and `neg = 1`.
+2. For each `x` in `nums`:
+   1. If `x > 0`, set `result[pos] = x` and add 2 to `pos`.
+   2. Otherwise set `result[neg] = x` and add 2 to `neg`.
+3. Return `result`.
+
+### Code
+
+<Solution approach="optimal" />
+
+### Complexity
+
+- **Time: O(n).** One pass.
+- **Space: O(n)** for the output, which the problem requires. No other extra memory.
+
+## Worked example
+
+`nums = [3, 1, -2, -5, 2, -4]`:
+
+| `x` | Goes to   | `result` so far         |
+| --- | --------- | ----------------------- |
+| 3   | `pos = 0` | `[3, _, _, _, _, _]`    |
+| 1   | `pos = 2` | `[3, _, 1, _, _, _]`    |
+| -2  | `neg = 1` | `[3, -2, 1, _, _, _]`   |
+| -5  | `neg = 3` | `[3, -2, 1, -5, _, _]`  |
+| 2   | `pos = 4` | `[3, -2, 1, -5, 2, _]`  |
+| -4  | `neg = 5` | `[3, -2, 1, -5, 2, -4]` |
+
+## Edge cases & common mistakes
+
+- **Trying to do it in place.** Swapping elements breaks the relative order within each sign group. With unequal counts (see follow-up) it's harder still.
+- **Starting with a negative.** The problem requires a positive at index 0.
+
+## Follow-up questions
+
+- **The counts aren't equal.** Alternate while both groups have elements, then append the leftovers of the larger group in order. You need the two lists for that.
+- **O(1) extra space, order preserved.** Possible with rotations of sub-arrays, but it costs O(n²) time. Mention the trade-off rather than coding it.
+- **Order doesn't matter.** Partition in place with two pointers, then swap alternate positions.

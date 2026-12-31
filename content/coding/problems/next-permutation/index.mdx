@@ -1,0 +1,132 @@
+---
+id: next-permutation
+type: coding-problem
+title: Next Permutation
+summary: Rearrange numbers into the next larger permutation in place by finding the pivot, swapping with its successor, and reversing the suffix.
+difficulty: medium
+pattern: arrays
+tags: [array, two-pointers, math]
+leetcode:
+  number: 31
+  url: https://leetcode.com/problems/next-permutation/
+approaches:
+  - id: brute-force
+    name: Generate all permutations in order
+    time: O(n!·n)
+    space: O(n!·n)
+  - id: optimal
+    name: Pivot, swap, reverse suffix
+    time: O(n)
+    space: O(1)
+related: [reverse-an-array]
+status: draft
+authors: [akshay]
+updated: 2026-12-31
+---
+
+## Problem statement
+
+You get an array of integers `nums`. Rearrange it **in place** into the next permutation in lexicographic (dictionary) order: the smallest arrangement that is larger than the current one. If `nums` is already the largest arrangement, rearrange it into the smallest one, sorted ascending.
+
+## Examples
+
+**Example 1**
+
+- Input: `nums = [1, 2, 3]`
+- After the call: `nums = [1, 3, 2]`
+
+**Example 2**
+
+- Input: `nums = [3, 2, 1]`
+- After the call: `nums = [1, 2, 3]`
+- Why: `[3, 2, 1]` is the last permutation, so it wraps around to the first.
+
+**Example 3**
+
+- Input: `nums = [1, 1, 5]`
+- After the call: `nums = [1, 5, 1]`
+
+## Constraints
+
+- `1 ≤ nums.length ≤ 100`
+- `0 ≤ nums[i] ≤ 100`
+
+## How to approach it
+
+Think of the array as a number: to get the next larger number with the same digits, you want to change it as far to the right as possible, and by as little as possible.
+
+<ThinkFirst
+  question="If a suffix is in non-increasing order (like 5 4 3 1), can any rearrangement of just that suffix make the array larger?"
+  hints={["A non-increasing suffix is already the largest arrangement of its elements."]}
+>
+
+No, so you must change the element just before that suffix: the **pivot**, the rightmost `i` with `nums[i] < nums[i + 1]`. Swap it with the smallest suffix element larger than it (the rightmost one larger than it, since the suffix is non-increasing). The suffix stays non-increasing, so reverse it to make it as small as possible. If there's no pivot, the whole array is the last permutation: reverse it all.
+
+</ThinkFirst>
+
+## Brute force
+
+### Intuition
+
+List every permutation in sorted order, find the current one, and take the one after it (wrapping to the first).
+
+### Algorithm
+
+1. Generate all permutations of `nums` and sort them.
+2. Find the current arrangement in the list.
+3. Copy the next one (or the first, if it was last) into `nums`.
+
+### Code
+
+<Solution approach="brute-force" />
+
+### Complexity
+
+- **Time: O(n!·n).** There are `n!` permutations of length `n`. This is only feasible for tiny inputs.
+- **Space: O(n!·n).**
+
+## Optimal
+
+### Intuition
+
+The longest non-increasing suffix is already "maxed out". Bump the element right before it to the next larger value available in the suffix, then make the suffix as small as possible by sorting it ascending, which is just a reversal because it's sorted descending.
+
+### Algorithm
+
+1. Find the pivot: the largest `i` with `nums[i] < nums[i + 1]`.
+2. If there is one:
+   1. Find the largest `j > i` with `nums[j] > nums[i]`.
+   2. Swap `nums[i]` and `nums[j]`.
+3. Reverse `nums[i + 1..n − 1]` (with no pivot, `i = −1` and the whole array is reversed).
+
+### Code
+
+<Solution approach="optimal" />
+
+### Complexity
+
+- **Time: O(n).** At most three linear scans.
+- **Space: O(1).**
+
+## Worked example
+
+`nums = [1, 3, 5, 4, 2]`:
+
+| Step                         | Array             |
+| ---------------------------- | ----------------- |
+| Pivot: `i = 1` (`3 < 5`)     | `[1, 3, 5, 4, 2]` |
+| Successor: `j = 3` (`4 > 3`) | `[1, 3, 5, 4, 2]` |
+| Swap `nums[1]`, `nums[3]`    | `[1, 4, 5, 3, 2]` |
+| Reverse the suffix after `i` | `[1, 4, 2, 3, 5]` |
+
+## Edge cases & common mistakes
+
+- **Duplicates.** Use `nums[i] < nums[i + 1]` and `nums[j] > nums[i]` (strict). With `≤`, `[1, 1, 5]` picks the wrong pivot or swaps equal values.
+- **Last permutation.** No pivot exists; reverse the whole array.
+- **Sorting the suffix instead of reversing it.** Correct, but O(n log n) for no reason: the suffix is already in descending order.
+
+## Follow-up questions
+
+- **Previous permutation.** Mirror every comparison: find `nums[i] > nums[i + 1]`, swap with the largest smaller element, reverse.
+- **The k-th permutation of `1..n`** (LeetCode 60). Use the factorial number system to pick each position directly in O(n²).
+- **Next greater number with the same digits** (LeetCode 556). Apply next permutation to the digits and check for 32-bit overflow.

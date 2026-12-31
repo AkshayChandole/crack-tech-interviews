@@ -1,0 +1,135 @@
+---
+id: leaders-in-an-array
+type: coding-problem
+title: Leaders in an array
+summary: Find every element larger than everything to its right with one right-to-left pass that tracks the running maximum.
+difficulty: easy
+pattern: arrays
+tags: [array, suffix-maximum]
+leetcode:
+  number: 1762
+  url: https://leetcode.com/problems/buildings-with-an-ocean-view/
+  premium: true
+approaches:
+  - id: brute-force
+    name: Compare with everything to the right
+    time: O(n²)
+    space: O(1)
+  - id: optimal
+    name: Scan from the right with a running maximum
+    time: O(n)
+    space: O(1)
+related: [largest-element]
+status: draft
+authors: [akshay]
+updated: 2026-12-31
+---
+
+## Problem statement
+
+You get an array of integers `nums`. An element is a **leader** if it is strictly greater than every element to its right. The last element is always a leader. Return all leaders in the order they appear in the array.
+
+LeetCode's _Buildings With an Ocean View_ is the same problem, asking for the leaders' indices instead of their values.
+
+## Examples
+
+**Example 1**
+
+- Input: `nums = [16, 17, 4, 3, 5, 2]`
+- Output: `[17, 5, 2]`
+- Why: `17` beats everything after it, and so do `5` and `2`. `16` doesn't, because of `17`.
+
+**Example 2**
+
+- Input: `nums = [5, 5, 3]`
+- Output: `[5, 3]`
+- Why: the first `5` isn't _strictly_ greater than the second.
+
+## Constraints
+
+- `1 ≤ nums.length ≤ 10⁵`
+- `-10⁹ ≤ nums[i] ≤ 10⁹`
+
+## How to approach it
+
+Checking each element against everything to its right repeats a lot of work: every check needs the same thing, the maximum of a suffix.
+
+<ThinkFirst
+  question="If you scan from right to left, what single value tells you whether the current element is a leader?"
+  hints={["A leader beats every element to its right, so it only needs to beat the largest one."]}
+>
+
+The maximum of everything already scanned (everything to the right). The current element is a leader exactly when it's greater than that maximum, and then it becomes the new maximum. Collect leaders as you go and reverse the list at the end to restore left-to-right order.
+
+</ThinkFirst>
+
+## Brute force
+
+### Intuition
+
+For each element, check every element to its right. If none is greater or equal, it's a leader.
+
+### Algorithm
+
+1. For each index `i`:
+   1. Check whether `nums[i] > nums[j]` for every `j > i`.
+   2. If so, append `nums[i]` to the result.
+2. Return the result.
+
+### Code
+
+<Solution approach="brute-force" />
+
+### Complexity
+
+- **Time: O(n²).**
+- **Space: O(1)** besides the output.
+
+## Optimal
+
+### Intuition
+
+Walk from the right and keep the largest value seen so far. An element larger than that maximum beats everything to its right.
+
+### Algorithm
+
+1. Set `suffixMax` to negative infinity and `leaders = []`.
+2. For `i` from `n − 1` down to `0`:
+   1. If `nums[i] > suffixMax`, append `nums[i]` to `leaders` and set `suffixMax = nums[i]`.
+3. Reverse `leaders` and return it.
+
+### Code
+
+<Solution approach="optimal" />
+
+### Complexity
+
+- **Time: O(n).** One pass plus the reversal.
+- **Space: O(1)** besides the output.
+
+## Worked example
+
+`nums = [16, 17, 4, 3, 5, 2]`, scanning from the right:
+
+| `nums[i]` | `suffixMax` before | Leader? | `suffixMax` after |
+| --------- | ------------------ | ------- | ----------------- |
+| 2         | −∞                 | Yes     | 2                 |
+| 5         | 2                  | Yes     | 5                 |
+| 3         | 5                  | No      | 5                 |
+| 4         | 5                  | No      | 5                 |
+| 17        | 5                  | Yes     | 17                |
+| 16        | 17                 | No      | 17                |
+
+Collected `[2, 5, 17]`, reversed to `[17, 5, 2]`.
+
+## Edge cases & common mistakes
+
+- **Strict comparison.** Equal values don't make a leader: in `[5, 5, 3]` only the second `5` counts. Use `>`, not `≥`.
+- **Starting the maximum at 0.** With negative numbers, `[-3, -5]` has leaders `[-3, -5]`; starting at `0` would find none. Use the smallest possible value.
+- **Forgetting to reverse.** The scan collects leaders right to left.
+
+## Follow-up questions
+
+- **Return indices instead of values** (Buildings With an Ocean View). Store `i` instead of `nums[i]`.
+- **Leaders compared with the left side.** Scan left to right with a prefix maximum.
+- **Next greater element for every position.** A monotonic stack answers it in O(n).

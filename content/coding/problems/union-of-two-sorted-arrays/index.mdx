@@ -1,0 +1,127 @@
+---
+id: union-of-two-sorted-arrays
+type: coding-problem
+title: Union of two sorted arrays
+summary: Merge two sorted arrays into their sorted union of distinct values with two pointers.
+difficulty: medium
+pattern: arrays
+tags: [array, two-pointers, merge]
+approaches:
+  - id: brute-force
+    name: Ordered set
+    time: O((m + n) log(m + n))
+    space: O(m + n)
+  - id: optimal
+    name: Two-pointer merge
+    time: O(m + n)
+    space: O(1)
+related: [intersection-of-two-sorted-arrays, merge-sorted-array]
+status: draft
+authors: [akshay]
+updated: 2026-12-31
+---
+
+## Problem statement
+
+You get two arrays `a` and `b`, each sorted in non-decreasing order. Either may contain duplicates. Return their **union**: every distinct value that appears in at least one of them, in ascending order.
+
+## Examples
+
+**Example 1**
+
+- Input: `a = [1, 2, 3, 4, 5]`, `b = [1, 2, 3, 6, 7]`
+- Output: `[1, 2, 3, 4, 5, 6, 7]`
+
+**Example 2**
+
+- Input: `a = [2, 2, 3, 4, 5]`, `b = [1, 1, 2, 3, 4]`
+- Output: `[1, 2, 3, 4, 5]`
+- Why: duplicates within an array and across arrays both appear once.
+
+## Constraints
+
+- `1 ≤ a.length, b.length ≤ 10⁵`
+- `-10⁹ ≤ a[i], b[i] ≤ 10⁹`
+- Both arrays are sorted in non-decreasing order.
+
+## How to approach it
+
+A set solves it with no thought, but costs a log factor and ignores that both inputs are already sorted. Merging sorted arrays is the classic two-pointer move: at each step, the smaller front element is the next value in order.
+
+<ThinkFirst
+  question="When merging, how do you skip duplicates without a set?"
+  hints={["The output is sorted, so any duplicate would land right next to its twin."]}
+>
+
+Only append a value if it differs from the last value in the output. Because the merge produces values in order, a repeated value always matches `result.back()`, whether it came from the same array or the other one.
+
+</ThinkFirst>
+
+## Brute force
+
+### Intuition
+
+An ordered set keeps its elements sorted and distinct. Insert everything from both arrays and read it back.
+
+### Algorithm
+
+1. Insert every element of `a` and `b` into an ordered set.
+2. Return the set's elements in order.
+
+### Code
+
+<Solution approach="brute-force" />
+
+### Complexity
+
+- **Time: O((m + n) log(m + n))** for the insertions.
+- **Space: O(m + n)** for the set.
+
+## Optimal
+
+### Intuition
+
+Walk both arrays with one pointer each, always taking the smaller front element, like the merge step of merge sort. Before appending, compare with the last appended value to drop duplicates.
+
+### Algorithm
+
+1. Set `i = 0`, `j = 0`, and `result = []`.
+2. While both pointers are in range:
+   1. Take `x = a[i]` if `a[i] ≤ b[j]` and advance `i`; otherwise take `x = b[j]` and advance `j`.
+   2. Append `x` if `result` is empty or its last value differs from `x`.
+3. Append the leftovers of whichever array remains, with the same duplicate check.
+4. Return `result`.
+
+### Code
+
+<Solution approach="optimal" />
+
+### Complexity
+
+- **Time: O(m + n).** Each element is looked at once.
+- **Space: O(1)** besides the output.
+
+## Worked example
+
+`a = [2, 2, 3]`, `b = [1, 2, 4]`:
+
+| `a[i]` | `b[j]` | Take | `result`       |
+| ------ | ------ | ---- | -------------- |
+| 2      | 1      | 1    | `[1]`          |
+| 2      | 2      | 2    | `[1, 2]`       |
+| 2      | 2      | 2    | `[1, 2]` (dup) |
+| 3      | 2      | 2    | `[1, 2]` (dup) |
+| 3      | 4      | 3    | `[1, 2, 3]`    |
+| —      | 4      | 4    | `[1, 2, 3, 4]` |
+
+## Edge cases & common mistakes
+
+- **Forgetting the leftovers.** When one array runs out, the rest of the other still belongs in the union.
+- **Deduplicating only across arrays.** `[2, 2]` and `[]`-like leftovers must still be deduplicated; the `result.back()` check covers both cases.
+- **Equal front values.** Taking either one is fine; the next comparison sees the other as a duplicate.
+
+## Follow-up questions
+
+- **Keep duplicates (a multiset union).** Drop the duplicate check: that's the plain merge from merge sort.
+- **Intersection instead of union.** Advance the smaller pointer, and emit a value only when both fronts are equal.
+- **The arrays aren't sorted.** Use a hash set: O(m + n) expected time, then sort the result if order matters.

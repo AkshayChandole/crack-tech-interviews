@@ -1,0 +1,126 @@
+---
+id: move-zeroes
+type: coding-problem
+title: Move Zeroes
+summary: Push every zero to the end of an array in place while keeping the other elements in order, using a write pointer.
+difficulty: easy
+pattern: arrays
+tags: [array, two-pointers, in-place]
+leetcode:
+  number: 283
+  url: https://leetcode.com/problems/move-zeroes/
+approaches:
+  - id: brute-force
+    name: Collect non-zeros in a buffer
+    time: O(n)
+    space: O(n)
+  - id: optimal
+    name: Swap with a write pointer
+    time: O(n)
+    space: O(1)
+related: [remove-duplicates-from-sorted-array, sort-colors]
+status: draft
+authors: [akshay]
+updated: 2026-12-31
+---
+
+## Problem statement
+
+You get an array of integers `nums`. Move every `0` to the end of the array, keeping the relative order of the non-zero elements. Do it in place, without making a copy of the array.
+
+## Examples
+
+**Example 1**
+
+- Input: `nums = [0, 1, 0, 3, 12]`
+- After the call: `nums = [1, 3, 12, 0, 0]`
+
+**Example 2**
+
+- Input: `nums = [0]`
+- After the call: `nums = [0]`
+
+## Constraints
+
+- `1 ≤ nums.length ≤ 10⁴`
+- `-2³¹ ≤ nums[i] ≤ 2³¹ − 1`
+
+## How to approach it
+
+The non-zero elements keep their order and pack to the front; the zeros fill the rest. With a buffer that's trivial. The in-place trick is to notice that the front of the array is always free to write to.
+
+<ThinkFirst
+  question="Scanning left to right, if you've seen w non-zero elements so far, where does the next non-zero element belong?"
+  hints={["Positions 0 to w − 1 already hold the non-zeros found so far, in order."]}
+>
+
+It belongs at index `w`. Keep a write pointer `w`; when the read pointer finds a non-zero, swap it into position `w` and advance `w`. Since `w` never passes the read pointer, you only ever overwrite zeros or the element itself.
+
+</ThinkFirst>
+
+## Brute force
+
+### Intuition
+
+Copy the non-zero elements, in order, into a new array. Fill the rest with zeros and copy back.
+
+### Algorithm
+
+1. Create an empty list `kept`.
+2. Append every non-zero element of `nums` to `kept`.
+3. Write `kept` into the front of `nums` and zeros into the remaining positions.
+
+### Code
+
+<Solution approach="brute-force" />
+
+### Complexity
+
+- **Time: O(n).**
+- **Space: O(n)** for the buffer, which the problem asks you to avoid.
+
+## Optimal
+
+### Intuition
+
+Use the array itself as the buffer. A write pointer `w` marks where the next non-zero goes. Swapping (rather than overwriting) moves a zero into the read position, so the zeros collect behind `w` on their own.
+
+### Algorithm
+
+1. Set `w = 0`.
+2. For each index `r` from `0` to `n − 1`:
+   1. If `nums[r] != 0`, swap `nums[w]` and `nums[r]`, then add one to `w`.
+
+### Code
+
+<Solution approach="optimal" />
+
+### Complexity
+
+- **Time: O(n).** One pass; each element is swapped at most once.
+- **Space: O(1).**
+
+## Worked example
+
+`nums = [0, 1, 0, 3, 12]`:
+
+| `r` | `nums[r]` | Action          | Array after        | `w` |
+| --- | --------- | --------------- | ------------------ | --- |
+| 0   | 0         | Skip            | `[0, 1, 0, 3, 12]` | 0   |
+| 1   | 1         | Swap with `w=0` | `[1, 0, 0, 3, 12]` | 1   |
+| 2   | 0         | Skip            | `[1, 0, 0, 3, 12]` | 1   |
+| 3   | 3         | Swap with `w=1` | `[1, 3, 0, 0, 12]` | 2   |
+| 4   | 12        | Swap with `w=2` | `[1, 3, 12, 0, 0]` | 3   |
+
+## Edge cases & common mistakes
+
+- **Losing order.** Swapping each zero with the last element is O(n) too, but it scrambles the non-zero order. The write pointer preserves it.
+- **No zeros.** Every swap is `nums[r]` with itself; harmless.
+- **All zeros.** `w` never moves.
+- **Fewer writes.** If writes are expensive, overwrite `nums[w] = nums[r]` during the pass and fill the tail with zeros afterwards. Both versions are O(n).
+
+## Follow-up questions
+
+- **Remove a given value and return the new length** (LeetCode 27). The same write pointer, without the zero-filling.
+- **Move zeros to the front instead.** Scan right to left with the write pointer at the end.
+- **Partition into negatives, zeros, and positives.** That's the Dutch national flag problem (Sort Colors).

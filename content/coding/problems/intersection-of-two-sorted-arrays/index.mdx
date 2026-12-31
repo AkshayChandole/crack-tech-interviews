@@ -1,0 +1,130 @@
+---
+id: intersection-of-two-sorted-arrays
+type: coding-problem
+title: Intersection of two sorted arrays
+summary: Find the values two sorted arrays share, counting repeats, by advancing whichever pointer holds the smaller value.
+difficulty: easy
+pattern: arrays
+tags: [array, two-pointers]
+approaches:
+  - id: brute-force
+    name: Match each element with a visited flag
+    time: O(m·n)
+    space: O(n)
+  - id: optimal
+    name: Two pointers
+    time: O(m + n)
+    space: O(1)
+related: [union-of-two-sorted-arrays]
+status: draft
+authors: [akshay]
+updated: 2026-12-31
+---
+
+## Problem statement
+
+You get two arrays `a` and `b`, each sorted in non-decreasing order. Return their **intersection** in ascending order: each value appears in the result as many times as it appears in _both_ arrays (the smaller of its two counts).
+
+## Examples
+
+**Example 1**
+
+- Input: `a = [1, 2, 2, 3, 3, 4]`, `b = [2, 2, 3, 5]`
+- Output: `[2, 2, 3]`
+- Why: `2` appears twice in each; `3` appears twice in `a` but once in `b`.
+
+**Example 2**
+
+- Input: `a = [1, 2, 3]`, `b = [4, 5]`
+- Output: `[]`
+
+## Constraints
+
+- `1 ≤ a.length, b.length ≤ 10⁵`
+- `-10⁹ ≤ a[i], b[i] ≤ 10⁹`
+- Both arrays are sorted in non-decreasing order.
+
+## How to approach it
+
+Each element of `a` should match at most one element of `b`, and vice versa. Without sorting you'd need to remember which elements of `b` are already used. With both arrays sorted, a pair of pointers does the matching for you.
+
+<ThinkFirst
+  question="If a[i] < b[j], can a[i] match anything at or after b[j]?"
+  hints={["Everything from b[j] onward is at least b[j]."]}
+>
+
+No. Everything from `b[j]` on is at least `b[j]`, which is already bigger than `a[i]`, so `a[i]` has no partner left: advance `i`. Symmetrically, advance `j` when `b[j]` is smaller. When they're equal, record the value and advance both, so each element is used once.
+
+</ThinkFirst>
+
+## Brute force
+
+### Intuition
+
+For each element of `a`, look for an equal, not-yet-used element of `b`. Mark it used so it can't match twice.
+
+### Algorithm
+
+1. Create `used`, a flag per element of `b`.
+2. For each `x` in `a`, find the first `j` with `b[j] == x` and `used[j]` false. If found, append `x` and set `used[j] = true`.
+3. Return the collected values (they're in order because `a` is sorted).
+
+### Code
+
+<Solution approach="brute-force" />
+
+### Complexity
+
+- **Time: O(m·n).** Each element of `a` may scan all of `b`.
+- **Space: O(n)** for the flags.
+
+## Optimal
+
+### Intuition
+
+Compare the two front elements. The smaller one can't appear in the other array any more, so skip it. Equal fronts are a match: keep it and move both pointers.
+
+### Algorithm
+
+1. Set `i = 0`, `j = 0`, `result = []`.
+2. While `i < m` and `j < n`:
+   1. If `a[i] < b[j]`, advance `i`.
+   2. Else if `a[i] > b[j]`, advance `j`.
+   3. Else append `a[i]` and advance both.
+3. Return `result`.
+
+### Code
+
+<Solution approach="optimal" />
+
+### Complexity
+
+- **Time: O(m + n).** Every step advances at least one pointer.
+- **Space: O(1)** besides the output.
+
+## Worked example
+
+`a = [1, 2, 2, 3, 3, 4]`, `b = [2, 2, 3, 5]`:
+
+| `a[i]` | `b[j]` | Action      | `result`    |
+| ------ | ------ | ----------- | ----------- |
+| 1      | 2      | Advance `i` | `[]`        |
+| 2      | 2      | Match       | `[2]`       |
+| 2      | 2      | Match       | `[2, 2]`    |
+| 3      | 3      | Match       | `[2, 2, 3]` |
+| 3      | 5      | Advance `i` | `[2, 2, 3]` |
+| 4      | 5      | Advance `i` | `[2, 2, 3]` |
+
+`a` runs out, so the loop ends.
+
+## Edge cases & common mistakes
+
+- **Matching one element twice.** Advancing only `i` on a match lets `b[j]` pair with every copy in `a`. Advance both.
+- **Distinct-values variant.** If the question asks for each shared value once, skip appending when the value equals the last one in `result`.
+- **No overlap.** The loop ends when either array runs out; the result stays empty.
+
+## Follow-up questions
+
+- **The arrays aren't sorted** (LeetCode 350). Count the values of the smaller array in a hash map, then walk the other array and decrement.
+- **One array is much smaller than the other.** Binary-search each element of the small array in the big one: O(m log n).
+- **`b` is on disk and too big for memory.** Stream it in sorted chunks and run the same two-pointer merge.

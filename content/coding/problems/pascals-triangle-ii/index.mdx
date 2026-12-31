@@ -1,0 +1,152 @@
+---
+id: pascals-triangle-ii
+type: coding-problem
+title: Pascal's Triangle II
+summary: Return one row of Pascal's triangle using a single array updated right to left, or the binomial ratio formula.
+difficulty: easy
+pattern: arrays
+tags: [array, dynamic-programming, math]
+leetcode:
+  number: 119
+  url: https://leetcode.com/problems/pascals-triangle-ii/
+approaches:
+  - id: brute-force
+    name: Build the whole triangle
+    time: O(n²)
+    space: O(n²)
+  - id: better
+    name: One row updated in place
+    time: O(n²)
+    space: O(n)
+  - id: optimal
+    name: Ratio between neighbors
+    time: O(n)
+    space: O(n)
+related: [pascals-triangle, pascals-triangle-element]
+status: draft
+authors: [akshay]
+updated: 2026-12-31
+---
+
+## Problem statement
+
+You get an integer `rowIndex`. Return row `rowIndex` of Pascal's triangle, counting rows from 0.
+
+## Examples
+
+**Example 1**
+
+- Input: `rowIndex = 3`
+- Output: `[1, 3, 3, 1]`
+
+**Example 2**
+
+- Input: `rowIndex = 0`
+- Output: `[1]`
+
+## Constraints
+
+- `0 ≤ rowIndex ≤ 33`
+
+## How to approach it
+
+Building the whole triangle wastes memory on rows you throw away. Since each row only needs the previous one, a single array can be reused. And since row `r` is just `C(r, 0), C(r, 1), …, C(r, r)`, there's also a formula that goes from one entry to the next directly.
+
+<ThinkFirst
+  question="If you update one array in place to turn row r − 1 into row r, why must you go from right to left?"
+  hints={["row[c] becomes row[c] + row[c − 1]. Which old value does each update need?"]}
+>
+
+`row[c]` needs the _old_ `row[c − 1]`. Going right to left, `row[c − 1]` hasn't been updated yet when you use it. Left to right, you'd add an already-updated value and get wrong numbers.
+
+</ThinkFirst>
+
+## Brute force
+
+### Intuition
+
+Generate every row up to `rowIndex` as in Pascal's Triangle, and return the last one.
+
+### Algorithm
+
+1. Build rows `0..rowIndex`, each from the previous one.
+2. Return the last row.
+
+### Code
+
+<Solution approach="brute-force" />
+
+### Complexity
+
+- **Time: O(n²).**
+- **Space: O(n²)** for the whole triangle.
+
+## Better
+
+### Intuition
+
+Keep a single row. To advance it one row, append a `1` and update the interior from right to left, so each entry adds its old left neighbor.
+
+### Algorithm
+
+1. Start with `row = [1]`.
+2. Repeat `rowIndex` times:
+   1. Append `1`.
+   2. For `c` from `len − 2` down to `1`, set `row[c] += row[c − 1]`.
+3. Return `row`.
+
+### Code
+
+<Solution approach="better" />
+
+### Complexity
+
+- **Time: O(n²).**
+- **Space: O(n)** for one row.
+
+## Optimal
+
+### Intuition
+
+Consecutive entries of a row have a simple ratio: `C(r, c) = C(r, c − 1) × (r − c + 1) / c`. Starting from `C(r, 0) = 1`, each entry follows from the previous one in O(1).
+
+### Algorithm
+
+1. Set `row = [1]` and `value = 1`.
+2. For `c` from `1` to `rowIndex`:
+   1. Set `value = value × (rowIndex − c + 1) / c`, using 64-bit arithmetic.
+   2. Append `value`.
+3. Return `row`.
+
+### Code
+
+<Solution approach="optimal" />
+
+### Complexity
+
+- **Time: O(n).** One multiplication and division per entry.
+- **Space: O(n)** for the output.
+
+## Worked example
+
+`rowIndex = 4` with the ratio formula:
+
+| `c` | `value × (4 − c + 1) / c` | `row`             |
+| --- | ------------------------- | ----------------- |
+| 0   | Start                     | `[1]`             |
+| 1   | `1 × 4 / 1 = 4`           | `[1, 4]`          |
+| 2   | `4 × 3 / 2 = 6`           | `[1, 4, 6]`       |
+| 3   | `6 × 2 / 3 = 4`           | `[1, 4, 6, 4]`    |
+| 4   | `4 × 1 / 4 = 1`           | `[1, 4, 6, 4, 1]` |
+
+## Edge cases & common mistakes
+
+- **Dividing first.** `value / c × (r − c + 1)` truncates. Multiply first; the product is always divisible by `c`.
+- **Overflow.** For `rowIndex = 33`, the product before division exceeds 32 bits. Keep `value` in a 64-bit integer.
+- **Left-to-right in-place update.** It reuses already-updated entries and gives wrong values from row 2 on.
+
+## Follow-up questions
+
+- **Only one entry of the row.** Stop the ratio loop at the column you need (see Value at a position in Pascal's triangle).
+- **Rows too large for 64 bits.** Use big integers, or return the values modulo a prime, computing `C(n, k)` with factorials and modular inverses.
+- **Row `r` modulo 2.** Entry `C(r, c)` is odd exactly when `c & r == c` (Lucas' theorem).

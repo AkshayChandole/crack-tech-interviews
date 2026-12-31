@@ -1,0 +1,121 @@
+---
+id: rotate-image
+type: coding-problem
+title: Rotate Image
+summary: Rotate a square matrix 90° clockwise in place by transposing it and then reversing each row.
+difficulty: medium
+pattern: arrays
+tags: [matrix, in-place, math]
+leetcode:
+  number: 48
+  url: https://leetcode.com/problems/rotate-image/
+approaches:
+  - id: brute-force
+    name: Copy into a rotated matrix
+    time: O(n²)
+    space: O(n²)
+  - id: optimal
+    name: Transpose, then reverse each row
+    time: O(n²)
+    space: O(1)
+related: [spiral-matrix, rotate-array]
+status: draft
+authors: [akshay]
+updated: 2026-12-31
+---
+
+## Problem statement
+
+You get an `n × n` matrix. Rotate it 90 degrees clockwise **in place**, without allocating another matrix.
+
+## Examples
+
+**Example 1**
+
+- Input: `matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]`
+- After the call: `matrix = [[7, 4, 1], [8, 5, 2], [9, 6, 3]]`
+
+**Example 2**
+
+- Input: `matrix = [[5, 1], [2, 4]]`
+- After the call: `matrix = [[2, 5], [4, 1]]`
+
+## Constraints
+
+- `1 ≤ n ≤ 20`
+- `-1000 ≤ matrix[i][j] ≤ 1000`
+
+## How to approach it
+
+First work out where each cell goes. In a clockwise rotation, the first row becomes the last column: the cell at `(i, j)` moves to `(j, n − 1 − i)`. With a second matrix that's one loop. In place, you want to express the rotation as simpler moves you already know how to do in place.
+
+<ThinkFirst
+  question="Transposing swaps (i, j) with (j, i). What single extra step turns a transposed matrix into the rotated one?"
+  hints={["After transposing, (i, j) is at (j, i). The target is (j, n − 1 − i)."]}
+>
+
+Reverse each row. Transposing puts `(i, j)` at `(j, i)`, and reversing row `j` moves column `i` to column `n − 1 − i`, which lands it at `(j, n − 1 − i)`: exactly the rotation. Both steps are simple in-place swaps.
+
+</ThinkFirst>
+
+## Brute force
+
+### Intuition
+
+Build the rotated matrix separately, sending each cell `(i, j)` to `(j, n − 1 − i)`, then copy it back.
+
+### Algorithm
+
+1. Create `rotated`, an `n × n` matrix.
+2. For every `(i, j)`, set `rotated[j][n − 1 − i] = matrix[i][j]`.
+3. Copy `rotated` into `matrix`.
+
+### Code
+
+<Solution approach="brute-force" />
+
+### Complexity
+
+- **Time: O(n²).**
+- **Space: O(n²)** for the copy, which the problem forbids.
+
+## Optimal
+
+### Intuition
+
+A clockwise rotation is a transpose (flip over the main diagonal) followed by a horizontal flip (reverse each row). Both are in-place swaps.
+
+### Algorithm
+
+1. Transpose: for each `i` and each `j > i`, swap `matrix[i][j]` and `matrix[j][i]`.
+2. Reverse every row.
+
+### Code
+
+<Solution approach="optimal" />
+
+### Complexity
+
+- **Time: O(n²).** Each cell is swapped at most twice.
+- **Space: O(1).**
+
+## Worked example
+
+| Step         | Matrix                              |
+| ------------ | ----------------------------------- |
+| Start        | `[[1, 2, 3], [4, 5, 6], [7, 8, 9]]` |
+| Transpose    | `[[1, 4, 7], [2, 5, 8], [3, 6, 9]]` |
+| Reverse rows | `[[7, 4, 1], [8, 5, 2], [9, 6, 3]]` |
+
+## Edge cases & common mistakes
+
+- **Transposing the whole matrix.** Looping `j` over all columns swaps each pair twice and undoes the transpose. Only swap with `j > i`.
+- **Reversing columns instead of rows.** That gives a counter-clockwise rotation.
+- **1 × 1 matrix.** Nothing to do; both steps are no-ops.
+
+## Follow-up questions
+
+- **Rotate counter-clockwise.** Transpose, then reverse each column (or reverse each row first, then transpose).
+- **Rotate 180°.** Reverse the order of the rows, then reverse each row.
+- **Another in-place method.** Rotate four cells at a time, layer by layer: `top → right → bottom → left → top`.
+- **Non-square matrix.** It can't be rotated in place, because the shape changes from `m × n` to `n × m`.

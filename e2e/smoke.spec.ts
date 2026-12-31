@@ -133,12 +133,19 @@ test("coding hub groups problems by pattern and filters them", async ({
       .getByRole("link", { name: /Two Sum/ }),
   ).toBeVisible();
   // Planned problems are listed but don't link to a page yet.
-  const arrays = page.getByRole("region", { name: "Arrays" });
-  await expect(arrays.getByText("Rotate Array", { exact: true })).toBeVisible();
-  await expect(arrays.getByRole("link", { name: /^Rotate Array/ })).toHaveCount(
+  const sorting = page.getByRole("region", { name: "Sorting algorithms" });
+  await expect(sorting.getByText("Quick sort", { exact: true })).toBeVisible();
+  await expect(sorting.getByRole("link", { name: /Quick sort/ })).toHaveCount(
     0,
   );
-  await expect(arrays.getByText("Coming soon").first()).toBeVisible();
+  await expect(sorting.getByText("Coming soon").first()).toBeVisible();
+
+  // Written problems link to their page.
+  await expect(
+    page
+      .getByRole("region", { name: "Arrays" })
+      .getByRole("link", { name: /Rotate Array/ }),
+  ).toBeVisible();
 
   await page.getByRole("searchbox", { name: "Filter problems" }).fill("rain");
   await expect(page.getByText("1 problem", { exact: true })).toBeVisible();

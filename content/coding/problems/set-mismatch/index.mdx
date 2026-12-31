@@ -1,0 +1,153 @@
+---
+id: set-mismatch
+type: coding-problem
+title: Set Mismatch
+summary: Find the duplicated and the missing number in 1 to n, either by marking seen values or with sum equations in constant space.
+difficulty: easy
+pattern: arrays
+tags: [array, math, hash-set]
+leetcode:
+  number: 645
+  url: https://leetcode.com/problems/set-mismatch/
+approaches:
+  - id: brute-force
+    name: Count each candidate
+    time: O(n²)
+    space: O(1)
+  - id: better
+    name: Count occurrences in an array
+    time: O(n)
+    space: O(n)
+  - id: optimal
+    name: Sum and sum of squares
+    time: O(n)
+    space: O(1)
+related: [missing-number]
+status: draft
+authors: [akshay]
+updated: 2026-12-31
+---
+
+## Problem statement
+
+An array `nums` should contain every number from `1` to `n` exactly once. By mistake, one number was duplicated, replacing another, which is now missing. Return `[duplicate, missing]`.
+
+## Examples
+
+**Example 1**
+
+- Input: `nums = [1, 2, 2, 4]`
+- Output: `[2, 3]`
+
+**Example 2**
+
+- Input: `nums = [3, 1, 3]`
+- Output: `[3, 2]`
+
+## Constraints
+
+- `2 ≤ n ≤ 10⁴`
+- `1 ≤ nums[i] ≤ n`
+
+## How to approach it
+
+Counting occurrences in an array of size `n + 1` finds both numbers at once: the one counted twice and the one counted zero times. To do it in O(1) space, set up equations for the two unknowns.
+
+<ThinkFirst
+  question="Let x be the duplicate and y the missing number. What do sum(nums) − sum(1..n) and the same difference for squares tell you?"
+  hints={["x² − y² = (x − y)(x + y)."]}
+>
+
+`sum(nums) − n(n + 1)/2 = x − y`, and `sumSquares(nums) − n(n + 1)(2n + 1)/6 = x² − y² = (x − y)(x + y)`. Dividing the second by the first gives `x + y`. Two equations, two unknowns. Use 64-bit arithmetic: the sum of squares reaches about 3.3 × 10¹¹ for `n = 10⁴`.
+
+</ThinkFirst>
+
+## Brute force
+
+### Intuition
+
+For each value `1..n`, count how often it appears. Count 2 means duplicate; count 0 means missing.
+
+### Algorithm
+
+1. For each `v` from `1` to `n`, count the occurrences of `v` in `nums`.
+2. Record `v` as the duplicate if the count is 2, or as missing if it's 0.
+
+### Code
+
+<Solution approach="brute-force" />
+
+### Complexity
+
+- **Time: O(n²).**
+- **Space: O(1).**
+
+## Better
+
+### Intuition
+
+Count all values in one pass using an array indexed by value.
+
+### Algorithm
+
+1. Create `count` of size `n + 1`.
+2. For each `x`, increment `count[x]`.
+3. Scan `1..n` for a count of 2 and a count of 0.
+
+### Code
+
+<Solution approach="better" />
+
+### Complexity
+
+- **Time: O(n).**
+- **Space: O(n).**
+
+## Optimal
+
+### Intuition
+
+The difference between the actual and the expected sums gives `x − y`. The difference between the sums of squares gives `x² − y²`. Their ratio is `x + y`, and from `x − y` and `x + y` you get both numbers.
+
+### Algorithm
+
+1. Compute `diff = sum(nums) − n(n + 1)/2` (that's `x − y`).
+2. Compute `squareDiff = Σ nums[i]² − n(n + 1)(2n + 1)/6` (that's `x² − y²`).
+3. `total = squareDiff / diff` (that's `x + y`).
+4. Return `[(total + diff) / 2, (total − diff) / 2]`.
+
+### Code
+
+<Solution approach="optimal" />
+
+### Complexity
+
+- **Time: O(n).** One pass.
+- **Space: O(1).**
+
+## Worked example
+
+`nums = [1, 2, 2, 4]`, `n = 4`:
+
+| Quantity               | Value                            |
+| ---------------------- | -------------------------------- |
+| `sum(nums)`            | 9                                |
+| Expected sum           | 10                               |
+| `diff = x − y`         | −1                               |
+| `Σ nums²`              | 1 + 4 + 4 + 16 = 25              |
+| Expected `Σ squares`   | 30                               |
+| `squareDiff = x² − y²` | −5                               |
+| `x + y`                | `−5 / −1 = 5`                    |
+| `x`, `y`               | `(5 − 1)/2 = 2`, `(5 + 1)/2 = 3` |
+
+## Edge cases & common mistakes
+
+- **Overflow.** The sum of squares exceeds 32 bits for `n = 10⁴`. Use 64-bit integers.
+- **Order of the answer.** The duplicate comes first.
+- **Missing `n` or `1`.** The equations don't care where the missing number is.
+
+## Follow-up questions
+
+- **Without arithmetic tricks.** Mark visits by negating `nums[|x| − 1]`; an index already negative reveals the duplicate, and the index left positive reveals the missing number. It changes the input, so restore it afterwards.
+- **XOR version.** XOR everything with `1..n` to get `x ^ y`, then split by a set bit, as in "two missing numbers".
+- **Several duplicates and several missing numbers.** The counting array still works; the equation trick doesn't.

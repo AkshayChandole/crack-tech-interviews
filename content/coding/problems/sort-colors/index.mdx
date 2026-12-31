@@ -1,0 +1,156 @@
+---
+id: sort-colors
+type: coding-problem
+title: Sort Colors
+summary: Sort an array of 0s, 1s, and 2s in one pass and in place with the Dutch national flag partition.
+difficulty: medium
+pattern: arrays
+tags: [array, two-pointers, sorting, in-place]
+leetcode:
+  number: 75
+  url: https://leetcode.com/problems/sort-colors/
+approaches:
+  - id: brute-force
+    name: General-purpose sort
+    time: O(n log n)
+    space: O(log n)
+  - id: better
+    name: Count, then overwrite
+    time: O(n)
+    space: O(1)
+  - id: optimal
+    name: Dutch national flag (three pointers)
+    time: O(n)
+    space: O(1)
+related: [move-zeroes]
+status: draft
+authors: [akshay]
+updated: 2026-12-31
+---
+
+## Problem statement
+
+You get an array `nums` whose values are only `0`, `1`, and `2` (think red, white, and blue). Sort it in place so all `0`s come first, then all `1`s, then all `2`s. Don't use the library sort.
+
+## Examples
+
+**Example 1**
+
+- Input: `nums = [2, 0, 2, 1, 1, 0]`
+- After the call: `nums = [0, 0, 1, 1, 2, 2]`
+
+**Example 2**
+
+- Input: `nums = [2, 0, 1]`
+- After the call: `nums = [0, 1, 2]`
+
+## Constraints
+
+- `1 ≤ nums.length ≤ 300`
+- `nums[i]` is `0`, `1`, or `2`.
+
+## How to approach it
+
+With only three values, a general sort is overkill. Counting each value and rewriting the array takes two passes. The classic interview answer does it in **one** pass by growing three regions at once.
+
+<ThinkFirst
+  question="Keep low, mid, and high pointers. Everything before low is 0, everything after high is 2, and low..mid − 1 is 1. What do you do with nums[mid] in each of the three cases?"
+  hints={["After swapping with high, do you know what value came back to mid?"]}
+>
+
+- `0`: swap it with `nums[low]`, then advance both `low` and `mid` (the value swapped back is a known `1`, or `mid == low`).
+- `1`: it's already in the middle region; advance `mid`.
+- `2`: swap it with `nums[high]` and move `high` left, but **don't** advance `mid`: the value that came back from `high` hasn't been examined yet.
+
+Stop when `mid > high`.
+
+</ThinkFirst>
+
+## Brute force
+
+### Intuition
+
+Any comparison sort puts the values in order. It's correct but ignores that there are only three distinct values.
+
+### Algorithm
+
+1. Sort `nums` in ascending order.
+
+### Code
+
+<Solution approach="brute-force" />
+
+### Complexity
+
+- **Time: O(n log n).**
+- **Space: O(log n)** for the sort's recursion stack.
+
+## Better
+
+### Intuition
+
+Count how many `0`s, `1`s, and `2`s there are, then overwrite the array with that many of each.
+
+### Algorithm
+
+1. Count the occurrences of each value.
+2. Write `count[0]` zeros, then `count[1]` ones, then `count[2]` twos.
+
+### Code
+
+<Solution approach="better" />
+
+### Complexity
+
+- **Time: O(n).** Two passes.
+- **Space: O(1).** Three counters.
+
+## Optimal
+
+### Intuition
+
+Keep three regions while scanning: `0`s on the left of `low`, `2`s on the right of `high`, `1`s between `low` and `mid`. The unknown part is `mid..high`. Each step shrinks the unknown part by one element by sending `nums[mid]` to its region.
+
+### Algorithm
+
+1. Set `low = 0`, `mid = 0`, `high = n − 1`.
+2. While `mid ≤ high`:
+   1. If `nums[mid] == 0`: swap `nums[low]` and `nums[mid]`; `low++`, `mid++`.
+   2. Else if `nums[mid] == 1`: `mid++`.
+   3. Else: swap `nums[mid]` and `nums[high]`; `high--`.
+
+### Code
+
+<Solution approach="optimal" />
+
+### Complexity
+
+- **Time: O(n).** One pass; every step shrinks the unknown region.
+- **Space: O(1).**
+
+## Worked example
+
+`nums = [2, 0, 2, 1, 1, 0]`:
+
+| `low` | `mid` | `high` | `nums[mid]` | Action           | Array after          |
+| ----- | ----- | ------ | ----------- | ---------------- | -------------------- |
+| 0     | 0     | 5      | 2           | Swap with `high` | `[0, 0, 2, 1, 1, 2]` |
+| 0     | 0     | 4      | 0           | Swap with `low`  | `[0, 0, 2, 1, 1, 2]` |
+| 1     | 1     | 4      | 0           | Swap with `low`  | `[0, 0, 2, 1, 1, 2]` |
+| 2     | 2     | 4      | 2           | Swap with `high` | `[0, 0, 1, 1, 2, 2]` |
+| 2     | 2     | 3      | 1           | Advance          | `[0, 0, 1, 1, 2, 2]` |
+| 2     | 3     | 3      | 1           | Advance          | `[0, 0, 1, 1, 2, 2]` |
+
+Now `mid = 4 > high = 3`, so the array is sorted.
+
+## Edge cases & common mistakes
+
+- **Advancing `mid` after swapping with `high`.** The value that comes back is unexamined; skipping it can leave a `0` or `2` in the middle.
+- **Loop condition `mid < high`.** The element at `mid == high` still needs checking. Use `≤`.
+- **All one value.** Every case still works: only one pointer moves.
+
+## Follow-up questions
+
+- **k distinct values.** Counting sort generalizes to O(n + k). Three-way partitioning is also the core of quicksort with many duplicates.
+- **Sort a linked list of 0s, 1s, and 2s.** Build three sublists and join them.
+- **Keep the sort stable when records carry extra data.** The three-pointer swap isn't stable; use counting sort with a separate output array.
