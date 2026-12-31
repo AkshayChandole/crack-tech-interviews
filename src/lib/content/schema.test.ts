@@ -362,4 +362,55 @@ describe("codingPatternSchema", () => {
     });
     expect(pattern.problems).toEqual([]);
   });
+
+  it("accepts written ids and planned entries in one list", () => {
+    const problems = [
+      "two-sum",
+      {
+        id: "rotate-array",
+        title: "Rotate Array",
+        difficulty: "medium",
+        leetcode: {
+          number: 189,
+          url: "https://leetcode.com/problems/rotate-array/",
+        },
+      },
+      {
+        id: "count-digits",
+        title: "Count the digits of a number",
+        difficulty: "easy",
+      },
+    ];
+    const pattern = codingPatternSchema.parse({
+      id: "arrays",
+      title: "Arrays",
+      summary: "S.",
+      problems,
+    });
+    expect(pattern.problems).toEqual(problems);
+  });
+
+  it("rejects planned entries with unknown fields or bad difficulty", () => {
+    expect(
+      codingPatternSchema.safeParse({
+        id: "arrays",
+        title: "Arrays",
+        summary: "S.",
+        problems: [{ id: "x", title: "X", difficulty: "trivial" }],
+      }).success,
+    ).toBe(false);
+  });
+});
+
+describe("codingProblemFrontmatter leetcode link", () => {
+  it("is optional and can be marked premium", () => {
+    const { leetcode, ...withoutLink } = validCodingProblem;
+    expect(codingProblemFrontmatter.safeParse(withoutLink).success).toBe(true);
+    expect(
+      codingProblemFrontmatter.parse({
+        ...validCodingProblem,
+        leetcode: { ...leetcode, premium: true },
+      }).leetcode?.premium,
+    ).toBe(true);
+  });
 });

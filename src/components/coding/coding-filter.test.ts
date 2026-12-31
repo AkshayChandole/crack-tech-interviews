@@ -9,15 +9,22 @@ import {
 function problem(
   id: string,
   difficulty: CodingProblemSummary["difficulty"],
-  leetcodeNumber: number,
+  leetcodeNumber: number | undefined,
   tags: string[] = [],
+  written = true,
 ): CodingProblemSummary {
   return {
     id,
     title: id.replace(/-/g, " "),
-    href: `/coding/problems/${id}`,
+    href: written ? `/coding/problems/${id}` : undefined,
     difficulty,
-    leetcodeNumber,
+    leetcode:
+      leetcodeNumber === undefined
+        ? undefined
+        : {
+            number: leetcodeNumber,
+            url: `https://leetcode.com/problems/${id}/`,
+          },
     tags,
   };
 }
@@ -29,7 +36,8 @@ const patterns: CodingPatternSummary[] = [
     summary: "S.",
     problems: [
       problem("two-sum", "easy", 1, ["hash-map"]),
-      problem("group-anagrams", "medium", 49),
+      problem("group-anagrams", "medium", 49, [], false),
+      problem("most-frequent-element", "easy", undefined, [], false),
     ],
   },
   {
@@ -70,6 +78,17 @@ describe("filterPatterns", () => {
   it("matches tags, treating spaces as hyphens", () => {
     expect(ids(filterPatterns(patterns, { query: "hash map" }))).toEqual([
       ["hashing", ["two-sum"]],
+    ]);
+  });
+
+  it("skips problems without a LeetCode number when matching numbers", () => {
+    expect(ids(filterPatterns(patterns, { query: "undefined" }))).toEqual([]);
+  });
+
+  it("hides coming-soon problems when asked for written ones only", () => {
+    expect(ids(filterPatterns(patterns, { writtenOnly: true }))).toEqual([
+      ["hashing", ["two-sum"]],
+      ["two-pointers", ["trapping-rain-water"]],
     ]);
   });
 

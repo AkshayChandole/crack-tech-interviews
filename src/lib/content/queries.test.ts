@@ -166,7 +166,16 @@ function source(): ContentSource {
         id: "hashing",
         title: "Hashing",
         summary: "S.",
-        problems: ["two-sum", "draft-coding", "three-sum"],
+        problems: [
+          "two-sum",
+          "draft-coding",
+          {
+            id: "group-anagrams",
+            title: "Group Anagrams",
+            difficulty: "medium",
+          },
+          "three-sum",
+        ],
       },
       { id: "graphs", title: "Graphs", summary: "S.", problems: [] },
     ],
@@ -394,6 +403,29 @@ describe("coding problems", () => {
       ["hashing", ["two-sum", "three-sum"]],
       ["two-pointers", ["trapping-rain-water"]],
     ]);
+  });
+
+  it("lists the whole catalog, with planned and hidden problems as coming soon", () => {
+    const rows = (queries: typeof production) =>
+      queries
+        .getCodingCatalog()
+        .map(({ pattern, entries }) => [
+          pattern.id,
+          entries.map((entry) => [entry.id, Boolean(entry.problem)]),
+        ]);
+    expect(rows(production)).toEqual([
+      [
+        "hashing",
+        [
+          ["two-sum", true],
+          ["draft-coding", false],
+          ["group-anagrams", false],
+          ["three-sum", true],
+        ],
+      ],
+      ["two-pointers", [["trapping-rain-water", true]]],
+    ]);
+    expect(rows(development)[0][1]).toContainEqual(["draft-coding", true]);
   });
 
   it("shows drafts when drafts are included", () => {
