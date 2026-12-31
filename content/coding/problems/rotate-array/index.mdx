@@ -1,0 +1,162 @@
+---
+id: rotate-array
+type: coding-problem
+title: Rotate Array
+summary: Rotate an array right by k steps in place with three reversals.
+difficulty: medium
+pattern: arrays
+tags: [array, in-place, two-pointers]
+leetcode:
+  number: 189
+  url: https://leetcode.com/problems/rotate-array/
+approaches:
+  - id: brute-force
+    name: Shift by one, k times
+    time: O(n·k)
+    space: O(1)
+  - id: better
+    name: Copy into place with an extra array
+    time: O(n)
+    space: O(n)
+  - id: optimal
+    name: Three reversals
+    time: O(n)
+    space: O(1)
+related: [reverse-an-array]
+status: draft
+authors: [akshay]
+updated: 2026-12-31
+---
+
+## Problem statement
+
+You get an array of integers `nums` and a non-negative integer `k`. Rotate the array to the right by `k` steps, in place: each element moves `k` positions right, and elements that fall off the end wrap around to the front.
+
+Rotating left by `k` is the same as rotating right by `n − k`, so this covers both directions.
+
+## Examples
+
+**Example 1**
+
+- Input: `nums = [1, 2, 3, 4, 5, 6, 7]`, `k = 3`
+- After the call: `nums = [5, 6, 7, 1, 2, 3, 4]`
+
+**Example 2**
+
+- Input: `nums = [-1, -100, 3, 99]`, `k = 2`
+- After the call: `nums = [3, 99, -1, -100]`
+
+**Example 3**
+
+- Input: `nums = [1, 2]`, `k = 5`
+- After the call: `nums = [2, 1]`
+- Why: rotating by 5 is the same as rotating by `5 mod 2 = 1`.
+
+## Constraints
+
+- `1 ≤ nums.length ≤ 10⁵`
+- `-2³¹ ≤ nums[i] ≤ 2³¹ − 1`
+- `0 ≤ k ≤ 10⁵`
+
+## How to approach it
+
+First, reduce `k`: rotating by `n` puts every element back where it started, so only `k mod n` matters. Then, the element at index `i` belongs at `(i + k) mod n`. With a spare array that's a direct copy. Doing it in O(1) space is the real question.
+
+<ThinkFirst
+  question="Rotating [1 2 3 4 5 6 7] right by 3 gives [5 6 7 1 2 3 4]. What do you get if you reverse the whole array first?"
+  hints={["Reversing gives [7 6 5 4 3 2 1]. Compare it block by block with the target."]}
+>
+
+After reversing everything, the last `k` elements are at the front and the rest are at the back, but each block is backwards: `[7 6 5 | 4 3 2 1]`. Reversing each block on its own fixes them: `[5 6 7 | 1 2 3 4]`. Three in-place reversals, O(1) space.
+
+</ThinkFirst>
+
+## Brute force
+
+### Intuition
+
+Rotating by one step is easy: save the last element, shift everything right by one, and put the saved element at the front. Do that `k` times.
+
+### Algorithm
+
+1. Set `k = k mod n`.
+2. Repeat `k` times:
+   1. Save `last = nums[n − 1]`.
+   2. For `i` from `n − 1` down to `1`, set `nums[i] = nums[i − 1]`.
+   3. Set `nums[0] = last`.
+
+### Code
+
+<Solution approach="brute-force" />
+
+### Complexity
+
+- **Time: O(n·k).** Each of the `k` steps shifts `n` elements. With `n` and `k` near 10⁵, that's too slow.
+- **Space: O(1).**
+
+## Better
+
+### Intuition
+
+Each element's destination is known: index `i` goes to `(i + k) mod n`. Write every element straight to its destination in a second array, then copy it back.
+
+### Algorithm
+
+1. Set `k = k mod n` and create `rotated` of size `n`.
+2. For each `i`, set `rotated[(i + k) mod n] = nums[i]`.
+3. Copy `rotated` into `nums`.
+
+### Code
+
+<Solution approach="better" />
+
+### Complexity
+
+- **Time: O(n).**
+- **Space: O(n)** for the second array.
+
+## Optimal
+
+### Intuition
+
+Reversing the whole array moves the last `k` elements to the front, but in reverse order, and the first `n − k` elements to the back, also reversed. Reversing each of those two blocks restores their order.
+
+### Algorithm
+
+1. Set `k = k mod n`.
+2. Reverse the whole array.
+3. Reverse the first `k` elements.
+4. Reverse the remaining `n − k` elements.
+
+### Code
+
+<Solution approach="optimal" />
+
+### Complexity
+
+- **Time: O(n).** Each element is swapped at most twice.
+- **Space: O(1).** Reversal works in place.
+
+## Worked example
+
+`nums = [1, 2, 3, 4, 5, 6, 7]`, `k = 3`:
+
+| Step               | Array                   |
+| ------------------ | ----------------------- |
+| Start              | `[1, 2, 3, 4, 5, 6, 7]` |
+| Reverse all        | `[7, 6, 5, 4, 3, 2, 1]` |
+| Reverse first 3    | `[5, 6, 7, 4, 3, 2, 1]` |
+| Reverse the last 4 | `[5, 6, 7, 1, 2, 3, 4]` |
+
+## Edge cases & common mistakes
+
+- **`k` larger than `n`.** Without `k mod n`, reversing "the first k elements" reads past the end.
+- **`k` is 0 or a multiple of `n`.** After the modulo, `k = 0`, and the three reversals cancel out. Returning early is also fine.
+- **Rotating the wrong way.** Reversing the first `n − k` elements before the last `k` (without the full reversal) rotates left. Check against a small example.
+- **Assigning a new array in Python.** `nums = rotated` only rebinds the local name; use `nums[:] = rotated` to change the caller's list.
+
+## Follow-up questions
+
+- **Rotate left by `k`.** Reverse the first `k`, reverse the rest, then reverse the whole array; or rotate right by `n − k`.
+- **Another O(1)-space method.** Cyclic replacements: follow each element to `(i + k) mod n`, carrying the displaced element along, over `gcd(n, k)` cycles.
+- **Rotate a linked list** (LeetCode 61). Find the length, connect the tail to the head, and break the ring at the new tail.

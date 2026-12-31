@@ -1,0 +1,40 @@
+id: dp-grids
+title: Dynamic programming on grids
+summary: Paths and sums over 2D grids, where each cell depends on its neighbors.
+problems:
+  - id: unique-paths
+    title: Unique Paths
+    difficulty: medium
+    leetcode:
+      number: 62
+      url: https://leetcode.com/problems/unique-paths/
+  - id: unique-paths-ii
+    title: Unique Paths II
+    difficulty: medium
+    leetcode:
+      number: 63
+      url: https://leetcode.com/problems/unique-paths-ii/
+  - id: triangle
+    title: Triangle
+    difficulty: medium
+    leetcode:
+      number: 120
+      url: https://leetcode.com/problems/triangle/
+  - id: minimum-falling-path-sum
+    title: Minimum Falling Path Sum
+    difficulty: medium
+    leetcode:
+      number: 931
+      url: https://leetcode.com/problems/minimum-falling-path-sum/
+  - id: cherry-pickup-ii
+    title: Cherry Pickup II
+    difficulty: hard
+    leetcode:
+      number: 1463
+      url: https://leetcode.com/problems/cherry-pickup-ii/
+  - id: count-square-submatrices-with-all-ones
+    title: Count Square Submatrices with All Ones
+    difficulty: medium
+    leetcode:
+      number: 1277
+      url: https://leetcode.com/problems/count-square-submatrices-with-all-ones/

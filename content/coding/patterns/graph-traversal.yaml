@@ -1,0 +1,77 @@
+id: graph-traversal
+title: Graph traversal
+summary: "BFS and DFS on adjacency lists and grids: components, flood fills, and cycles."
+problems:
+  - id: bfs-and-dfs
+    title: BFS and DFS traversal of a graph
+    difficulty: easy
+  - id: number-of-provinces
+    title: Number of Provinces
+    difficulty: medium
+    leetcode:
+      number: 547
+      url: https://leetcode.com/problems/number-of-provinces/
+  - id: number-of-islands
+    title: Number of Islands
+    difficulty: medium
+    leetcode:
+      number: 200
+      url: https://leetcode.com/problems/number-of-islands/
+  - id: flood-fill
+    title: Flood Fill
+    difficulty: easy
+    leetcode:
+      number: 733
+      url: https://leetcode.com/problems/flood-fill/
+  - id: number-of-enclaves
+    title: Number of Enclaves
+    difficulty: medium
+    leetcode:
+      number: 1020
+      url: https://leetcode.com/problems/number-of-enclaves/
+  - id: rotting-oranges
+    title: Rotting Oranges
+    difficulty: medium
+    leetcode:
+      number: 994
+      url: https://leetcode.com/problems/rotting-oranges/
+  - id: 01-matrix
+    title: 01 Matrix
+    difficulty: medium
+    leetcode:
+      number: 542
+      url: https://leetcode.com/problems/01-matrix/
+  - id: surrounded-regions
+    title: Surrounded Regions
+    difficulty: medium
+    leetcode:
+      number: 130
+      url: https://leetcode.com/problems/surrounded-regions/
+  - id: number-of-distinct-islands
+    title: Number of Distinct Islands
+    difficulty: medium
+    leetcode:
+      number: 694
+      url: https://leetcode.com/problems/number-of-distinct-islands/
+      premium: true
+  - id: detect-cycle-in-undirected-graph
+    title: Detect a cycle in an undirected graph
+    difficulty: medium
+  - id: is-graph-bipartite
+    title: Is Graph Bipartite?
+    difficulty: medium
+    leetcode:
+      number: 785
+      url: https://leetcode.com/problems/is-graph-bipartite/
+  - id: word-ladder
+    title: Word Ladder
+    difficulty: hard
+    leetcode:
+      number: 127
+      url: https://leetcode.com/problems/word-ladder/
+  - id: word-ladder-ii
+    title: Word Ladder II
+    difficulty: hard
+    leetcode:
+      number: 126
+      url: https://leetcode.com/problems/word-ladder-ii/

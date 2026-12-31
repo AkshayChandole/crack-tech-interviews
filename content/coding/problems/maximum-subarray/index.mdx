@@ -1,0 +1,142 @@
+---
+id: maximum-subarray
+type: coding-problem
+title: Maximum Subarray
+summary: Find the contiguous subarray with the largest sum in one pass with Kadane's algorithm.
+difficulty: medium
+pattern: arrays
+tags: [array, dynamic-programming, kadane]
+leetcode:
+  number: 53
+  url: https://leetcode.com/problems/maximum-subarray/
+approaches:
+  - id: brute-force
+    name: Every start and end
+    time: O(n²)
+    space: O(1)
+  - id: optimal
+    name: Kadane's algorithm
+    time: O(n)
+    space: O(1)
+related: [maximum-product-subarray]
+status: draft
+authors: [akshay]
+updated: 2026-12-31
+---
+
+## Problem statement
+
+You get an integer array `nums`. Find the non-empty contiguous subarray with the largest sum, and return that sum.
+
+## Examples
+
+**Example 1**
+
+- Input: `nums = [-2, 1, -3, 4, -1, 2, 1, -5, 4]`
+- Output: `6`
+- Why: the subarray `[4, -1, 2, 1]` sums to 6.
+
+**Example 2**
+
+- Input: `nums = [5, 4, -1, 7, 8]`
+- Output: `23`
+- Why: the whole array.
+
+**Example 3**
+
+- Input: `nums = [-3, -1, -2]`
+- Output: `-1`
+- Why: the subarray must be non-empty, so the best is the largest single element.
+
+## Constraints
+
+- `1 ≤ nums.length ≤ 10⁵`
+- `-10⁴ ≤ nums[i] ≤ 10⁴`
+
+## How to approach it
+
+There are about n²/2 subarrays, and with a running sum you can check them all in O(n²). To get to O(n), think about the best subarray that _ends_ at each index.
+
+<ThinkFirst
+  question="Let best(i) be the largest sum of a subarray ending exactly at index i. How does best(i) relate to best(i − 1)?"
+  hints={["A subarray ending at i either is just nums[i], or extends one ending at i − 1."]}
+>
+
+`best(i) = nums[i] + max(best(i − 1), 0)`. If the best sum ending at `i − 1` is negative, it can only hurt, so start fresh at `i`. The answer is the largest `best(i)` over all `i`. That's Kadane's algorithm, and it only needs the previous value.
+
+</ThinkFirst>
+
+## Brute force
+
+### Intuition
+
+Fix each start index and extend the end one step at a time, keeping a running sum. Track the largest sum seen.
+
+### Algorithm
+
+1. Set `best` to negative infinity.
+2. For each start `i`:
+   1. Set `sum = 0`.
+   2. For each end `j ≥ i`, add `nums[j]` to `sum` and update `best`.
+3. Return `best`.
+
+### Code
+
+<Solution approach="brute-force" />
+
+### Complexity
+
+- **Time: O(n²).** With `n = 10⁵`, that's about 5 × 10⁹ steps: too slow.
+- **Space: O(1).**
+
+## Optimal
+
+### Intuition
+
+Scan once, keeping `current`, the best sum of a subarray ending at the current index. Extend it if it's positive; otherwise restart at the current element. Record the best `current` ever seen.
+
+### Algorithm
+
+1. Set `current = 0` and `best = nums[0]`.
+2. For each `x`:
+   1. Set `current = max(current, 0) + x`.
+   2. Set `best = max(best, current)`.
+3. Return `best`.
+
+### Code
+
+<Solution approach="optimal" />
+
+### Complexity
+
+- **Time: O(n).** One pass.
+- **Space: O(1).**
+
+## Worked example
+
+`nums = [-2, 1, -3, 4, -1, 2, 1, -5, 4]`:
+
+| `x` | `current` (`max(current, 0) + x`) | `best` |
+| --- | --------------------------------- | ------ |
+| -2  | -2                                | -2     |
+| 1   | 1                                 | 1      |
+| -3  | -2                                | 1      |
+| 4   | 4                                 | 4      |
+| -1  | 3                                 | 4      |
+| 2   | 5                                 | 5      |
+| 1   | 6                                 | 6      |
+| -5  | 1                                 | 6      |
+| 4   | 5                                 | 6      |
+
+## Edge cases & common mistakes
+
+- **All negatives.** Starting `best` at `0` returns `0` for `[-3, -1, -2]`, an empty subarray. Start it at `nums[0]`.
+- **Resetting to 0 and then not adding `x`.** The reset discards the old prefix, but the current element still belongs to the new subarray.
+- **Overflow.** With these bounds the sum fits in 32 bits; for larger values use 64-bit.
+
+## Follow-up questions
+
+- **Return the subarray, not just its sum.** Track where `current` last restarted, and save start and end whenever `best` improves.
+- **Divide and conquer.** The best subarray is in the left half, the right half, or crosses the middle: O(n log n). Interviewers sometimes ask for it explicitly.
+- **Circular array** (LeetCode 918). The answer is the larger of the normal maximum and `total − minimum subarray`, unless every element is negative.
+- **Maximum product instead of sum.** Track both the maximum and minimum products (Maximum Product Subarray).

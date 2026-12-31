@@ -1,0 +1,133 @@
+---
+id: spiral-matrix
+type: coding-problem
+title: Spiral Matrix
+summary: Read a matrix in clockwise spiral order by peeling off its outer layer and shrinking four boundaries.
+difficulty: medium
+pattern: arrays
+tags: [matrix, simulation]
+leetcode:
+  number: 54
+  url: https://leetcode.com/problems/spiral-matrix/
+approaches:
+  - id: brute-force
+    name: Walk and turn with a visited grid
+    time: O(m·n)
+    space: O(m·n)
+  - id: optimal
+    name: Shrink four boundaries
+    time: O(m·n)
+    space: O(1)
+related: [rotate-image, set-matrix-zeroes]
+status: draft
+authors: [akshay]
+updated: 2026-12-31
+---
+
+## Problem statement
+
+You get an `m × n` matrix. Return all of its elements in clockwise spiral order, starting from the top-left corner: across the top row, down the right column, back along the bottom row, up the left column, and then the same again one layer further in.
+
+## Examples
+
+**Example 1**
+
+- Input: `matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]`
+- Output: `[1, 2, 3, 6, 9, 8, 7, 4, 5]`
+
+**Example 2**
+
+- Input: `matrix = [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]]`
+- Output: `[1, 2, 3, 4, 8, 12, 11, 10, 9, 5, 6, 7]`
+
+## Constraints
+
+- `1 ≤ m, n ≤ 10`
+- `-100 ≤ matrix[i][j] ≤ 100`
+
+## How to approach it
+
+You could literally simulate a walker that turns right whenever it hits a wall or a visited cell. That works but needs a visited grid. A cleaner view: the spiral is a sequence of rectangular layers, and each layer is four straight runs.
+
+<ThinkFirst
+  question="Track top, bottom, left, and right boundaries. After you read the top row, which boundary moves, and why can the inner loops overrun on a single remaining row or column?"
+  hints={["Try it on a 3 × 4 matrix: the last layer is a single row."]}
+>
+
+After the top row, `top` moves down; after the right column, `right` moves left; then the bottom row (`bottom` moves up) and the left column (`left` moves right). When only one row or one column is left, the bottom-row and left-column runs would re-read cells already taken, so check `top ≤ bottom` and `left ≤ right` before those two runs.
+
+</ThinkFirst>
+
+## Brute force
+
+### Intuition
+
+Simulate a walker. Move in the current direction; if the next cell is outside the matrix or already visited, turn clockwise. Stop after visiting every cell.
+
+### Algorithm
+
+1. Directions in order: right, down, left, up. Start at `(0, 0)` facing right, with a `visited` grid.
+2. Repeat `m·n` times:
+   1. Record the current cell and mark it visited.
+   2. If the next cell in the current direction is out of bounds or visited, turn clockwise.
+   3. Step forward.
+
+### Code
+
+<Solution approach="brute-force" />
+
+### Complexity
+
+- **Time: O(m·n).** Each cell is visited once.
+- **Space: O(m·n)** for the visited grid.
+
+## Optimal
+
+### Intuition
+
+Replace the visited grid with four boundaries that close in. Read the top row and move `top` down; read the right column and move `right` left; read the bottom row backwards and move `bottom` up; read the left column upwards and move `left` right. Repeat while the boundaries haven't crossed.
+
+### Algorithm
+
+1. Set `top = 0`, `bottom = m − 1`, `left = 0`, `right = n − 1`.
+2. While `top ≤ bottom` and `left ≤ right`:
+   1. Read row `top` from `left` to `right`; then `top++`.
+   2. Read column `right` from `top` to `bottom`; then `right--`.
+   3. If `top ≤ bottom`: read row `bottom` from `right` to `left`; then `bottom--`.
+   4. If `left ≤ right`: read column `left` from `bottom` to `top`; then `left++`.
+
+### Code
+
+<Solution approach="optimal" />
+
+### Complexity
+
+- **Time: O(m·n).** Each cell is read once.
+- **Space: O(1)** besides the output.
+
+## Worked example
+
+`matrix = [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]]`:
+
+| Run          | Boundaries before (`t, b, l, r`) | Read         |
+| ------------ | -------------------------------- | ------------ |
+| Top row      | 0, 2, 0, 3                       | `1, 2, 3, 4` |
+| Right column | 1, 2, 0, 3                       | `8, 12`      |
+| Bottom row   | 1, 2, 0, 2                       | `11, 10, 9`  |
+| Left column  | 1, 1, 0, 2                       | `5`          |
+| Top row      | 1, 1, 1, 2                       | `6, 7`       |
+| Right column | 2, 1, 1, 2                       | (empty)      |
+
+Now `top > bottom`, so the guarded runs are skipped and the loop ends.
+
+## Edge cases & common mistakes
+
+- **Single row or column left.** Without the `top ≤ bottom` and `left ≤ right` guards, the last layer of a 3 × 4 matrix reads `6` a second time.
+- **Non-square matrices.** Test both a wide and a tall matrix; most bugs only show up on one of them.
+- **Single cell.** The top-row run reads it, and every other run is empty or guarded.
+
+## Follow-up questions
+
+- **Generate an `n × n` spiral of `1..n²`** (LeetCode 59). The same boundary loop, writing instead of reading.
+- **Counter-clockwise order.** Swap the order of the runs: left column first, then the bottom row, and so on.
+- **Spiral starting from a given cell** (LeetCode 885). Walk with step lengths `1, 1, 2, 2, 3, 3, …` and skip positions outside the grid.

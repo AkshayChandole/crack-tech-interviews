@@ -132,9 +132,29 @@ test("coding hub groups problems by pattern and filters them", async ({
       .getByRole("region", { name: "Hashing" })
       .getByRole("link", { name: /Two Sum/ }),
   ).toBeVisible();
+  // Planned problems are listed but don't link to a page yet.
+  const sorting = page.getByRole("region", { name: "Sorting algorithms" });
+  await expect(sorting.getByText("Quick sort", { exact: true })).toBeVisible();
+  await expect(sorting.getByRole("link", { name: /Quick sort/ })).toHaveCount(
+    0,
+  );
+  await expect(sorting.getByText("Coming soon").first()).toBeVisible();
+
+  // Written problems link to their page.
+  await expect(
+    page
+      .getByRole("region", { name: "Arrays" })
+      .getByRole("link", { name: /Rotate Array/ }),
+  ).toBeVisible();
+
   await page.getByRole("searchbox", { name: "Filter problems" }).fill("rain");
   await expect(page.getByText("1 problem", { exact: true })).toBeVisible();
   await expect(page.getByRole("link", { name: /Two Sum/ })).toHaveCount(0);
+
+  await page.getByRole("button", { name: "Clear filters" }).click();
+  await page.getByRole("button", { name: "Written only" }).click();
+  await expect(page.getByText("Coming soon")).toHaveCount(0);
+  await expect(page.getByRole("link", { name: /Two Sum/ })).toBeVisible();
 });
 
 test("coding solutions switch languages and remember the choice", async ({

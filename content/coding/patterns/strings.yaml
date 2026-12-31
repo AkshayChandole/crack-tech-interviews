@@ -1,0 +1,103 @@
+id: strings
+title: Strings
+summary: Character counting, parsing, and substring scans, without reaching for heavy algorithms.
+problems:
+  - id: reverse-string
+    title: Reverse String
+    difficulty: easy
+    leetcode:
+      number: 344
+      url: https://leetcode.com/problems/reverse-string/
+  - id: valid-palindrome
+    title: Valid Palindrome
+    difficulty: easy
+    leetcode:
+      number: 125
+      url: https://leetcode.com/problems/valid-palindrome/
+  - id: largest-odd-number-in-string
+    title: Largest Odd Number in String
+    difficulty: easy
+    leetcode:
+      number: 1903
+      url: https://leetcode.com/problems/largest-odd-number-in-string/
+  - id: longest-common-prefix
+    title: Longest Common Prefix
+    difficulty: easy
+    leetcode:
+      number: 14
+      url: https://leetcode.com/problems/longest-common-prefix/
+  - id: isomorphic-strings
+    title: Isomorphic Strings
+    difficulty: easy
+    leetcode:
+      number: 205
+      url: https://leetcode.com/problems/isomorphic-strings/
+  - id: rotate-string
+    title: Rotate String
+    difficulty: easy
+    leetcode:
+      number: 796
+      url: https://leetcode.com/problems/rotate-string/
+  - id: valid-anagram
+    title: Valid Anagram
+    difficulty: easy
+    leetcode:
+      number: 242
+      url: https://leetcode.com/problems/valid-anagram/
+  - id: sort-characters-by-frequency
+    title: Sort Characters By Frequency
+    difficulty: medium
+    leetcode:
+      number: 451
+      url: https://leetcode.com/problems/sort-characters-by-frequency/
+  - id: remove-outermost-parentheses
+    title: Remove Outermost Parentheses
+    difficulty: easy
+    leetcode:
+      number: 1021
+      url: https://leetcode.com/problems/remove-outermost-parentheses/
+  - id: maximum-nesting-depth-of-the-parentheses
+    title: Maximum Nesting Depth of the Parentheses
+    difficulty: easy
+    leetcode:
+      number: 1614
+      url: https://leetcode.com/problems/maximum-nesting-depth-of-the-parentheses/
+  - id: roman-to-integer
+    title: Roman to Integer
+    difficulty: easy
+    leetcode:
+      number: 13
+      url: https://leetcode.com/problems/roman-to-integer/
+  - id: string-to-integer-atoi
+    title: String to Integer (atoi)
+    difficulty: medium
+    leetcode:
+      number: 8
+      url: https://leetcode.com/problems/string-to-integer-atoi/
+  - id: longest-palindromic-substring
+    title: Longest Palindromic Substring
+    difficulty: medium
+    leetcode:
+      number: 5
+      url: https://leetcode.com/problems/longest-palindromic-substring/
+  - id: sum-of-beauty-of-all-substrings
+    title: Sum of Beauty of All Substrings
+    difficulty: medium
+    leetcode:
+      number: 1781
+      url: https://leetcode.com/problems/sum-of-beauty-of-all-substrings/
+  - id: reverse-words-in-a-string
+    title: Reverse Words in a String
+    difficulty: medium
+    leetcode:
+      number: 151
+      url: https://leetcode.com/problems/reverse-words-in-a-string/
+  - id: minimum-bracket-reversals
+    title: Minimum bracket reversals to balance an expression
+    difficulty: medium
+  - id: count-and-say
+    title: Count and Say
+    difficulty: medium
+    leetcode:
+      number: 38
+      url: https://leetcode.com/problems/count-and-say/

@@ -1,0 +1,45 @@
+id: union-find
+title: Union-find and spanning trees
+summary: Disjoint sets for dynamic connectivity, and minimum spanning trees with Kruskal and Prim.
+problems:
+  - id: disjoint-set
+    title: Implement a disjoint set (union-find)
+    difficulty: medium
+  - id: connecting-cities-with-minimum-cost
+    title: Connecting Cities With Minimum Cost
+    difficulty: medium
+    leetcode:
+      number: 1135
+      url: https://leetcode.com/problems/connecting-cities-with-minimum-cost/
+      premium: true
+  - id: number-of-operations-to-make-network-connected
+    title: Number of Operations to Make Network Connected
+    difficulty: medium
+    leetcode:
+      number: 1319
+      url: https://leetcode.com/problems/number-of-operations-to-make-network-connected/
+  - id: accounts-merge
+    title: Accounts Merge
+    difficulty: medium
+    leetcode:
+      number: 721
+      url: https://leetcode.com/problems/accounts-merge/
+  - id: number-of-islands-ii
+    title: Number of Islands II
+    difficulty: hard
+    leetcode:
+      number: 305
+      url: https://leetcode.com/problems/number-of-islands-ii/
+      premium: true
+  - id: making-a-large-island
+    title: Making A Large Island
+    difficulty: hard
+    leetcode:
+      number: 827
+      url: https://leetcode.com/problems/making-a-large-island/
+  - id: most-stones-removed-with-same-row-or-column
+    title: Most Stones Removed with Same Row or Column
+    difficulty: medium
+    leetcode:
+      number: 947
+      url: https://leetcode.com/problems/most-stones-removed-with-same-row-or-column/

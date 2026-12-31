@@ -1,0 +1,137 @@
+---
+id: maximum-product-subarray
+type: coding-problem
+title: Maximum Product Subarray
+summary: Find the contiguous subarray with the largest product by tracking both the largest and smallest product ending at each index.
+difficulty: medium
+pattern: arrays
+tags: [array, dynamic-programming]
+leetcode:
+  number: 152
+  url: https://leetcode.com/problems/maximum-product-subarray/
+approaches:
+  - id: brute-force
+    name: Every start and end
+    time: O(n²)
+    space: O(1)
+  - id: optimal
+    name: Track maximum and minimum products
+    time: O(n)
+    space: O(1)
+related: [maximum-subarray]
+status: draft
+authors: [akshay]
+updated: 2026-12-31
+---
+
+## Problem statement
+
+You get an integer array `nums`. Find the non-empty contiguous subarray with the largest product, and return that product. The answer is guaranteed to fit in a 32-bit integer.
+
+## Examples
+
+**Example 1**
+
+- Input: `nums = [2, 3, -2, 4]`
+- Output: `6`
+- Why: `[2, 3]` has product 6.
+
+**Example 2**
+
+- Input: `nums = [-2, 0, -1]`
+- Output: `0`
+- Why: `[-2, -1]` isn't contiguous, so the best is `[0]`.
+
+**Example 3**
+
+- Input: `nums = [-2, 3, -4]`
+- Output: `24`
+- Why: two negatives multiply to a positive.
+
+## Constraints
+
+- `1 ≤ nums.length ≤ 2 × 10⁴`
+- `-10 ≤ nums[i] ≤ 10`
+- The product of any subarray fits in a 32-bit integer.
+
+## How to approach it
+
+It looks like Maximum Subarray with `×` instead of `+`, but Kadane's "drop it if it hurts" rule breaks: a very negative product can become the best one after one more negative number.
+
+<ThinkFirst
+  question="Multiplying by a negative number flips the order of products. So what besides the maximum product ending at i − 1 do you need to remember?"
+  hints={["When x < 0, the largest product ending at i comes from the smallest product ending at i − 1."]}
+>
+
+Also keep the **minimum** product ending at `i − 1`. For each `x`, the new maximum and minimum are among `x`, `x × prevMax`, and `x × prevMin`. A zero resets both to `0`, which naturally starts a new subarray.
+
+</ThinkFirst>
+
+## Brute force
+
+### Intuition
+
+Try every start index and extend to the right, multiplying as you go. Track the largest product.
+
+### Algorithm
+
+1. For each start `i`, set `product = 1`.
+2. For each end `j ≥ i`, multiply `product` by `nums[j]` and update the best.
+3. Return the best.
+
+### Code
+
+<Solution approach="brute-force" />
+
+### Complexity
+
+- **Time: O(n²).**
+- **Space: O(1).**
+
+## Optimal
+
+### Intuition
+
+At each index, the best product ending here is either the element alone, or the element times the largest or the smallest product ending at the previous index. Keep both extremes, because a negative element swaps their roles.
+
+### Algorithm
+
+1. Set `maxHere = minHere = best = nums[0]`.
+2. For each `x` after the first:
+   1. Compute `candidates = (x, x × maxHere, x × minHere)`.
+   2. Set `maxHere = max(candidates)` and `minHere = min(candidates)`, both from the old values.
+   3. Set `best = max(best, maxHere)`.
+3. Return `best`.
+
+### Code
+
+<Solution approach="optimal" />
+
+### Complexity
+
+- **Time: O(n).**
+- **Space: O(1).**
+
+## Worked example
+
+`nums = [-2, 3, -4]`:
+
+| `x` | Candidates (`x`, `x·max`, `x·min`) | `maxHere` | `minHere` | `best` |
+| --- | ---------------------------------- | --------- | --------- | ------ |
+| -2  | Start                              | -2        | -2        | -2     |
+| 3   | `3, -6, -6`                        | 3         | -6        | 3      |
+| -4  | `-4, -12, 24`                      | 24        | -12       | 24     |
+
+The minimum, `-6`, became the maximum once it met another negative.
+
+## Edge cases & common mistakes
+
+- **Updating `maxHere` before computing `minHere`.** Both must come from the _previous_ values; save them first.
+- **Zeros.** A zero makes both products `0`, and the next element starts fresh. No special case is needed.
+- **Single negative element.** `[-3]` must return `-3`; start `best` at `nums[0]`, not `0` or `1`.
+
+## Follow-up questions
+
+- **Another O(n) idea.** The best subarray between zeros either drops a prefix or a suffix ending at the first or last negative. Scan prefix products from the left and from the right, resetting at zeros, and take the maximum.
+- **Return the subarray itself.** Track where each extreme started.
+- **Products overflow 64 bits.** Compare sums of logarithms of absolute values, tracking the sign separately.

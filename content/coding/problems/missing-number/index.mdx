@@ -1,0 +1,160 @@
+---
+id: missing-number
+type: coding-problem
+title: Missing Number
+summary: Find the one value missing from 0 to n using the expected sum, or XOR to sidestep overflow.
+difficulty: easy
+pattern: arrays
+tags: [array, math, bit-manipulation]
+leetcode:
+  number: 268
+  url: https://leetcode.com/problems/missing-number/
+approaches:
+  - id: brute-force
+    name: Check every candidate
+    time: O(n²)
+    space: O(1)
+  - id: better
+    name: Mark seen values
+    time: O(n)
+    space: O(n)
+  - id: optimal
+    name: XOR of indices and values
+    time: O(n)
+    space: O(1)
+related: [set-mismatch]
+status: draft
+authors: [akshay]
+updated: 2026-12-31
+---
+
+## Problem statement
+
+You get an array `nums` of `n` distinct numbers, all in the range `[0, n]`. Exactly one number from that range is missing. Return it.
+
+## Examples
+
+**Example 1**
+
+- Input: `nums = [3, 0, 1]`
+- Output: `2`
+- Why: `n = 3`, so the range is `0..3`, and `2` isn't in the array.
+
+**Example 2**
+
+- Input: `nums = [0, 1]`
+- Output: `2`
+- Why: the missing number can be `n` itself.
+
+**Example 3**
+
+- Input: `nums = [9, 6, 4, 2, 3, 5, 7, 0, 1]`
+- Output: `8`
+
+## Constraints
+
+- `1 ≤ n ≤ 10⁴`
+- `0 ≤ nums[i] ≤ n`
+- All values in `nums` are distinct.
+
+## How to approach it
+
+You know exactly which `n + 1` values _should_ be present, and exactly one isn't. Anything that summarizes "all of `0..n`" and "everything in the array" in a way you can subtract will reveal the gap.
+
+<ThinkFirst
+  question="The sum of 0..n is n(n + 1)/2. How does that give the answer, and is there an operation that does the same job without any risk of overflow?"
+  hints={["x XOR x = 0, and x XOR 0 = x.", "XOR is commutative, so order doesn't matter."]}
+>
+
+The missing number is `n(n + 1)/2 − sum(nums)`. XOR works the same way without growing: XOR every index `0..n` together with every value; each present number appears twice and cancels, leaving only the missing one.
+
+</ThinkFirst>
+
+## Brute force
+
+### Intuition
+
+Try each candidate `0, 1, …, n` and scan the array for it. The first candidate that isn't there is the answer.
+
+### Algorithm
+
+1. For each `candidate` from `0` to `n`:
+   1. Scan `nums`; if `candidate` isn't found, return it.
+
+### Code
+
+<Solution approach="brute-force" />
+
+### Complexity
+
+- **Time: O(n²).** Up to `n + 1` scans of `n` elements.
+- **Space: O(1).**
+
+## Better
+
+### Intuition
+
+Mark each value you see in a boolean array of size `n + 1`. The one unmarked slot is the answer.
+
+### Algorithm
+
+1. Create `seen` of size `n + 1`, all false.
+2. For each `x` in `nums`, set `seen[x] = true`.
+3. Return the index `i` where `seen[i]` is false.
+
+### Code
+
+<Solution approach="better" />
+
+### Complexity
+
+- **Time: O(n).** Two passes.
+- **Space: O(n)** for the marks.
+
+## Optimal
+
+### Intuition
+
+XOR cancels pairs: `a ^ a = 0`. If you XOR together all of `0..n` and all of `nums`, every present number appears twice and vanishes. Only the missing number survives. The expected-sum formula works too, but XOR never overflows, whatever the range.
+
+### Algorithm
+
+1. Set `result = n`.
+2. For each index `i` from `0` to `n − 1`, set `result ^= i ^ nums[i]`.
+3. Return `result`.
+
+Starting at `n` covers the one index (`n`) that the loop doesn't reach.
+
+### Code
+
+<Solution approach="optimal" />
+
+### Complexity
+
+- **Time: O(n).** One pass.
+- **Space: O(1).**
+
+## Worked example
+
+`nums = [3, 0, 1]`, `n = 3`:
+
+| `i` | `nums[i]` | `result` after (`result ^ i ^ nums[i]`) |
+| --- | --------- | --------------------------------------- |
+| —   | —         | 3 (start)                               |
+| 0   | 3         | `3 ^ 0 ^ 3 = 0`                         |
+| 1   | 0         | `0 ^ 1 ^ 0 = 1`                         |
+| 2   | 1         | `1 ^ 2 ^ 1 = 2`                         |
+
+The result is `2`: every other number appeared once as an index (or the start value) and once as a value.
+
+## Edge cases & common mistakes
+
+- **Missing `n` itself.** `[0, 1]` must return `2`. The XOR version handles it because `result` starts at `n`; a "first gap after sorting" check must also look past the end.
+- **Overflow in the sum formula.** `n(n + 1)/2` is safe here, but for ranges near `INT_MAX` it overflows a 32-bit int. XOR has no such issue.
+- **Sorting first.** It works in O(n log n), but sorting changes the input and is slower than needed.
+
+## Follow-up questions
+
+- **Two numbers are missing.** XOR everything to get `a ^ b`, split numbers by any set bit of that result, and XOR each group separately.
+- **One number is missing and another is duplicated** (Set Mismatch). Use sum and sum of squares, or the same XOR-split trick.
+- **The range starts at 1, not 0.** Use `1..n + 1` with the same cancellation.

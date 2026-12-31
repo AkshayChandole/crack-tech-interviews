@@ -1,0 +1,77 @@
+id: math-basics
+title: Math basics
+summary: "Digits, divisors, primes, and GCD: small building blocks that show up inside bigger problems."
+problems:
+  - id: count-digits
+    title: Count the digits of a number
+    difficulty: easy
+  - id: count-odd-digits
+    title: Count the odd digits of a number
+    difficulty: easy
+  - id: reverse-integer
+    title: Reverse Integer
+    difficulty: medium
+    leetcode:
+      number: 7
+      url: https://leetcode.com/problems/reverse-integer/
+  - id: palindrome-number
+    title: Palindrome Number
+    difficulty: easy
+    leetcode:
+      number: 9
+      url: https://leetcode.com/problems/palindrome-number/
+  - id: largest-digit
+    title: Largest digit of a number
+    difficulty: easy
+  - id: sum-of-digits
+    title: Sum of the digits of a number
+    difficulty: easy
+  - id: sum-of-first-n-numbers
+    title: Sum of the first N natural numbers
+    difficulty: easy
+  - id: factorial
+    title: Factorial of a number
+    difficulty: easy
+  - id: fibonacci-number
+    title: Fibonacci Number
+    difficulty: easy
+    leetcode:
+      number: 509
+      url: https://leetcode.com/problems/fibonacci-number/
+  - id: armstrong-number
+    title: Armstrong Number
+    difficulty: easy
+    leetcode:
+      number: 1134
+      url: https://leetcode.com/problems/armstrong-number/
+      premium: true
+  - id: perfect-number
+    title: Perfect Number
+    difficulty: easy
+    leetcode:
+      number: 507
+      url: https://leetcode.com/problems/perfect-number/
+  - id: check-prime
+    title: Check whether a number is prime
+    difficulty: easy
+  - id: gcd-of-two-numbers
+    title: GCD of two numbers
+    difficulty: easy
+  - id: lcm-of-two-numbers
+    title: LCM of two numbers
+    difficulty: easy
+  - id: divisors-of-a-number
+    title: All divisors of a number
+    difficulty: easy
+  - id: count-primes
+    title: Count Primes
+    difficulty: medium
+    leetcode:
+      number: 204
+      url: https://leetcode.com/problems/count-primes/
+  - id: prime-factorization
+    title: Prime factorization of a number
+    difficulty: medium
+  - id: count-primes-in-range
+    title: Count primes in a range
+    difficulty: medium

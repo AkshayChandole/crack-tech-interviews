@@ -1,0 +1,36 @@
+id: arrays
+title: Arrays
+summary: "Traversal, in-place updates, and matrix tricks: the foundation most other topics build on."
+problems:
+  - array-sum
+  - count-odd-numbers
+  - check-if-array-is-sorted
+  - reverse-an-array
+  - linear-search
+  - largest-element
+  - second-largest-element
+  - max-consecutive-ones
+  - rotate-array
+  - move-zeroes
+  - remove-duplicates-from-sorted-array
+  - missing-number
+  - union-of-two-sorted-arrays
+  - intersection-of-two-sorted-arrays
+  - majority-element
+  - majority-element-ii
+  - leaders-in-an-array
+  - rearrange-array-elements-by-sign
+  - spiral-matrix
+  - pascals-triangle
+  - pascals-triangle-ii
+  - pascals-triangle-element
+  - rotate-image
+  - set-matrix-zeroes
+  - sort-colors
+  - maximum-subarray
+  - maximum-product-subarray
+  - next-permutation
+  - set-mismatch
+  - count-inversions
+  - reverse-pairs
+  - merge-sorted-array

@@ -1,0 +1,157 @@
+---
+id: second-largest-element
+type: coding-problem
+title: Second largest element in an array
+summary: Find the second largest distinct value in one pass by tracking the top two values together.
+difficulty: easy
+pattern: arrays
+tags: [array, iteration]
+approaches:
+  - id: brute-force
+    name: Sort, then scan down from the end
+    time: O(n log n)
+    space: O(n)
+  - id: better
+    name: Two passes
+    time: O(n)
+    space: O(1)
+  - id: optimal
+    name: Track the top two in one pass
+    time: O(n)
+    space: O(1)
+related: [largest-element]
+status: draft
+authors: [akshay]
+updated: 2026-12-31
+---
+
+## Problem statement
+
+You get an array of non-negative integers `nums`. Return the second largest **distinct** value in the array, or `-1` if there isn't one (every element is equal).
+
+## Examples
+
+**Example 1**
+
+- Input: `nums = [12, 35, 1, 10, 34, 1]`
+- Output: `34`
+
+**Example 2**
+
+- Input: `nums = [10, 10, 5]`
+- Output: `5`
+- Why: the second `10` is the same value as the largest, so it doesn't count.
+
+**Example 3**
+
+- Input: `nums = [7, 7, 7]`
+- Output: `-1`
+
+## Constraints
+
+- `1 ≤ nums.length ≤ 10⁵`
+- `0 ≤ nums[i] ≤ 10⁹`
+
+## How to approach it
+
+"Distinct" is the whole problem. Sorting and taking the second-to-last element fails on `[10, 10, 5]`. Two scans work: find the maximum, then the largest value below it. The question is whether you can do it in one.
+
+<ThinkFirst
+  question="Scanning once while tracking `largest` and `second`, what must happen to `second` when you meet a new largest value?"
+  hints={["The old largest doesn't disappear; it gets demoted.", "What should happen when x equals largest?"]}
+>
+
+When `x > largest`, the old `largest` becomes `second`, and `x` becomes `largest`. When `largest > x > second`, only `second` changes. When `x == largest`, nothing changes; that's what keeps the answer distinct.
+
+</ThinkFirst>
+
+## Brute force
+
+### Intuition
+
+After sorting, the largest value is at the end. Walk backwards past every copy of it; the first smaller value is the answer.
+
+### Algorithm
+
+1. Sort a copy of `nums` in ascending order.
+2. Starting at index `n − 2`, move left while the element equals the last one.
+3. If you found a smaller element, return it; otherwise return `-1`.
+
+### Code
+
+<Solution approach="brute-force" />
+
+### Complexity
+
+- **Time: O(n log n)** for the sort.
+- **Space: O(n)** for the copy.
+
+## Better
+
+### Intuition
+
+Split the problem in two scans: first find the largest value, then find the largest value strictly below it.
+
+### Algorithm
+
+1. Pass 1: `largest = max(nums)`.
+2. Pass 2: `second = -1`; for each `x`, if `x < largest` and `x > second`, set `second = x`.
+3. Return `second`.
+
+### Code
+
+<Solution approach="better" />
+
+### Complexity
+
+- **Time: O(n).** Two passes.
+- **Space: O(1).**
+
+## Optimal
+
+### Intuition
+
+Keep both answers up to date as you go. A new maximum demotes the current maximum to second place; a value between the two only replaces the second.
+
+### Algorithm
+
+1. Set `largest = -1` and `second = -1` (all values are non-negative, so `-1` means "none yet").
+2. For each `x`:
+   1. If `x > largest`: set `second = largest`, then `largest = x`.
+   2. Else if `x < largest` and `x > second`: set `second = x`.
+3. Return `second`.
+
+### Code
+
+<Solution approach="optimal" />
+
+### Complexity
+
+- **Time: O(n).** One pass, at most two comparisons per element.
+- **Space: O(1).**
+
+## Worked example
+
+`nums = [12, 35, 1, 10, 34, 1]`:
+
+| `x` | Case            | `largest` | `second` |
+| --- | --------------- | --------- | -------- |
+| 12  | New largest     | 12        | -1       |
+| 35  | New largest     | 35        | 12       |
+| 1   | Below second    | 35        | 12       |
+| 10  | Below second    | 35        | 12       |
+| 34  | Between the two | 35        | 34       |
+| 1   | Below second    | 35        | 34       |
+
+## Edge cases & common mistakes
+
+- **Duplicates of the maximum.** `[10, 10, 5]` must give `5`. Without the `x < largest` check, the second `10` would become `second`.
+- **All equal.** `second` never changes and stays `-1`.
+- **Forgetting to demote.** On a new maximum, set `second = largest` _before_ overwriting `largest`. With `[1, 2]`, skipping the demotion returns `-1` instead of `1`.
+- **Negative values.** The `-1` sentinel only works because values are non-negative. For any integers, use the type's minimum, or a flag for "not found".
+
+## Follow-up questions
+
+- **Second smallest.** Mirror the logic with `<`.
+- **k-th largest distinct value.** Keep a min-heap or ordered set of at most k distinct values: O(n log k).
+- **k-th largest counting duplicates** (LeetCode 215). Quickselect runs in O(n) on average.

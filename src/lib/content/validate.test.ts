@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import { type ApproachId, approachSectionTitles } from "@/lib/content/coding";
 import {
   type ContentData,
   requiredApproachSubsections,
@@ -19,8 +20,8 @@ const item = {
 const approaches = [{ id: "brute-force" as const }, { id: "optimal" as const }];
 
 // A coding problem TOC with the required sections and sub-sections.
-function codingToc(list: { id: "brute-force" | "better" | "optimal" }[]) {
-  const approachTitles = ["Brute force", "Better", "Optimal"];
+function codingToc(list: { id: ApproachId }[]) {
+  const approachTitles: string[] = Object.values(approachSectionTitles);
   return requiredCodingSections(list).map((title) => ({
     title,
     items: approachTitles.includes(title)
@@ -349,12 +350,64 @@ describe("validateContent", () => {
       );
     });
 
+    it("accepts planned problems mixed in with written ones", () => {
+      const data = validData();
+      data.codingProblems[0].leetcode = {
+        url: "https://leetcode.com/problems/two-sum/",
+      };
+      data.codingPatterns[0].problems.push(
+        {
+          id: "group-anagrams",
+          leetcode: { url: "https://leetcode.com/problems/group-anagrams/" },
+        },
+        { id: "most-frequent-element" },
+      );
+      expect(validateContent(data)).toEqual([]);
+    });
+
+    it("reserves planned ids in the shared namespace", () => {
+      const data = validData();
+      data.codingPatterns[0].problems.push(
+        { id: "two-sum" },
+        { id: "sharding" },
+      );
+      expect(validateContent(data)).toEqual([
+        'Duplicate lesson/problem id "two-sum"',
+        'Duplicate lesson/problem id "sharding"',
+      ]);
+    });
+
+    it("allows each LeetCode problem only once, written or planned", () => {
+      const data = validData();
+      const url = "https://leetcode.com/problems/two-sum/";
+      data.codingProblems[0].leetcode = { url };
+      data.codingPatterns[0].problems.push({
+        id: "two-sum-again",
+        leetcode: { url },
+      });
+      expect(validateContent(data)).toEqual([
+        `coding problem "two-sum-again": LeetCode link ${url} is already used by "two-sum"`,
+      ]);
+    });
+
     it("requires related entries to be coding problems", () => {
       const data = validData();
       data.codingProblems[0].related = ["sharding"];
       expect(validateContent(data)).toEqual([
         'coding problem "two-sum": related entry "sharding" is not a coding problem',
       ]);
+    });
+
+    it("requires a single Solution section for single-approach problems", () => {
+      const data = validData();
+      const single = [{ id: "solution" as const }];
+      data.codingProblems[0].approaches = single;
+      data.codingProblems[0].toc = codingToc(single);
+      expect(validateContent(data)).toEqual([]);
+      data.codingProblems[0].toc = codingToc(approaches);
+      expect(validateContent(data)[0]).toMatch(
+        /coding problem "two-sum": top-level sections must match the required list \(missing: Solution/,
+      );
     });
 
     it("requires a Better section only when the approach is declared", () => {

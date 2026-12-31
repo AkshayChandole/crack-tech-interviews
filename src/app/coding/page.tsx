@@ -22,23 +22,24 @@ export function generateMetadata(): Metadata {
 
 export default function CodingPage() {
   const track = content.getCodingTrack();
-  // Strip problems down to what the list needs, keeping MDX out of props.
+  // Strip entries down to what the list needs, keeping MDX out of props.
   const patterns: CodingPatternSummary[] = content
-    .getCodingPatterns()
-    .map(({ pattern, problems }) => ({
+    .getCodingCatalog()
+    .map(({ pattern, entries }) => ({
       id: pattern.id,
       title: pattern.title,
       summary: pattern.summary,
-      problems: problems.map((problem) => ({
-        id: problem.id,
-        title: problem.title,
-        href: codingProblemHref(problem.id),
-        difficulty: problem.difficulty,
-        leetcodeNumber: problem.leetcode.number,
-        tags: problem.tags,
+      problems: entries.map(({ id, title, difficulty, leetcode, problem }) => ({
+        id,
+        title,
+        href: problem && codingProblemHref(problem.id),
+        difficulty,
+        leetcode,
+        tags: problem?.tags ?? [],
       })),
     }));
-  const ids = patterns.flatMap((pattern) => pattern.problems.map((p) => p.id));
+  const all = patterns.flatMap((pattern) => pattern.problems);
+  const ids = all.flatMap((problem) => (problem.href ? [problem.id] : []));
 
   return (
     <div className="mx-auto flex max-w-4xl flex-col gap-10 px-4 py-12 sm:px-6 sm:py-16">
@@ -48,10 +49,11 @@ export default function CodingPage() {
           {track.summary}
         </p>
         <p className="text-sm text-muted-foreground">
-          {countLabel(patterns.length, "pattern")} ·{" "}
-          {countLabel(ids.length, "problem")} · C++ and Python
+          {countLabel(patterns.length, "topic")} ·{" "}
+          {countLabel(all.length, "problem")} · {ids.length} written so far ·
+          C++ and Python
         </p>
-        <CompletedCount ids={ids} className="max-w-xs" />
+        {ids.length > 0 && <CompletedCount ids={ids} className="max-w-xs" />}
       </header>
 
       {patterns.length > 0 ? (

@@ -1,0 +1,130 @@
+---
+id: remove-duplicates-from-sorted-array
+type: coding-problem
+title: Remove Duplicates from Sorted Array
+summary: Compact a sorted array to its unique values in place with a slow write pointer and a fast read pointer.
+difficulty: easy
+pattern: arrays
+tags: [array, two-pointers, in-place]
+leetcode:
+  number: 26
+  url: https://leetcode.com/problems/remove-duplicates-from-sorted-array/
+approaches:
+  - id: brute-force
+    name: Collect unique values in a set
+    time: O(n log n)
+    space: O(n)
+  - id: optimal
+    name: Write pointer over a sorted array
+    time: O(n)
+    space: O(1)
+related: [move-zeroes, check-if-array-is-sorted]
+status: draft
+authors: [akshay]
+updated: 2026-12-31
+---
+
+## Problem statement
+
+You get an array `nums` sorted in non-decreasing order. Remove the duplicates **in place** so each value appears once, keeping the original order. Return `k`, the number of unique values.
+
+Only the first `k` elements of `nums` are checked: they must hold the unique values in order. What's left after them doesn't matter.
+
+## Examples
+
+**Example 1**
+
+- Input: `nums = [1, 1, 2]`
+- Output: `2`, with `nums` starting `[1, 2, …]`
+
+**Example 2**
+
+- Input: `nums = [0, 0, 1, 1, 1, 2, 2, 3, 3, 4]`
+- Output: `5`, with `nums` starting `[0, 1, 2, 3, 4, …]`
+
+## Constraints
+
+- `1 ≤ nums.length ≤ 3 × 10⁴`
+- `-100 ≤ nums[i] ≤ 100`
+- `nums` is sorted in non-decreasing order.
+
+## How to approach it
+
+A set removes duplicates, but it ignores the most useful fact you have: the array is sorted, so equal values sit next to each other.
+
+<ThinkFirst
+  question="In a sorted array, how can you tell, looking at one element, whether it's a new value?"
+  hints={["Compare it with the last unique value you kept."]}
+>
+
+It's new exactly when it differs from the last unique value written so far. Keep a write pointer `k`: the first `k` positions hold the unique values. When `nums[i] != nums[k − 1]`, write it to `nums[k]` and advance `k`.
+
+</ThinkFirst>
+
+## Brute force
+
+### Intuition
+
+Put every value into an ordered set, which drops repeats and keeps values sorted, then write the set back into the front of the array.
+
+### Algorithm
+
+1. Insert every element of `nums` into an ordered set.
+2. Write the set's values, in order, into `nums[0..]`.
+3. Return the set's size.
+
+### Code
+
+<Solution approach="brute-force" />
+
+### Complexity
+
+- **Time: O(n log n)** for the ordered set insertions (sorting a hash set in Python costs the same).
+- **Space: O(n)** for the set.
+
+## Optimal
+
+### Intuition
+
+Since duplicates are adjacent, one pass can compact the array. A slow pointer `k` marks the end of the unique prefix; a fast pointer `i` reads ahead. Each new value is copied right after the prefix.
+
+### Algorithm
+
+1. Set `k = 1` (the first element is always unique).
+2. For each `i` from `1` to `n − 1`:
+   1. If `nums[i] != nums[k − 1]`, set `nums[k] = nums[i]` and add one to `k`.
+3. Return `k`.
+
+### Code
+
+<Solution approach="optimal" />
+
+### Complexity
+
+- **Time: O(n).** One pass.
+- **Space: O(1).**
+
+## Worked example
+
+`nums = [0, 0, 1, 1, 2]`:
+
+| `i` | `nums[i]` | `nums[k − 1]` | New? | Prefix after | `k` |
+| --- | --------- | ------------- | ---- | ------------ | --- |
+| 1   | 0         | 0             | No   | `[0]`        | 1   |
+| 2   | 1         | 0             | Yes  | `[0, 1]`     | 2   |
+| 3   | 1         | 1             | No   | `[0, 1]`     | 2   |
+| 4   | 2         | 1             | Yes  | `[0, 1, 2]`  | 3   |
+
+Return `3`.
+
+## Edge cases & common mistakes
+
+- **Comparing with `nums[i − 1]` instead of `nums[k − 1]`.** For this problem both work, because `nums[i − 1]` is never overwritten before it's read. Comparing with the kept prefix is the version that generalizes (see the follow-up).
+- **Returning the array instead of `k`.** The judge reads the length from the return value.
+- **Single element.** The loop doesn't run and `k = 1`.
+
+## Follow-up questions
+
+- **Allow each value at most twice** (LeetCode 80). Compare `nums[i]` with `nums[k − 2]` instead.
+- **The array isn't sorted.** You need a hash set of seen values: O(n) time and O(n) space.
+- **Remove every copy of values that repeat** (LeetCode 82, on a linked list). Skip whole runs of equal values.

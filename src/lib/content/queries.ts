@@ -51,6 +51,21 @@ export interface PatternWithProblems {
   problems: CodingProblem[];
 }
 
+// One row of the Coding hub. `problem` is set when the problem is written and
+// visible; otherwise the row is shown as "Coming soon".
+export interface CatalogEntry {
+  id: string;
+  title: string;
+  difficulty: CodingProblem["difficulty"];
+  leetcode?: CodingProblem["leetcode"];
+  problem?: CodingProblem;
+}
+
+export interface PatternCatalog {
+  pattern: CodingPattern;
+  entries: CatalogEntry[];
+}
+
 export function createContentQueries(
   source: ContentSource,
   { includeDrafts }: QueryOptions,
@@ -85,10 +100,35 @@ export function createContentQueries(
     source.codingTrack.patterns.flatMap((patternId) => {
       const pattern = codingPatternsById.get(patternId);
       if (!pattern) return [];
-      const problems = pattern.problems.flatMap(
-        (id) => getCodingProblem(id) ?? [],
+      const problems = pattern.problems.flatMap((entry) =>
+        typeof entry === "string" ? (getCodingProblem(entry) ?? []) : [],
       );
       return problems.length > 0 ? [{ pattern, problems }] : [];
+    });
+
+  // Every pattern in track order with all of its entries: written problems
+  // link to their page; planned ones, and drafts hidden in production, are
+  // listed as coming soon.
+  const getCodingCatalog = (): PatternCatalog[] =>
+    source.codingTrack.patterns.flatMap((patternId) => {
+      const pattern = codingPatternsById.get(patternId);
+      if (!pattern) return [];
+      const entries = pattern.problems.flatMap((entry): CatalogEntry[] => {
+        if (typeof entry !== "string") return [entry];
+        const written = codingProblemsById.get(entry);
+        if (!written) return [];
+        const { id, title, difficulty, leetcode } = written;
+        return [
+          {
+            id,
+            title,
+            difficulty,
+            leetcode,
+            problem: isVisible(written) ? written : undefined,
+          },
+        ];
+      });
+      return entries.length > 0 ? [{ pattern, entries }] : [];
     });
 
   // All visible coding problems in hub order.
@@ -204,6 +244,7 @@ export function createContentQueries(
     getCodingPattern: (id: string): CodingPattern | undefined =>
       codingPatternsById.get(id),
     getCodingPatterns,
+    getCodingCatalog,
     getCodingProblems,
     getCodingProblem,
     getCodingProblemsByIds: (ids: string[]): CodingProblem[] =>

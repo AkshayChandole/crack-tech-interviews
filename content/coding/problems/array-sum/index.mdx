@@ -1,0 +1,104 @@
+---
+id: array-sum
+type: coding-problem
+title: Sum of an array
+summary: Add up every element of an array in one pass, and use a wide enough type for the total.
+difficulty: easy
+pattern: arrays
+tags: [array, iteration]
+approaches:
+  - id: solution
+    name: Running total
+    time: O(n)
+    space: O(1)
+related: [count-odd-numbers]
+status: draft
+authors: [akshay]
+updated: 2026-12-31
+---
+
+## Problem statement
+
+You get an array of integers `nums`. Return the sum of all its elements.
+
+## Examples
+
+**Example 1**
+
+- Input: `nums = [1, 2, 3, 4]`
+- Output: `10`
+
+**Example 2**
+
+- Input: `nums = [-5, 5, 7]`
+- Output: `7`
+- Why: negative values cancel out positive ones.
+
+**Example 3**
+
+- Input: `nums = [1000000000, 1000000000, 1000000000]`
+- Output: `3000000000`
+- Why: the total no longer fits in a 32-bit integer.
+
+## Constraints
+
+- `1 ≤ nums.length ≤ 10⁵`
+- `-10⁹ ≤ nums[i] ≤ 10⁹`
+
+## How to approach it
+
+Every element contributes to the answer, so you must look at each one at least once: nothing can beat O(n). The only real decision is the type of the running total.
+
+<ThinkFirst
+  question="With up to 10⁵ values of size up to 10⁹, how big can the sum get, and does it fit in a 32-bit int?"
+  hints={["A 32-bit signed int holds values up to about 2.1 × 10⁹."]}
+>
+
+The sum can reach 10⁵ × 10⁹ = 10¹⁴, far beyond a 32-bit `int`. Use a 64-bit `long long` in C++. Python integers never overflow.
+
+</ThinkFirst>
+
+## Solution
+
+### Intuition
+
+Keep a running total, start it at zero, and add each element as you walk the array.
+
+### Algorithm
+
+1. Set `total = 0`, using a 64-bit type.
+2. For each element `x` in `nums`, add `x` to `total`.
+3. Return `total`.
+
+### Code
+
+<Solution approach="solution" />
+
+### Complexity
+
+- **Time: O(n).** One addition per element.
+- **Space: O(1).** A single running total.
+
+## Worked example
+
+`nums = [-5, 5, 7]`:
+
+| Element | `total` after |
+| ------- | ------------- |
+| `-5`    | `-5`          |
+| `5`     | `0`           |
+| `7`     | `7`           |
+
+The answer is `7`.
+
+## Edge cases & common mistakes
+
+- **Overflow.** Summing into a 32-bit `int` silently wraps around for large inputs. Declare the total as `long long`, and note that `accumulate(nums.begin(), nums.end(), 0)` sums into an `int` because the initial value `0` is an `int`; pass `0LL` instead.
+- **Single element.** The sum is that element; the loop handles it with no special case.
+- **All negatives.** The answer is negative. Don't start the total at anything other than zero.
+
+## Follow-up questions
+
+- **Sum of a range `[l, r]`, asked many times.** Build a prefix-sum array once in O(n); then each query is `prefix[r + 1] − prefix[l]` in O(1).
+- **Sum recursively.** `sum(i) = nums[i] + sum(i + 1)`. It's O(n) time but also O(n) stack space, so the loop is better in practice.
+- **The numbers arrive as a stream.** Keep the running total and update it per value; you never need to store the stream.

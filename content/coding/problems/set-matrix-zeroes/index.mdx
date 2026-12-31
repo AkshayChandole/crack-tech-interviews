@@ -1,0 +1,150 @@
+---
+id: set-matrix-zeroes
+type: coding-problem
+title: Set Matrix Zeroes
+summary: Zero out every row and column that contains a 0, in place, by using the first row and column as markers.
+difficulty: medium
+pattern: arrays
+tags: [matrix, in-place]
+leetcode:
+  number: 73
+  url: https://leetcode.com/problems/set-matrix-zeroes/
+approaches:
+  - id: brute-force
+    name: Copy the matrix
+    time: O(m·n·(m + n))
+    space: O(m·n)
+  - id: better
+    name: Row and column flags
+    time: O(m·n)
+    space: O(m + n)
+  - id: optimal
+    name: First row and column as flags
+    time: O(m·n)
+    space: O(1)
+related: [rotate-image, spiral-matrix]
+status: draft
+authors: [akshay]
+updated: 2026-12-31
+---
+
+## Problem statement
+
+You get an `m × n` integer matrix. If an element is `0`, set its entire row and its entire column to `0`. Do it in place.
+
+## Examples
+
+**Example 1**
+
+- Input: `matrix = [[1, 1, 1], [1, 0, 1], [1, 1, 1]]`
+- After the call: `matrix = [[1, 0, 1], [0, 0, 0], [1, 0, 1]]`
+
+**Example 2**
+
+- Input: `matrix = [[0, 1, 2, 0], [3, 4, 5, 2], [1, 3, 1, 5]]`
+- After the call: `matrix = [[0, 0, 0, 0], [0, 4, 5, 0], [0, 3, 1, 0]]`
+
+## Constraints
+
+- `1 ≤ m, n ≤ 200`
+- `-2³¹ ≤ matrix[i][j] ≤ 2³¹ − 1`
+
+## How to approach it
+
+The trap: if you zero rows and columns as soon as you find a `0`, the new zeros look like original ones and spread across the whole matrix. You must first _record_ which rows and columns to clear, then clear them. The question is where to keep that record.
+
+<ThinkFirst
+  question="You need one flag per row and one per column. Is there space inside the matrix you can borrow for them?"
+  hints={["If row i will be cleared anyway, what happens to the value you store in matrix[i][0]?", "Row 0 and column 0 would need flags for themselves too."]}
+>
+
+Use the first column as the row flags and the first row as the column flags: when `matrix[i][j] == 0`, set `matrix[i][0] = 0` and `matrix[0][j] = 0`. Those cells will be zeroed anyway, so nothing is lost. Cell `(0, 0)` can't serve both row 0 and column 0, so keep one extra boolean for whether column 0 itself must be cleared, and process the first row and column last.
+
+</ThinkFirst>
+
+## Brute force
+
+### Intuition
+
+Read from an untouched copy and write to the original. For every zero in the copy, clear its row and column in the original.
+
+### Algorithm
+
+1. Copy the matrix.
+2. For each cell `(i, j)` that is `0` in the copy, set row `i` and column `j` of the original to `0`.
+
+### Code
+
+<Solution approach="brute-force" />
+
+### Complexity
+
+- **Time: O(m·n·(m + n)).** Each zero clears a row and a column.
+- **Space: O(m·n)** for the copy.
+
+## Better
+
+### Intuition
+
+You don't need the whole copy, only which rows and which columns contain a zero. Two boolean arrays hold that.
+
+### Algorithm
+
+1. Pass 1: for each zero at `(i, j)`, set `zeroRow[i]` and `zeroCol[j]`.
+2. Pass 2: set `matrix[i][j] = 0` if `zeroRow[i]` or `zeroCol[j]`.
+
+### Code
+
+<Solution approach="better" />
+
+### Complexity
+
+- **Time: O(m·n).** Two passes.
+- **Space: O(m + n)** for the flags.
+
+## Optimal
+
+### Intuition
+
+Store the flags inside the matrix. Row `i`'s flag lives in `matrix[i][0]` and column `j`'s flag in `matrix[0][j]`. Since `matrix[0][0]` is shared, use a separate boolean for column 0. Clear the inner cells first, then the first row, then the first column, so the flags are read before they're overwritten.
+
+### Algorithm
+
+1. Set `firstColZero` to whether any `matrix[i][0]` is `0`.
+2. For each cell with `j ≥ 1` that is `0`, set `matrix[i][0] = 0` and `matrix[0][j] = 0`.
+3. For `i ≥ 1` and `j ≥ 1`, if `matrix[i][0] == 0` or `matrix[0][j] == 0`, set `matrix[i][j] = 0`.
+4. If `matrix[0][0] == 0`, clear row 0.
+5. If `firstColZero`, clear column 0.
+
+### Code
+
+<Solution approach="optimal" />
+
+### Complexity
+
+- **Time: O(m·n).**
+- **Space: O(1).** One boolean.
+
+## Worked example
+
+`matrix = [[0, 1, 2, 0], [3, 4, 5, 2], [1, 3, 1, 5]]`:
+
+| Step                 | Matrix                                                     |
+| -------------------- | ---------------------------------------------------------- |
+| Column 0 has a zero? | Yes: `firstColZero = true`                                 |
+| Mark flags (`j ≥ 1`) | Zero at `(0, 3)`: `matrix[0][0]`, `matrix[0][3]` already 0 |
+| Clear inner cells    | `[[0, 1, 2, 0], [3, 4, 5, 0], [1, 3, 1, 0]]`               |
+| `matrix[0][0] == 0`  | `[[0, 0, 0, 0], [3, 4, 5, 0], [1, 3, 1, 0]]`               |
+| `firstColZero`       | `[[0, 0, 0, 0], [0, 4, 5, 0], [0, 3, 1, 0]]`               |
+
+## Edge cases & common mistakes
+
+- **Clearing as you scan.** New zeros get mistaken for original ones and wipe out the matrix.
+- **Clearing row 0 or column 0 first.** That destroys the flags for the other rows and columns. Clear the inner cells first.
+- **The shared corner.** `matrix[0][0]` can only mean one thing; the extra boolean holds the other.
+
+## Follow-up questions
+
+- **Sparse matrix with few zeros.** Store the zero coordinates and clear only those rows and columns.
+- **Matrix too large for memory, streamed row by row.** Two passes over the stream: the first collects the zero columns and rows, the second writes the output.
+- **Game of Life** (LeetCode 289) uses the same idea of encoding extra state inside the cells.

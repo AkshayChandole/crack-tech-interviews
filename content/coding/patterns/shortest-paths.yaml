@@ -1,0 +1,64 @@
+id: shortest-paths
+title: Shortest paths
+summary: BFS, Dijkstra, Bellman-Ford, and Floyd-Warshall, and how to tell which one a problem needs.
+problems:
+  - id: shortest-path-in-dag
+    title: Shortest paths in a weighted DAG
+    difficulty: medium
+  - id: shortest-path-unit-weights
+    title: Shortest paths with unit weights
+    difficulty: medium
+  - id: network-delay-time
+    title: Network Delay Time
+    difficulty: medium
+    leetcode:
+      number: 743
+      url: https://leetcode.com/problems/network-delay-time/
+  - id: print-shortest-path
+    title: Print the shortest path in a weighted graph
+    difficulty: medium
+  - id: shortest-path-in-binary-matrix
+    title: Shortest Path in Binary Matrix
+    difficulty: medium
+    leetcode:
+      number: 1091
+      url: https://leetcode.com/problems/shortest-path-in-binary-matrix/
+  - id: path-with-minimum-effort
+    title: Path With Minimum Effort
+    difficulty: medium
+    leetcode:
+      number: 1631
+      url: https://leetcode.com/problems/path-with-minimum-effort/
+  - id: cheapest-flights-within-k-stops
+    title: Cheapest Flights Within K Stops
+    difficulty: medium
+    leetcode:
+      number: 787
+      url: https://leetcode.com/problems/cheapest-flights-within-k-stops/
+  - id: minimum-multiplications-to-reach-end
+    title: Minimum multiplications to reach a target
+    difficulty: medium
+  - id: number-of-ways-to-arrive-at-destination
+    title: Number of Ways to Arrive at Destination
+    difficulty: medium
+    leetcode:
+      number: 1976
+      url: https://leetcode.com/problems/number-of-ways-to-arrive-at-destination/
+  - id: bellman-ford
+    title: Bellman-Ford shortest paths
+    difficulty: medium
+  - id: floyd-warshall
+    title: Floyd-Warshall all-pairs shortest paths
+    difficulty: medium
+  - id: find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance
+    title: Find the City With the Smallest Number of Neighbors at a Threshold Distance
+    difficulty: medium
+    leetcode:
+      number: 1334
+      url: https://leetcode.com/problems/find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance/
+  - id: swim-in-rising-water
+    title: Swim in Rising Water
+    difficulty: hard
+    leetcode:
+      number: 778
+      url: https://leetcode.com/problems/swim-in-rising-water/

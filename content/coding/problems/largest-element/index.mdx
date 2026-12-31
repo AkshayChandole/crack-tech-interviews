@@ -1,0 +1,122 @@
+---
+id: largest-element
+type: coding-problem
+title: Largest element in an array
+summary: Find the maximum of an array with a single pass instead of sorting it.
+difficulty: easy
+pattern: arrays
+tags: [array, iteration]
+approaches:
+  - id: brute-force
+    name: Sort and take the last
+    time: O(n log n)
+    space: O(n)
+  - id: optimal
+    name: Track the maximum in one pass
+    time: O(n)
+    space: O(1)
+related: [second-largest-element]
+status: draft
+authors: [akshay]
+updated: 2026-12-31
+---
+
+## Problem statement
+
+You get a non-empty array of integers `nums`. Return its largest value.
+
+## Examples
+
+**Example 1**
+
+- Input: `nums = [3, 9, 2, 9, 5]`
+- Output: `9`
+
+**Example 2**
+
+- Input: `nums = [-8, -3, -12]`
+- Output: `-3`
+- Why: when every value is negative, the largest is the one closest to zero.
+
+## Constraints
+
+- `1 ≤ nums.length ≤ 10⁵`
+- `-10⁹ ≤ nums[i] ≤ 10⁹`
+
+## How to approach it
+
+Sorting puts the maximum at the end, which works but does far more than needed: it orders _every_ element when you only care about one.
+
+<ThinkFirst
+  question="What's the right starting value for the running maximum?"
+  hints={["Try starting at 0 on the input [-8, -3, -12]."]}
+>
+
+Start with the first element, not `0`. A running maximum of `0` would be returned for an all-negative array even though `0` isn't in it. (Starting at the type's minimum value also works.)
+
+</ThinkFirst>
+
+## Brute force
+
+### Intuition
+
+In a sorted copy of the array, the largest element is the last one.
+
+### Algorithm
+
+1. Copy `nums` and sort the copy in ascending order.
+2. Return its last element.
+
+### Code
+
+<Solution approach="brute-force" />
+
+### Complexity
+
+- **Time: O(n log n)** for the sort.
+- **Space: O(n)** for the copy. Sorting in place would avoid it but changes the caller's array.
+
+## Optimal
+
+### Intuition
+
+Walk the array once and remember the largest value seen so far. Any element larger than that becomes the new maximum.
+
+### Algorithm
+
+1. Set `best = nums[0]`.
+2. For each remaining element `x`, if `x > best`, set `best = x`.
+3. Return `best`.
+
+### Code
+
+<Solution approach="optimal" />
+
+### Complexity
+
+- **Time: O(n).** One comparison per element. This is optimal: an unseen element might be the maximum, so every element must be read.
+- **Space: O(1).**
+
+## Worked example
+
+`nums = [3, 9, 2, 9, 5]`:
+
+| `x` | `best` after |
+| --- | ------------ |
+| 3   | 3 (start)    |
+| 9   | 9            |
+| 2   | 9            |
+| 9   | 9            |
+| 5   | 9            |
+
+## Edge cases & common mistakes
+
+- **Starting at 0.** Wrong for all-negative arrays.
+- **Single element.** It's the answer; starting from `nums[0]` handles this.
+- **Sorting the input in place.** It returns the right value but reorders the caller's data, which is a side effect nobody asked for.
+
+## Follow-up questions
+
+- **Find the minimum and maximum together.** Compare elements in pairs: the larger of each pair against the maximum, the smaller against the minimum. That's about `3n / 2` comparisons instead of `2n`.
+- **Maximum of every window of size k.** A monotonic deque does it in O(n) total (see Sliding Window Maximum).
+- **The k largest elements.** Keep a min-heap of size k: O(n log k).

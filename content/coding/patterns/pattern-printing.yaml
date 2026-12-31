@@ -1,0 +1,70 @@
+id: pattern-printing
+title: Pattern printing
+summary: "Nested loops drawn on screen: the fastest way to get comfortable with rows, columns, and indices."
+problems:
+  - id: star-square
+    title: Square of stars
+    difficulty: easy
+  - id: star-right-triangle
+    title: Right triangle of stars
+    difficulty: easy
+  - id: number-triangle
+    title: Number triangle (1, 12, 123)
+    difficulty: easy
+  - id: repeated-number-triangle
+    title: Repeated number triangle (1, 22, 333)
+    difficulty: easy
+  - id: inverted-star-triangle
+    title: Inverted triangle of stars
+    difficulty: easy
+  - id: inverted-number-triangle
+    title: Inverted number triangle
+    difficulty: easy
+  - id: star-pyramid
+    title: Pyramid of stars
+    difficulty: easy
+  - id: inverted-star-pyramid
+    title: Inverted pyramid of stars
+    difficulty: easy
+  - id: star-diamond
+    title: Diamond of stars
+    difficulty: easy
+  - id: star-half-diamond
+    title: Half diamond of stars
+    difficulty: easy
+  - id: binary-triangle
+    title: Alternating 0/1 triangle
+    difficulty: easy
+  - id: number-crown
+    title: Number crown
+    difficulty: easy
+  - id: floyds-triangle
+    title: Floyd's triangle
+    difficulty: easy
+  - id: letter-triangle
+    title: Letter triangle (A, AB, ABC)
+    difficulty: easy
+  - id: inverted-letter-triangle
+    title: Inverted letter triangle
+    difficulty: easy
+  - id: letter-ramp
+    title: Letter ramp (A, BB, CCC)
+    difficulty: easy
+  - id: letter-hill
+    title: Letter hill
+    difficulty: easy
+  - id: reverse-letter-triangle
+    title: Letter triangle from the end (E, DE, CDE)
+    difficulty: easy
+  - id: hollow-diamond
+    title: Hollow diamond of stars
+    difficulty: medium
+  - id: star-butterfly
+    title: Butterfly of stars
+    difficulty: medium
+  - id: hollow-square
+    title: Hollow square of stars
+    difficulty: easy
+  - id: concentric-number-square
+    title: Concentric number square
+    difficulty: medium

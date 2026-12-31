@@ -1,0 +1,83 @@
+id: stacks-and-queues
+title: Stacks and queues
+summary: LIFO and FIFO structures, built from scratch and used for parsing, caching, and design problems.
+problems:
+  - id: stack-using-array
+    title: Implement a stack with an array
+    difficulty: easy
+  - id: queue-using-array
+    title: Implement a queue with an array
+    difficulty: easy
+  - id: stack-using-linked-list
+    title: Implement a stack with a linked list
+    difficulty: easy
+  - id: queue-using-linked-list
+    title: Implement a queue with a linked list
+    difficulty: easy
+  - id: implement-stack-using-queues
+    title: Implement Stack using Queues
+    difficulty: easy
+    leetcode:
+      number: 225
+      url: https://leetcode.com/problems/implement-stack-using-queues/
+  - id: implement-queue-using-stacks
+    title: Implement Queue using Stacks
+    difficulty: easy
+    leetcode:
+      number: 232
+      url: https://leetcode.com/problems/implement-queue-using-stacks/
+  - id: valid-parentheses
+    title: Valid Parentheses
+    difficulty: easy
+    leetcode:
+      number: 20
+      url: https://leetcode.com/problems/valid-parentheses/
+  - id: min-stack
+    title: Min Stack
+    difficulty: medium
+    leetcode:
+      number: 155
+      url: https://leetcode.com/problems/min-stack/
+  - id: infix-to-postfix
+    title: Convert infix to postfix
+    difficulty: medium
+  - id: infix-to-prefix
+    title: Convert infix to prefix
+    difficulty: medium
+  - id: prefix-to-infix
+    title: Convert prefix to infix
+    difficulty: medium
+  - id: prefix-to-postfix
+    title: Convert prefix to postfix
+    difficulty: medium
+  - id: postfix-to-infix
+    title: Convert postfix to infix
+    difficulty: medium
+  - id: postfix-to-prefix
+    title: Convert postfix to prefix
+    difficulty: medium
+  - id: sliding-window-maximum
+    title: Sliding Window Maximum
+    difficulty: hard
+    leetcode:
+      number: 239
+      url: https://leetcode.com/problems/sliding-window-maximum/
+  - id: find-the-celebrity
+    title: Find the Celebrity
+    difficulty: medium
+    leetcode:
+      number: 277
+      url: https://leetcode.com/problems/find-the-celebrity/
+      premium: true
+  - id: lru-cache
+    title: LRU Cache
+    difficulty: medium
+    leetcode:
+      number: 146
+      url: https://leetcode.com/problems/lru-cache/
+  - id: lfu-cache
+    title: LFU Cache
+    difficulty: hard
+    leetcode:
+      number: 460
+      url: https://leetcode.com/problems/lfu-cache/

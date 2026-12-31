@@ -1,0 +1,34 @@
+id: dp-lis
+title: Longest increasing subsequence
+summary: "The LIS family: O(n²) DP, the O(n log n) patience trick, and problems that reduce to it."
+problems:
+  - id: longest-increasing-subsequence
+    title: Longest Increasing Subsequence
+    difficulty: medium
+    leetcode:
+      number: 300
+      url: https://leetcode.com/problems/longest-increasing-subsequence/
+  - id: print-longest-increasing-subsequence
+    title: Print a longest increasing subsequence
+    difficulty: medium
+  - id: largest-divisible-subset
+    title: Largest Divisible Subset
+    difficulty: medium
+    leetcode:
+      number: 368
+      url: https://leetcode.com/problems/largest-divisible-subset/
+  - id: longest-string-chain
+    title: Longest String Chain
+    difficulty: medium
+    leetcode:
+      number: 1048
+      url: https://leetcode.com/problems/longest-string-chain/
+  - id: longest-bitonic-subsequence
+    title: Longest bitonic subsequence
+    difficulty: medium
+  - id: number-of-longest-increasing-subsequence
+    title: Number of Longest Increasing Subsequence
+    difficulty: medium
+    leetcode:
+      number: 673
+      url: https://leetcode.com/problems/number-of-longest-increasing-subsequence/

@@ -1,0 +1,86 @@
+id: heaps
+title: Heaps and priority queues
+summary: "Always know the smallest or largest item: scheduling, streaming medians, and top-K."
+problems:
+  - id: heapify
+    title: Heapify an element
+    difficulty: medium
+  - id: build-a-heap
+    title: Build a heap from an array
+    difficulty: medium
+  - id: implement-a-priority-queue
+    title: Implement a min-heap and a max-heap
+    difficulty: medium
+  - id: check-min-heap
+    title: Check whether an array is a min-heap
+    difficulty: easy
+  - id: convert-min-heap-to-max-heap
+    title: Convert a min-heap to a max-heap
+    difficulty: medium
+  - id: kth-largest-element-in-an-array
+    title: Kth Largest Element in an Array
+    difficulty: medium
+    leetcode:
+      number: 215
+      url: https://leetcode.com/problems/kth-largest-element-in-an-array/
+  - id: kth-largest-element-in-a-stream
+    title: Kth Largest Element in a Stream
+    difficulty: easy
+    leetcode:
+      number: 703
+      url: https://leetcode.com/problems/kth-largest-element-in-a-stream/
+  - id: sort-a-k-sorted-array
+    title: Sort a k-sorted array
+    difficulty: medium
+  - id: merge-k-sorted-lists
+    title: Merge k Sorted Lists
+    difficulty: hard
+    leetcode:
+      number: 23
+      url: https://leetcode.com/problems/merge-k-sorted-lists/
+  - id: rank-transform-of-an-array
+    title: Rank Transform of an Array
+    difficulty: easy
+    leetcode:
+      number: 1331
+      url: https://leetcode.com/problems/rank-transform-of-an-array/
+  - id: task-scheduler
+    title: Task Scheduler
+    difficulty: medium
+    leetcode:
+      number: 621
+      url: https://leetcode.com/problems/task-scheduler/
+  - id: hand-of-straights
+    title: Hand of Straights
+    difficulty: medium
+    leetcode:
+      number: 846
+      url: https://leetcode.com/problems/hand-of-straights/
+  - id: design-twitter
+    title: Design Twitter
+    difficulty: medium
+    leetcode:
+      number: 355
+      url: https://leetcode.com/problems/design-twitter/
+  - id: minimum-cost-to-connect-sticks
+    title: Minimum Cost to Connect Sticks
+    difficulty: medium
+    leetcode:
+      number: 1167
+      url: https://leetcode.com/problems/minimum-cost-to-connect-sticks/
+      premium: true
+  - id: maximum-sum-combinations
+    title: Top K sum combinations from two arrays
+    difficulty: medium
+  - id: find-median-from-data-stream
+    title: Find Median from Data Stream
+    difficulty: hard
+    leetcode:
+      number: 295
+      url: https://leetcode.com/problems/find-median-from-data-stream/
+  - id: top-k-frequent-elements
+    title: Top K Frequent Elements
+    difficulty: medium
+    leetcode:
+      number: 347
+      url: https://leetcode.com/problems/top-k-frequent-elements/

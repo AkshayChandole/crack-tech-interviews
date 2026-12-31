@@ -121,18 +121,23 @@ export default async function CodingProblemPage({
           codingDifficultyLabel(problem.difficulty),
           pattern?.title ?? problem.pattern,
         ]}
-        meta={`LeetCode ${problem.leetcode.number}`}
+        meta={
+          problem.leetcode &&
+          `LeetCode ${problem.leetcode.number}${problem.leetcode.premium ? " · Premium" : ""}`
+        }
       >
         <div className="flex flex-wrap gap-2">
           <ProgressActions id={problem.id} />
           <ThinkFirstToggle />
-          <Button variant="outline" size="sm" asChild>
-            <a href={problem.leetcode.url} target="_blank" rel="noreferrer">
-              <ExternalLink aria-hidden="true" />
-              Solve on LeetCode
-              <span className="sr-only"> (opens in a new tab)</span>
-            </a>
-          </Button>
+          {problem.leetcode && (
+            <Button variant="outline" size="sm" asChild>
+              <a href={problem.leetcode.url} target="_blank" rel="noreferrer">
+                <ExternalLink aria-hidden="true" />
+                Solve on LeetCode
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </Button>
+          )}
         </div>
       </ItemHeader>
 
@@ -159,7 +164,9 @@ export default async function CodingProblemPage({
         <MDXContent code={problem.body} components={components} />
       </div>
 
-      <ApproachTable approaches={problem.approaches} />
+      {problem.approaches.length > 1 && (
+        <ApproachTable approaches={problem.approaches} />
+      )}
 
       <RelatedContent
         related={content.getCodingProblemsByIds(problem.related)}

@@ -1,0 +1,40 @@
+id: dp-stocks
+title: Dynamic programming on stocks
+summary: One state machine (holding or not, transactions left) solves every stock-trading variant.
+problems:
+  - id: best-time-to-buy-and-sell-stock
+    title: Best Time to Buy and Sell Stock
+    difficulty: easy
+    leetcode:
+      number: 121
+      url: https://leetcode.com/problems/best-time-to-buy-and-sell-stock/
+  - id: best-time-to-buy-and-sell-stock-ii
+    title: Best Time to Buy and Sell Stock II
+    difficulty: medium
+    leetcode:
+      number: 122
+      url: https://leetcode.com/problems/best-time-to-buy-and-sell-stock-ii/
+  - id: best-time-to-buy-and-sell-stock-iii
+    title: Best Time to Buy and Sell Stock III
+    difficulty: hard
+    leetcode:
+      number: 123
+      url: https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iii/
+  - id: best-time-to-buy-and-sell-stock-iv
+    title: Best Time to Buy and Sell Stock IV
+    difficulty: hard
+    leetcode:
+      number: 188
+      url: https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iv/
+  - id: best-time-to-buy-and-sell-stock-with-cooldown
+    title: Best Time to Buy and Sell Stock with Cooldown
+    difficulty: medium
+    leetcode:
+      number: 309
+      url: https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown/
+  - id: best-time-to-buy-and-sell-stock-with-transaction-fee
+    title: Best Time to Buy and Sell Stock with Transaction Fee
+    difficulty: medium
+    leetcode:
+      number: 714
+      url: https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-transaction-fee/

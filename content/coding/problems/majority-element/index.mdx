@@ -1,0 +1,157 @@
+---
+id: majority-element
+type: coding-problem
+title: Majority Element
+summary: Find the value that fills more than half an array with Boyer–Moore voting, in one pass and constant space.
+difficulty: easy
+pattern: arrays
+tags: [array, counting, boyer-moore]
+leetcode:
+  number: 169
+  url: https://leetcode.com/problems/majority-element/
+approaches:
+  - id: brute-force
+    name: Count each value
+    time: O(n²)
+    space: O(1)
+  - id: better
+    name: Hash map of counts
+    time: O(n)
+    space: O(n)
+  - id: optimal
+    name: Boyer–Moore voting
+    time: O(n)
+    space: O(1)
+related: [majority-element-ii]
+status: draft
+authors: [akshay]
+updated: 2026-12-31
+---
+
+## Problem statement
+
+You get an array `nums` of size `n`. Return the **majority element**: the value that appears more than `⌊n / 2⌋` times. One is guaranteed to exist.
+
+## Examples
+
+**Example 1**
+
+- Input: `nums = [3, 2, 3]`
+- Output: `3`
+
+**Example 2**
+
+- Input: `nums = [2, 2, 1, 1, 1, 2, 2]`
+- Output: `2`
+- Why: `2` appears 4 times, more than `⌊7 / 2⌋ = 3`.
+
+## Constraints
+
+- `1 ≤ n ≤ 5 × 10⁴`
+- `-10⁹ ≤ nums[i] ≤ 10⁹`
+- A majority element always exists.
+
+## How to approach it
+
+Counting every value with a hash map is the natural first answer. The interesting part is the follow-up: can you do it in O(1) extra space?
+
+<ThinkFirst
+  question="Suppose you repeatedly delete two different values from the array. Can the majority element ever lose its majority?"
+  hints={["Each deletion removes at most one copy of the majority, but also one other element."]}
+>
+
+No. Each such deletion removes at most one copy of the majority and at least one non-majority element, so the majority still has more copies than everything else combined. Boyer–Moore voting does these cancellations on the fly with one candidate and a counter.
+
+</ThinkFirst>
+
+## Brute force
+
+### Intuition
+
+For each element, count how many times it appears. Return the first one whose count exceeds `n / 2`.
+
+### Algorithm
+
+1. For each `x` in `nums`:
+   1. Count the occurrences of `x` in `nums`.
+   2. If the count is greater than `n / 2`, return `x`.
+
+### Code
+
+<Solution approach="brute-force" />
+
+### Complexity
+
+- **Time: O(n²).**
+- **Space: O(1).**
+
+## Better
+
+### Intuition
+
+Count all values in one pass with a hash map, and stop as soon as some count passes `n / 2`.
+
+### Algorithm
+
+1. For each `x`, increment `count[x]`.
+2. If `count[x] > n / 2`, return `x`.
+
+### Code
+
+<Solution approach="better" />
+
+### Complexity
+
+- **Time: O(n).**
+- **Space: O(n)** for the map in the worst case.
+
+## Optimal
+
+### Intuition
+
+Pair off different values and cancel them. Keep a `candidate` and a `count`. A matching element votes for the candidate; a different one cancels a vote. When the count drops to zero, the next element becomes the new candidate. Because the majority outnumbers everything else combined, it's the one left standing.
+
+### Algorithm
+
+1. Set `count = 0`.
+2. For each `x`:
+   1. If `count == 0`, set `candidate = x`.
+   2. Add one to `count` if `x == candidate`, otherwise subtract one.
+3. Return `candidate`.
+
+### Code
+
+<Solution approach="optimal" />
+
+### Complexity
+
+- **Time: O(n).** One pass.
+- **Space: O(1).** A candidate and a counter.
+
+## Worked example
+
+`nums = [2, 2, 1, 1, 1, 2, 2]`:
+
+| `x` | `candidate` | `count` |
+| --- | ----------- | ------- |
+| 2   | 2           | 1       |
+| 2   | 2           | 2       |
+| 1   | 2           | 1       |
+| 1   | 2           | 0       |
+| 1   | 1           | 1       |
+| 2   | 1           | 0       |
+| 2   | 2           | 1       |
+
+The candidate changes along the way, but the majority, `2`, ends on top.
+
+## Edge cases & common mistakes
+
+- **No guarantee.** Boyer–Moore always returns _some_ candidate. If a majority might not exist, make a second pass to count the candidate and confirm it.
+- **Checking `count == 0` after updating.** Reset the candidate _before_ voting, or the first element after a reset is counted against itself.
+- **Sorting.** `sort(nums)[n / 2]` is a correct O(n log n) answer, since the majority always covers the middle position. Worth mentioning, but it isn't optimal.
+
+## Follow-up questions
+
+- **Elements appearing more than `n / 3` times** (Majority Element II). At most two can exist; run Boyer–Moore with two candidates, then verify both.
+- **More than `n / k` times.** Keep `k − 1` candidates (the Misra–Gries algorithm), then verify.
+- **The data is a stream.** Boyer–Moore works unchanged; verification would need a second pass.

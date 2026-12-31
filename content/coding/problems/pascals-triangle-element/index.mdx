@@ -1,0 +1,120 @@
+---
+id: pascals-triangle-element
+type: coding-problem
+title: Value at a position in Pascal's triangle
+summary: Compute one entry of Pascal's triangle as a binomial coefficient in O(c) time, without building any rows.
+difficulty: easy
+pattern: arrays
+tags: [math, combinatorics]
+approaches:
+  - id: brute-force
+    name: Build rows up to r
+    time: O(r²)
+    space: O(r)
+  - id: optimal
+    name: Multiplicative binomial formula
+    time: O(min(c, r − c))
+    space: O(1)
+related: [pascals-triangle, pascals-triangle-ii]
+status: draft
+authors: [akshay]
+updated: 2026-12-31
+---
+
+## Problem statement
+
+You get two integers `r` and `c`, both counted from 1. Return the entry in row `r`, column `c` of Pascal's triangle. Row 1 is `[1]`, row 2 is `[1, 1]`, row 3 is `[1, 2, 1]`, and so on.
+
+## Examples
+
+**Example 1**
+
+- Input: `r = 5`, `c = 3`
+- Output: `6`
+- Why: row 5 is `[1, 4, 6, 4, 1]`.
+
+**Example 2**
+
+- Input: `r = 1`, `c = 1`
+- Output: `1`
+
+## Constraints
+
+- `1 ≤ c ≤ r ≤ 30`
+
+## How to approach it
+
+You could build rows until you reach row `r`, but the entry has a closed form: with 1-based positions, it's the binomial coefficient `C(r − 1, c − 1)`.
+
+<ThinkFirst
+  question="How do you compute C(n, k) without factorials, which overflow quickly?"
+  hints={["C(n, k) = n/1 × (n − 1)/2 × … × (n − k + 1)/k.", "Does multiplying then dividing at each step keep the value an integer?"]}
+>
+
+Multiply and divide step by step: `value = value × (n − i) / (i + 1)` for `i` from `0` to `k − 1`. After step `i`, `value` equals `C(n, i + 1)`, which is an integer, so the division is exact. Using `k = min(k, n − k)` halves the work, since `C(n, k) = C(n, n − k)`.
+
+</ThinkFirst>
+
+## Brute force
+
+### Intuition
+
+Generate rows one at a time, each from the previous one, until you reach row `r`, then read column `c`.
+
+### Algorithm
+
+1. Start with `row = [1]`.
+2. Grow it `r − 1` times, updating right to left as in Pascal's Triangle II.
+3. Return `row[c − 1]`.
+
+### Code
+
+<Solution approach="brute-force" />
+
+### Complexity
+
+- **Time: O(r²).**
+- **Space: O(r)** for one row.
+
+## Optimal
+
+### Intuition
+
+Compute `C(n, k)` with `n = r − 1` and `k = c − 1` directly, one factor at a time, and use the symmetric side when it's shorter.
+
+### Algorithm
+
+1. Set `n = r − 1`, `k = min(c − 1, n − (c − 1))`, and `value = 1`.
+2. For `i` from `0` to `k − 1`, set `value = value × (n − i) / (i + 1)`.
+3. Return `value`.
+
+### Code
+
+<Solution approach="optimal" />
+
+### Complexity
+
+- **Time: O(min(c, r − c)).**
+- **Space: O(1).**
+
+## Worked example
+
+`r = 5`, `c = 3`, so `n = 4` and `k = min(2, 2) = 2`:
+
+| `i` | `value × (n − i) / (i + 1)` | `value` |
+| --- | --------------------------- | ------- |
+| —   | Start                       | 1       |
+| 0   | `1 × 4 / 1`                 | 4       |
+| 1   | `4 × 3 / 2`                 | 6       |
+
+## Edge cases & common mistakes
+
+- **Off-by-one between 1-based input and `C(n, k)`.** Row `r`, column `c` is `C(r − 1, c − 1)`.
+- **Dividing before multiplying.** `4 / 2 × 3` happens to work here, but `3 / 2` truncates in general. Multiply first.
+- **Overflow.** `C(29, 14)` is about 7.8 × 10⁷, but the intermediate product is larger. Use 64-bit integers.
+
+## Follow-up questions
+
+- **Many queries.** Precompute factorials and inverse factorials modulo a prime, then answer each `C(n, k) mod p` in O(1).
+- **Very large `n` with a small prime modulus.** Use Lucas' theorem.
+- **Print the whole row `r`.** See Pascal's Triangle II.
