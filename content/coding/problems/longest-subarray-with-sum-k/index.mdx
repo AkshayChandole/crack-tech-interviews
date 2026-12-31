@@ -1,0 +1,140 @@
+---
+id: longest-subarray-with-sum-k
+type: coding-problem
+title: Longest subarray with sum K
+summary: Find the longest contiguous subarray summing to k, negatives allowed, by storing the first index of each prefix sum.
+difficulty: medium
+pattern: hashing
+tags: [array, hash-map, prefix-sum]
+leetcode:
+  number: 325
+  url: https://leetcode.com/problems/maximum-size-subarray-sum-equals-k/
+  premium: true
+approaches:
+  - id: brute-force
+    name: Try every start with a running sum
+    time: O(n²)
+    space: O(1)
+  - id: optimal
+    name: Prefix sums with first-seen indices
+    time: O(n)
+    space: O(n)
+related: [subarray-sum-equals-k, count-subarrays-with-xor-k, maximum-subarray]
+status: draft
+authors: [akshay]
+updated: 2026-12-31
+---
+
+## Problem statement
+
+You get an array of integers `nums`, which may include negatives and zeros, and an integer `k`. Return the length of the longest contiguous subarray whose elements sum to `k`, or `0` if there's none.
+
+## Examples
+
+**Example 1**
+
+- Input: `nums = [1, -1, 5, -2, 3]`, `k = 3`
+- Output: `4`
+- Why: `[1, -1, 5, -2]` sums to 3.
+
+**Example 2**
+
+- Input: `nums = [-2, -1, 2, 1]`, `k = 1`
+- Output: `2`
+- Why: `[-1, 2]` sums to 1.
+
+## Constraints
+
+- `1 ≤ nums.length ≤ 2 × 10⁵`
+- `-10⁴ ≤ nums[i] ≤ 10⁴`
+- `-10⁹ ≤ k ≤ 10⁹`
+
+## How to approach it
+
+A subarray sum is a difference of two prefix sums: if `prefix[j]` is the sum of the first `j` elements, then `nums[i..j−1]` sums to `prefix[j] − prefix[i]`. So "a subarray ending here sums to `k`" means "some earlier prefix equals `prefix − k`".
+
+<ThinkFirst
+  question="When the same prefix sum appears at several indices, which one should the map keep to get the longest subarray?"
+  hints={["The subarray runs from just after the stored index to the current one."]}
+>
+
+The **first** one. An earlier start gives a longer subarray, so store a prefix sum only the first time you see it and never overwrite it.
+
+</ThinkFirst>
+
+<Callout type="tip" title="Only positives? Use a sliding window">
+
+If every element is positive, the window sum only grows as it widens, so two pointers solve it in O(n) time and O(1) space. Negatives break that, which is why this version needs the hash map. Ask which case you're in.
+
+</Callout>
+
+## Brute force
+
+### Intuition
+
+Try every start `i`. Extend the end `j` one step at a time, keeping a running sum, and record the length whenever it equals `k`.
+
+### Algorithm
+
+1. For each `i`: set `sum = 0`; for each `j ≥ i`, add `nums[j]`; if `sum == k`, update `longest` with `j − i + 1`.
+2. Return `longest`.
+
+### Code
+
+<Solution approach="brute-force" />
+
+### Complexity
+
+- **Time: O(n²).**
+- **Space: O(1).**
+
+## Optimal
+
+### Intuition
+
+Walk once, keeping the running prefix sum. If `prefix − k` was seen before at index `i`, the subarray after `i` up to here sums to `k`. Store each prefix sum's first index, with the empty prefix `0` at index `−1`.
+
+### Algorithm
+
+1. `first = {0: −1}`, `prefix = 0`, `longest = 0`.
+2. For each index `j`:
+   1. `prefix += nums[j]`.
+   2. If `prefix − k` is in `first`, update `longest` with `j − first[prefix − k]`.
+   3. If `prefix` isn't in `first` yet, store `first[prefix] = j`.
+3. Return `longest`.
+
+### Code
+
+<Solution approach="optimal" />
+
+### Complexity
+
+- **Time: O(n)** on average.
+- **Space: O(n)** for the map.
+
+## Worked example
+
+`nums = [1, -1, 5, -2, 3]`, `k = 3`:
+
+| `j` | `nums[j]` | `prefix` | `prefix − k` found at | Length | `first` after                |
+| --- | --------- | -------- | --------------------- | ------ | ---------------------------- |
+| 0   | 1         | 1        | —                     | —      | `{0: −1, 1: 0}`              |
+| 1   | −1        | 0        | —                     | —      | unchanged (0 already stored) |
+| 2   | 5         | 5        | —                     | —      | adds `5: 2`                  |
+| 3   | −2        | 3        | `0` at −1             | 4      | adds `3: 3`                  |
+| 4   | 3         | 6        | `3` at 3              | 1      | adds `6: 4`                  |
+
+Answer: `4`.
+
+## Edge cases & common mistakes
+
+- **Forgetting `{0: −1}`.** Subarrays that start at index 0 would be missed.
+- **Overwriting earlier indices.** Storing the latest index finds the _shortest_ subarray, not the longest.
+- **Overflow.** `2 × 10⁵` elements of `10⁴` exceed a 32-bit int; use a 64-bit prefix sum.
+- **Using a sliding window with negatives.** It silently gives wrong answers.
+
+## Follow-up questions
+
+- **Count the subarrays instead.** Store counts, not first indices (see Subarray Sum Equals K).
+- **All elements positive.** Sliding window, O(1) space.
+- **Longest subarray with equal 0s and 1s** (LeetCode 525). Map 0 to −1 and look for sum 0.

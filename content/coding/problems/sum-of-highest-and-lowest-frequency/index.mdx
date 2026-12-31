@@ -1,0 +1,125 @@
+---
+id: sum-of-highest-and-lowest-frequency
+type: coding-problem
+title: Sum of the highest and lowest frequencies
+summary: Add the largest and smallest counts of any value in the array, using a hash map of counts.
+difficulty: easy
+pattern: hashing
+tags: [array, hash-map, counting]
+approaches:
+  - id: brute-force
+    name: Count each element with a nested loop
+    time: O(n²)
+    space: O(1)
+  - id: optimal
+    name: Count with a hash map
+    time: O(n)
+    space: O(n)
+related: [highest-frequency-element, second-highest-frequency-element]
+status: draft
+authors: [akshay]
+updated: 2026-12-31
+---
+
+## Problem statement
+
+You get a non-empty array of integers `nums`. Let the **frequency** of a value be the number of times it occurs. Return the sum of the highest and the lowest frequency among the values in `nums`.
+
+## Examples
+
+**Example 1**
+
+- Input: `nums = [1, 2, 2, 3, 3, 3]`
+- Output: `4`
+- Why: the highest frequency is 3 (value `3`) and the lowest is 1 (value `1`).
+
+**Example 2**
+
+- Input: `nums = [5, 5, 5, 5]`
+- Output: `8`
+- Why: there's only one value, so its frequency, 4, is both the highest and the lowest.
+
+## Constraints
+
+- `1 ≤ nums.length ≤ 10⁵`
+- `-10⁴ ≤ nums[i] ≤ 10⁴`
+
+## How to approach it
+
+The answer only needs two numbers from the table of counts: its maximum and its minimum. Build the table, then scan it once.
+
+<ThinkFirst
+  question="Why can't you compute the lowest frequency while still counting, in the same pass?"
+  hints={["A count is only final once the whole array has been read."]}
+>
+
+Counts keep growing until the last element. A value that looks rare halfway through may turn out to be the most common. Finish counting first, then take the minimum and maximum.
+
+</ThinkFirst>
+
+## Brute force
+
+### Intuition
+
+Count every element by scanning the array, and track the largest and smallest count seen.
+
+### Algorithm
+
+1. Set `highest = 0`, `lowest = n`.
+2. For each `i`, count the indices `j` with `nums[j] == nums[i]` as `c`.
+3. Update `highest = max(highest, c)` and `lowest = min(lowest, c)`.
+4. Return `highest + lowest`.
+
+### Code
+
+<Solution approach="brute-force" />
+
+### Complexity
+
+- **Time: O(n²).**
+- **Space: O(1).**
+
+## Optimal
+
+### Intuition
+
+Count each value once in a hash map, then take the maximum and minimum of the map's counts.
+
+### Algorithm
+
+1. For each `x`, increment `count[x]`.
+2. Scan the counts for the largest and smallest.
+3. Return their sum.
+
+### Code
+
+<Solution approach="optimal" />
+
+### Complexity
+
+- **Time: O(n)** on average.
+- **Space: O(n)** for the map.
+
+## Worked example
+
+`nums = [7, 7, 8, 9, 9, 9]`:
+
+| Value | Count | `highest` | `lowest` |
+| ----- | ----- | --------- | -------- |
+| 7     | 2     | 2         | 2        |
+| 8     | 1     | 2         | 1        |
+| 9     | 3     | 3         | 1        |
+
+Answer: `3 + 1 = 4`.
+
+## Edge cases & common mistakes
+
+- **Only one distinct value.** Its frequency counts as both, so the answer is twice the array length.
+- **Initializing `lowest` to 0.** No count is below 1, so `lowest` would never change. Start at `n` (or infinity).
+- **Taking the min while counting.** Counts aren't final until the pass ends.
+
+## Follow-up questions
+
+- **Return the values, not the counts.** Keep the value alongside each extreme, and decide a tie rule.
+- **Very large value ranges.** The hash map still works; a counting array would not.
+- **Sorted input.** Count runs of equal values with O(1) extra space.

@@ -1,0 +1,138 @@
+---
+id: highest-frequency-element
+type: coding-problem
+title: Most frequent element in an array
+summary: Find the value that appears most often, breaking ties by the smaller value, by counting with a hash map in one pass.
+difficulty: easy
+pattern: hashing
+tags: [array, hash-map, counting]
+approaches:
+  - id: brute-force
+    name: Count each element with a nested loop
+    time: O(n²)
+    space: O(1)
+  - id: optimal
+    name: Count with a hash map
+    time: O(n)
+    space: O(n)
+related:
+  [
+    second-highest-frequency-element,
+    sum-of-highest-and-lowest-frequency,
+    majority-element,
+  ]
+status: draft
+authors: [akshay]
+updated: 2026-12-31
+---
+
+## Problem statement
+
+You get a non-empty array of integers `nums`. Return the value that occurs the most times.
+
+If several values share the highest count, return the **smallest** of them.
+
+## Examples
+
+**Example 1**
+
+- Input: `nums = [1, 2, 2, 3, 3, 3]`
+- Output: `3`
+- Why: `3` appears three times; no other value appears more than twice.
+
+**Example 2**
+
+- Input: `nums = [4, 4, 5, 5, 6]`
+- Output: `4`
+- Why: `4` and `5` both appear twice; `4` is smaller.
+
+## Constraints
+
+- `1 ≤ nums.length ≤ 10⁵`
+- `-10⁴ ≤ nums[i] ≤ 10⁴`
+
+## How to approach it
+
+The answer depends only on how many times each value occurs, so the real task is building a table of counts. Once you have it, picking the winner is one scan.
+
+<ThinkFirst
+  question="How do you get every value's count without rescanning the array for each one?"
+  hints={["Walk the array once and keep a running tally per value."]}
+>
+
+A hash map from value to count. Increment `count[x]` for each element, then scan the map for the largest count, preferring the smaller value on ties.
+
+</ThinkFirst>
+
+## Brute force
+
+### Intuition
+
+For each element, count how many times its value occurs by scanning the whole array. Keep the best value seen so far.
+
+### Algorithm
+
+1. Set `best = nums[0]`, `bestCount = 0`.
+2. For each `i`, count the indices `j` with `nums[j] == nums[i]`.
+3. If the count beats `bestCount`, or ties it with a smaller value, update `best` and `bestCount`.
+4. Return `best`.
+
+### Code
+
+<Solution approach="brute-force" />
+
+### Complexity
+
+- **Time: O(n²).** A full scan for each of the `n` elements.
+- **Space: O(1).**
+
+## Optimal
+
+### Intuition
+
+The brute force recounts the same value every time it appears. Count every value once in a hash map, then pick the winner from the map.
+
+### Algorithm
+
+1. For each `x` in `nums`, increment `count[x]`.
+2. Scan the map: keep the value with the largest count, and on a tie the smaller value.
+3. Return that value.
+
+### Code
+
+<Solution approach="optimal" />
+
+### Complexity
+
+- **Time: O(n)** on average: one pass to count, one pass over at most `n` distinct values.
+- **Space: O(n)** for the map, when every value is distinct.
+
+<Callout type="tip" title="A bounded range allows an array">
+
+Here values lie in `[-10⁴, 10⁴]`, so an array of `2 × 10⁴ + 1` counters indexed by `x + 10⁴` works too, with no hashing. Mention it: interviewers like seeing you use the constraints.
+
+</Callout>
+
+## Worked example
+
+`nums = [4, 4, 5, 5, 6]`:
+
+| Value | Count | Best so far | Why                     |
+| ----- | ----- | ----------- | ----------------------- |
+| 4     | 2     | 4           | First value             |
+| 5     | 2     | 4           | Ties with 4, but larger |
+| 6     | 1     | 4           | Lower count             |
+
+Answer: `4`.
+
+## Edge cases & common mistakes
+
+- **Ignoring the tie rule.** A hash map has no order, so "the first maximum you see" is arbitrary. Compare values explicitly on ties.
+- **Single element.** The answer is that element.
+- **Starting `bestCount` at a count that can't lose.** Initialize to `0` so the first element always wins.
+
+## Follow-up questions
+
+- **The second most frequent element.** See Second most frequent element in an array.
+- **The top k frequent elements** (LeetCode 347). Use a min-heap of size k over the counts, or bucket sort by count for O(n).
+- **A value that occurs more than n / 2 times.** Boyer–Moore voting finds it in O(1) space (see Majority Element).
