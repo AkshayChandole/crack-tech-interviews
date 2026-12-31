@@ -2,24 +2,9 @@ id: sorting
 title: Sorting algorithms
 summary: The classic sorts, written from scratch, with when each one is the right tool.
 problems:
-  - id: selection-sort
-    title: Selection sort
-    difficulty: easy
-  - id: bubble-sort
-    title: Bubble sort
-    difficulty: easy
-  - id: insertion-sort
-    title: Insertion sort
-    difficulty: easy
-  - id: merge-sort
-    title: Merge sort
-    difficulty: medium
-    leetcode:
-      number: 912
-      url: https://leetcode.com/problems/sort-an-array/
-  - id: quick-sort
-    title: Quick sort
-    difficulty: medium
-  - id: heap-sort
-    title: Heap sort
-    difficulty: medium
+  - selection-sort
+  - bubble-sort
+  - insertion-sort
+  - merge-sort
+  - quick-sort
+  - heap-sort

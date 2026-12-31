@@ -133,12 +133,11 @@ test("coding hub groups problems by pattern and filters them", async ({
       .getByRole("link", { name: /Two Sum/ }),
   ).toBeVisible();
   // Planned problems are listed but don't link to a page yet.
-  const sorting = page.getByRole("region", { name: "Sorting algorithms" });
-  await expect(sorting.getByText("Quick sort", { exact: true })).toBeVisible();
-  await expect(sorting.getByRole("link", { name: /Quick sort/ })).toHaveCount(
-    0,
-  );
-  await expect(sorting.getByText("Coming soon").first()).toBeVisible();
+  const tries = page.getByRole("region", { name: "Tries" });
+  const planned = "Count distinct substrings of a string";
+  await expect(tries.getByText(planned, { exact: true })).toBeVisible();
+  await expect(tries.getByRole("link", { name: planned })).toHaveCount(0);
+  await expect(tries.getByText("Coming soon").first()).toBeVisible();
 
   // Written problems link to their page.
   await expect(
