@@ -1,0 +1,84 @@
+id: binary-search-trees
+title: Binary search trees
+summary: Use the ordering invariant to search, insert, delete, and validate in O(height).
+problems:
+  - id: search-in-a-binary-search-tree
+    title: Search in a Binary Search Tree
+    difficulty: easy
+    leetcode:
+      number: 700
+      url: https://leetcode.com/problems/search-in-a-binary-search-tree/
+  - id: min-and-max-in-bst
+    title: Minimum and maximum in a BST
+    difficulty: easy
+  - id: floor-and-ceil-in-bst
+    title: Floor and ceil in a BST
+    difficulty: medium
+  - id: insert-into-a-binary-search-tree
+    title: Insert into a Binary Search Tree
+    difficulty: medium
+    leetcode:
+      number: 701
+      url: https://leetcode.com/problems/insert-into-a-binary-search-tree/
+  - id: delete-node-in-a-bst
+    title: Delete Node in a BST
+    difficulty: medium
+    leetcode:
+      number: 450
+      url: https://leetcode.com/problems/delete-node-in-a-bst/
+  - id: kth-smallest-element-in-a-bst
+    title: Kth Smallest Element in a BST
+    difficulty: medium
+    leetcode:
+      number: 230
+      url: https://leetcode.com/problems/kth-smallest-element-in-a-bst/
+  - id: validate-binary-search-tree
+    title: Validate Binary Search Tree
+    difficulty: medium
+    leetcode:
+      number: 98
+      url: https://leetcode.com/problems/validate-binary-search-tree/
+  - id: lowest-common-ancestor-of-a-binary-search-tree
+    title: Lowest Common Ancestor of a Binary Search Tree
+    difficulty: medium
+    leetcode:
+      number: 235
+      url: https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/
+  - id: construct-binary-search-tree-from-preorder-traversal
+    title: Construct Binary Search Tree from Preorder Traversal
+    difficulty: medium
+    leetcode:
+      number: 1008
+      url: https://leetcode.com/problems/construct-binary-search-tree-from-preorder-traversal/
+  - id: inorder-successor-in-bst
+    title: Inorder Successor in BST
+    difficulty: medium
+    leetcode:
+      number: 285
+      url: https://leetcode.com/problems/inorder-successor-in-bst/
+      premium: true
+  - id: binary-search-tree-iterator
+    title: Binary Search Tree Iterator
+    difficulty: medium
+    leetcode:
+      number: 173
+      url: https://leetcode.com/problems/binary-search-tree-iterator/
+  - id: two-sum-iv-input-is-a-bst
+    title: Two Sum IV - Input is a BST
+    difficulty: easy
+    leetcode:
+      number: 653
+      url: https://leetcode.com/problems/two-sum-iv-input-is-a-bst/
+  - id: recover-binary-search-tree
+    title: Recover Binary Search Tree
+    difficulty: medium
+    leetcode:
+      number: 99
+      url: https://leetcode.com/problems/recover-binary-search-tree/
+  - id: largest-bst-subtree
+    title: Largest BST Subtree
+    difficulty: medium
+    leetcode:
+      number: 333
+      url: https://leetcode.com/problems/largest-bst-subtree/
+      premium: true

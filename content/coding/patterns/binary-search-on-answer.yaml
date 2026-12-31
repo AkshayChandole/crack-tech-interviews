@@ -1,0 +1,62 @@
+id: binary-search-on-answer
+title: Binary search on the answer
+summary: When the answer is monotonic, binary search over possible answers instead of over an array.
+problems:
+  - id: sqrtx
+    title: Sqrt(x)
+    difficulty: easy
+    leetcode:
+      number: 69
+      url: https://leetcode.com/problems/sqrtx/
+  - id: nth-root-of-a-number
+    title: N-th root of a number
+    difficulty: medium
+  - id: find-the-smallest-divisor-given-a-threshold
+    title: Find the Smallest Divisor Given a Threshold
+    difficulty: medium
+    leetcode:
+      number: 1283
+      url: https://leetcode.com/problems/find-the-smallest-divisor-given-a-threshold/
+  - id: koko-eating-bananas
+    title: Koko Eating Bananas
+    difficulty: medium
+    leetcode:
+      number: 875
+      url: https://leetcode.com/problems/koko-eating-bananas/
+  - id: minimum-number-of-days-to-make-m-bouquets
+    title: Minimum Number of Days to Make m Bouquets
+    difficulty: medium
+    leetcode:
+      number: 1482
+      url: https://leetcode.com/problems/minimum-number-of-days-to-make-m-bouquets/
+  - id: capacity-to-ship-packages-within-d-days
+    title: Capacity To Ship Packages Within D Days
+    difficulty: medium
+    leetcode:
+      number: 1011
+      url: https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/
+  - id: kth-missing-positive-number
+    title: Kth Missing Positive Number
+    difficulty: easy
+    leetcode:
+      number: 1539
+      url: https://leetcode.com/problems/kth-missing-positive-number/
+  - id: magnetic-force-between-two-balls
+    title: Magnetic Force Between Two Balls
+    difficulty: medium
+    leetcode:
+      number: 1552
+      url: https://leetcode.com/problems/magnetic-force-between-two-balls/
+  - id: split-array-largest-sum
+    title: Split Array Largest Sum
+    difficulty: hard
+    leetcode:
+      number: 410
+      url: https://leetcode.com/problems/split-array-largest-sum/
+  - id: minimize-max-distance-to-gas-station
+    title: Minimize Max Distance to Gas Station
+    difficulty: hard
+    leetcode:
+      number: 774
+      url: https://leetcode.com/problems/minimize-max-distance-to-gas-station/
+      premium: true

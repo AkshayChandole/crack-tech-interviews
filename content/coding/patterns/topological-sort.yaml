@@ -1,0 +1,41 @@
+id: topological-sort
+title: Directed graphs and topological sort
+summary: Order dependencies, detect cycles in directed graphs, and find the edges a network can't lose.
+problems:
+  - id: course-schedule
+    title: Course Schedule
+    difficulty: medium
+    leetcode:
+      number: 207
+      url: https://leetcode.com/problems/course-schedule/
+  - id: course-schedule-ii
+    title: Course Schedule II
+    difficulty: medium
+    leetcode:
+      number: 210
+      url: https://leetcode.com/problems/course-schedule-ii/
+  - id: find-eventual-safe-states
+    title: Find Eventual Safe States
+    difficulty: medium
+    leetcode:
+      number: 802
+      url: https://leetcode.com/problems/find-eventual-safe-states/
+  - id: alien-dictionary
+    title: Alien Dictionary
+    difficulty: hard
+    leetcode:
+      number: 269
+      url: https://leetcode.com/problems/alien-dictionary/
+      premium: true
+  - id: strongly-connected-components
+    title: Strongly connected components (Kosaraju)
+    difficulty: hard
+  - id: critical-connections-in-a-network
+    title: Critical Connections in a Network
+    difficulty: hard
+    leetcode:
+      number: 1192
+      url: https://leetcode.com/problems/critical-connections-in-a-network/
+  - id: articulation-points
+    title: Articulation points in a graph
+    difficulty: hard

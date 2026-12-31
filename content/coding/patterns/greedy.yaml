@@ -1,0 +1,73 @@
+id: greedy
+title: Greedy algorithms
+summary: Make the locally best choice and prove it never hurts, from coins to intervals.
+problems:
+  - id: assign-cookies
+    title: Assign Cookies
+    difficulty: easy
+    leetcode:
+      number: 455
+      url: https://leetcode.com/problems/assign-cookies/
+  - id: lemonade-change
+    title: Lemonade Change
+    difficulty: easy
+    leetcode:
+      number: 860
+      url: https://leetcode.com/problems/lemonade-change/
+  - id: fractional-knapsack
+    title: Fractional knapsack
+    difficulty: medium
+  - id: jump-game
+    title: Jump Game
+    difficulty: medium
+    leetcode:
+      number: 55
+      url: https://leetcode.com/problems/jump-game/
+  - id: jump-game-ii
+    title: Jump Game II
+    difficulty: medium
+    leetcode:
+      number: 45
+      url: https://leetcode.com/problems/jump-game-ii/
+  - id: shortest-job-first
+    title: Shortest job first scheduling
+    difficulty: easy
+  - id: job-sequencing
+    title: Job sequencing with deadlines
+    difficulty: medium
+  - id: non-overlapping-intervals
+    title: Non-overlapping Intervals
+    difficulty: medium
+    leetcode:
+      number: 435
+      url: https://leetcode.com/problems/non-overlapping-intervals/
+  - id: insert-interval
+    title: Insert Interval
+    difficulty: medium
+    leetcode:
+      number: 57
+      url: https://leetcode.com/problems/insert-interval/
+  - id: merge-intervals
+    title: Merge Intervals
+    difficulty: medium
+    leetcode:
+      number: 56
+      url: https://leetcode.com/problems/merge-intervals/
+  - id: minimum-platforms
+    title: Minimum platforms for a railway station
+    difficulty: medium
+    leetcode:
+      number: 2406
+      url: https://leetcode.com/problems/divide-intervals-into-minimum-number-of-groups/
+  - id: valid-parenthesis-string
+    title: Valid Parenthesis String
+    difficulty: medium
+    leetcode:
+      number: 678
+      url: https://leetcode.com/problems/valid-parenthesis-string/
+  - id: candy
+    title: Candy
+    difficulty: hard
+    leetcode:
+      number: 135
+      url: https://leetcode.com/problems/candy/

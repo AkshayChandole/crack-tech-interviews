@@ -1,0 +1,61 @@
+id: bit-manipulation
+title: Bit manipulation
+summary: "Masks, shifts, and XOR: constant-space tricks that turn up in surprising places."
+problems:
+  - id: check-ith-bit
+    title: Check whether the i-th bit is set
+    difficulty: easy
+  - id: check-odd-with-bits
+    title: Check whether a number is odd using bits
+    difficulty: easy
+  - id: power-of-two
+    title: Power of Two
+    difficulty: easy
+    leetcode:
+      number: 231
+      url: https://leetcode.com/problems/power-of-two/
+  - id: number-of-1-bits
+    title: Number of 1 Bits
+    difficulty: easy
+    leetcode:
+      number: 191
+      url: https://leetcode.com/problems/number-of-1-bits/
+  - id: set-rightmost-unset-bit
+    title: Set the rightmost unset bit
+    difficulty: easy
+  - id: swap-without-temp
+    title: Swap two numbers without a temporary variable
+    difficulty: easy
+  - id: minimum-bit-flips-to-convert-number
+    title: Minimum Bit Flips to Convert Number
+    difficulty: easy
+    leetcode:
+      number: 2220
+      url: https://leetcode.com/problems/minimum-bit-flips-to-convert-number/
+  - id: single-number
+    title: Single Number
+    difficulty: easy
+    leetcode:
+      number: 136
+      url: https://leetcode.com/problems/single-number/
+  - id: single-number-ii
+    title: Single Number II
+    difficulty: medium
+    leetcode:
+      number: 137
+      url: https://leetcode.com/problems/single-number-ii/
+  - id: single-number-iii
+    title: Single Number III
+    difficulty: medium
+    leetcode:
+      number: 260
+      url: https://leetcode.com/problems/single-number-iii/
+  - id: divide-two-integers
+    title: Divide Two Integers
+    difficulty: medium
+    leetcode:
+      number: 29
+      url: https://leetcode.com/problems/divide-two-integers/
+  - id: xor-of-range
+    title: XOR of all numbers in a range
+    difficulty: medium

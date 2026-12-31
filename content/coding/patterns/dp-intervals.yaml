@@ -1,0 +1,34 @@
+id: dp-intervals
+title: Interval and partition DP
+summary: "Try every split point of a range: matrix chains, balloons, and partitioning problems."
+problems:
+  - id: matrix-chain-multiplication
+    title: Matrix chain multiplication
+    difficulty: hard
+  - id: minimum-cost-to-cut-a-stick
+    title: Minimum Cost to Cut a Stick
+    difficulty: hard
+    leetcode:
+      number: 1547
+      url: https://leetcode.com/problems/minimum-cost-to-cut-a-stick/
+  - id: burst-balloons
+    title: Burst Balloons
+    difficulty: hard
+    leetcode:
+      number: 312
+      url: https://leetcode.com/problems/burst-balloons/
+  - id: boolean-parenthesization
+    title: Ways to evaluate a boolean expression to true
+    difficulty: hard
+  - id: palindrome-partitioning-ii
+    title: Palindrome Partitioning II
+    difficulty: hard
+    leetcode:
+      number: 132
+      url: https://leetcode.com/problems/palindrome-partitioning-ii/
+  - id: partition-array-for-maximum-sum
+    title: Partition Array for Maximum Sum
+    difficulty: medium
+    leetcode:
+      number: 1043
+      url: https://leetcode.com/problems/partition-array-for-maximum-sum/

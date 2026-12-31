@@ -1,0 +1,28 @@
+id: string-algorithms
+title: String matching algorithms
+summary: Linear-time pattern matching with rolling hashes, the Z-function, and KMP.
+problems:
+  - id: rabin-karp
+    title: Rabin-Karp pattern matching
+    difficulty: medium
+  - id: z-function
+    title: Z-function pattern matching
+    difficulty: medium
+  - id: find-the-index-of-the-first-occurrence-in-a-string
+    title: Find the Index of the First Occurrence in a String
+    difficulty: easy
+    leetcode:
+      number: 28
+      url: https://leetcode.com/problems/find-the-index-of-the-first-occurrence-in-a-string/
+  - id: shortest-palindrome
+    title: Shortest Palindrome
+    difficulty: hard
+    leetcode:
+      number: 214
+      url: https://leetcode.com/problems/shortest-palindrome/
+  - id: longest-happy-prefix
+    title: Longest Happy Prefix
+    difficulty: hard
+    leetcode:
+      number: 1392
+      url: https://leetcode.com/problems/longest-happy-prefix/

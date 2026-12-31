@@ -1,0 +1,164 @@
+id: arrays
+title: Arrays
+summary: "Traversal, in-place updates, and matrix tricks: the foundation most other topics build on."
+problems:
+  - id: array-sum
+    title: Sum of an array
+    difficulty: easy
+  - id: count-odd-numbers
+    title: Count the odd numbers in an array
+    difficulty: easy
+  - id: check-if-array-is-sorted
+    title: Check whether an array is sorted
+    difficulty: easy
+  - id: reverse-an-array
+    title: Reverse an array
+    difficulty: easy
+  - id: linear-search
+    title: Linear search
+    difficulty: easy
+  - id: largest-element
+    title: Largest element in an array
+    difficulty: easy
+  - id: second-largest-element
+    title: Second largest element in an array
+    difficulty: easy
+  - id: max-consecutive-ones
+    title: Max Consecutive Ones
+    difficulty: easy
+    leetcode:
+      number: 485
+      url: https://leetcode.com/problems/max-consecutive-ones/
+  - id: rotate-array
+    title: Rotate Array
+    difficulty: medium
+    leetcode:
+      number: 189
+      url: https://leetcode.com/problems/rotate-array/
+  - id: move-zeroes
+    title: Move Zeroes
+    difficulty: easy
+    leetcode:
+      number: 283
+      url: https://leetcode.com/problems/move-zeroes/
+  - id: remove-duplicates-from-sorted-array
+    title: Remove Duplicates from Sorted Array
+    difficulty: easy
+    leetcode:
+      number: 26
+      url: https://leetcode.com/problems/remove-duplicates-from-sorted-array/
+  - id: missing-number
+    title: Missing Number
+    difficulty: easy
+    leetcode:
+      number: 268
+      url: https://leetcode.com/problems/missing-number/
+  - id: union-of-two-sorted-arrays
+    title: Union of two sorted arrays
+    difficulty: medium
+  - id: intersection-of-two-sorted-arrays
+    title: Intersection of two sorted arrays
+    difficulty: easy
+  - id: majority-element
+    title: Majority Element
+    difficulty: easy
+    leetcode:
+      number: 169
+      url: https://leetcode.com/problems/majority-element/
+  - id: majority-element-ii
+    title: Majority Element II
+    difficulty: medium
+    leetcode:
+      number: 229
+      url: https://leetcode.com/problems/majority-element-ii/
+  - id: leaders-in-an-array
+    title: Leaders in an array
+    difficulty: medium
+    leetcode:
+      number: 1762
+      url: https://leetcode.com/problems/buildings-with-an-ocean-view/
+      premium: true
+  - id: rearrange-array-elements-by-sign
+    title: Rearrange Array Elements by Sign
+    difficulty: medium
+    leetcode:
+      number: 2149
+      url: https://leetcode.com/problems/rearrange-array-elements-by-sign/
+  - id: spiral-matrix
+    title: Spiral Matrix
+    difficulty: medium
+    leetcode:
+      number: 54
+      url: https://leetcode.com/problems/spiral-matrix/
+  - id: pascals-triangle
+    title: Pascal's Triangle
+    difficulty: easy
+    leetcode:
+      number: 118
+      url: https://leetcode.com/problems/pascals-triangle/
+  - id: pascals-triangle-ii
+    title: Pascal's Triangle II
+    difficulty: easy
+    leetcode:
+      number: 119
+      url: https://leetcode.com/problems/pascals-triangle-ii/
+  - id: pascals-triangle-element
+    title: Value at a position in Pascal's triangle
+    difficulty: easy
+  - id: rotate-image
+    title: Rotate Image
+    difficulty: medium
+    leetcode:
+      number: 48
+      url: https://leetcode.com/problems/rotate-image/
+  - id: set-matrix-zeroes
+    title: Set Matrix Zeroes
+    difficulty: medium
+    leetcode:
+      number: 73
+      url: https://leetcode.com/problems/set-matrix-zeroes/
+  - id: sort-colors
+    title: Sort Colors
+    difficulty: medium
+    leetcode:
+      number: 75
+      url: https://leetcode.com/problems/sort-colors/
+  - id: maximum-subarray
+    title: Maximum Subarray
+    difficulty: medium
+    leetcode:
+      number: 53
+      url: https://leetcode.com/problems/maximum-subarray/
+  - id: maximum-product-subarray
+    title: Maximum Product Subarray
+    difficulty: medium
+    leetcode:
+      number: 152
+      url: https://leetcode.com/problems/maximum-product-subarray/
+  - id: next-permutation
+    title: Next Permutation
+    difficulty: medium
+    leetcode:
+      number: 31
+      url: https://leetcode.com/problems/next-permutation/
+  - id: set-mismatch
+    title: Set Mismatch
+    difficulty: easy
+    leetcode:
+      number: 645
+      url: https://leetcode.com/problems/set-mismatch/
+  - id: count-inversions
+    title: Count inversions in an array
+    difficulty: hard
+  - id: reverse-pairs
+    title: Reverse Pairs
+    difficulty: hard
+    leetcode:
+      number: 493
+      url: https://leetcode.com/problems/reverse-pairs/
+  - id: merge-sorted-array
+    title: Merge Sorted Array
+    difficulty: easy
+    leetcode:
+      number: 88
+      url: https://leetcode.com/problems/merge-sorted-array/

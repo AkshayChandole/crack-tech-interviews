@@ -1,0 +1,103 @@
+id: binary-search
+title: Binary search
+summary: Halve the search space every step, on sorted arrays, rotated arrays, and matrices.
+problems:
+  - id: binary-search
+    title: Binary Search
+    difficulty: easy
+    leetcode:
+      number: 704
+      url: https://leetcode.com/problems/binary-search/
+  - id: lower-bound
+    title: Lower bound
+    difficulty: easy
+  - id: upper-bound
+    title: Upper bound
+    difficulty: easy
+  - id: search-insert-position
+    title: Search Insert Position
+    difficulty: easy
+    leetcode:
+      number: 35
+      url: https://leetcode.com/problems/search-insert-position/
+  - id: floor-and-ceil-in-sorted-array
+    title: Floor and ceil in a sorted array
+    difficulty: easy
+  - id: find-first-and-last-position-of-element-in-sorted-array
+    title: Find First and Last Position of Element in Sorted Array
+    difficulty: medium
+    leetcode:
+      number: 34
+      url: https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/
+  - id: count-occurrences-in-sorted-array
+    title: Count occurrences in a sorted array
+    difficulty: easy
+  - id: search-in-rotated-sorted-array
+    title: Search in Rotated Sorted Array
+    difficulty: medium
+    leetcode:
+      number: 33
+      url: https://leetcode.com/problems/search-in-rotated-sorted-array/
+  - id: search-in-rotated-sorted-array-ii
+    title: Search in Rotated Sorted Array II
+    difficulty: medium
+    leetcode:
+      number: 81
+      url: https://leetcode.com/problems/search-in-rotated-sorted-array-ii/
+  - id: find-minimum-in-rotated-sorted-array
+    title: Find Minimum in Rotated Sorted Array
+    difficulty: medium
+    leetcode:
+      number: 153
+      url: https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/
+  - id: rotation-count
+    title: How many times was a sorted array rotated?
+    difficulty: easy
+  - id: single-element-in-a-sorted-array
+    title: Single Element in a Sorted Array
+    difficulty: medium
+    leetcode:
+      number: 540
+      url: https://leetcode.com/problems/single-element-in-a-sorted-array/
+  - id: find-peak-element
+    title: Find Peak Element
+    difficulty: medium
+    leetcode:
+      number: 162
+      url: https://leetcode.com/problems/find-peak-element/
+  - id: median-of-two-sorted-arrays
+    title: Median of Two Sorted Arrays
+    difficulty: hard
+    leetcode:
+      number: 4
+      url: https://leetcode.com/problems/median-of-two-sorted-arrays/
+  - id: kth-element-of-two-sorted-arrays
+    title: K-th element of two sorted arrays
+    difficulty: hard
+  - id: row-with-maximum-ones
+    title: Row With Maximum Ones
+    difficulty: easy
+    leetcode:
+      number: 2643
+      url: https://leetcode.com/problems/row-with-maximum-ones/
+  - id: search-a-2d-matrix
+    title: Search a 2D Matrix
+    difficulty: medium
+    leetcode:
+      number: 74
+      url: https://leetcode.com/problems/search-a-2d-matrix/
+  - id: search-a-2d-matrix-ii
+    title: Search a 2D Matrix II
+    difficulty: medium
+    leetcode:
+      number: 240
+      url: https://leetcode.com/problems/search-a-2d-matrix-ii/
+  - id: find-a-peak-element-ii
+    title: Find a Peak Element II
+    difficulty: medium
+    leetcode:
+      number: 1901
+      url: https://leetcode.com/problems/find-a-peak-element-ii/
+  - id: matrix-median
+    title: Median of a row-wise sorted matrix
+    difficulty: hard

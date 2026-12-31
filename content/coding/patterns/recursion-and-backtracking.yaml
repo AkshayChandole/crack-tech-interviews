@@ -1,0 +1,100 @@
+id: recursion-and-backtracking
+title: Recursion and backtracking
+summary: Break a problem into smaller copies of itself, then explore choices and undo the ones that fail.
+problems:
+  - id: powx-n
+    title: Pow(x, n)
+    difficulty: medium
+    leetcode:
+      number: 50
+      url: https://leetcode.com/problems/powx-n/
+  - id: count-good-numbers
+    title: Count Good Numbers
+    difficulty: medium
+    leetcode:
+      number: 1922
+      url: https://leetcode.com/problems/count-good-numbers/
+  - id: reverse-a-stack
+    title: Reverse a stack using recursion
+    difficulty: medium
+  - id: generate-parentheses
+    title: Generate Parentheses
+    difficulty: medium
+    leetcode:
+      number: 22
+      url: https://leetcode.com/problems/generate-parentheses/
+  - id: binary-strings-without-consecutive-ones
+    title: Binary strings without consecutive 1s
+    difficulty: medium
+  - id: subsets
+    title: Subsets
+    difficulty: medium
+    leetcode:
+      number: 78
+      url: https://leetcode.com/problems/subsets/
+  - id: subsets-ii
+    title: Subsets II
+    difficulty: medium
+    leetcode:
+      number: 90
+      url: https://leetcode.com/problems/subsets-ii/
+  - id: combination-sum
+    title: Combination Sum
+    difficulty: medium
+    leetcode:
+      number: 39
+      url: https://leetcode.com/problems/combination-sum/
+  - id: combination-sum-ii
+    title: Combination Sum II
+    difficulty: medium
+    leetcode:
+      number: 40
+      url: https://leetcode.com/problems/combination-sum-ii/
+  - id: combination-sum-iii
+    title: Combination Sum III
+    difficulty: medium
+    leetcode:
+      number: 216
+      url: https://leetcode.com/problems/combination-sum-iii/
+  - id: letter-combinations-of-a-phone-number
+    title: Letter Combinations of a Phone Number
+    difficulty: medium
+    leetcode:
+      number: 17
+      url: https://leetcode.com/problems/letter-combinations-of-a-phone-number/
+  - id: palindrome-partitioning
+    title: Palindrome Partitioning
+    difficulty: medium
+    leetcode:
+      number: 131
+      url: https://leetcode.com/problems/palindrome-partitioning/
+  - id: word-search
+    title: Word Search
+    difficulty: medium
+    leetcode:
+      number: 79
+      url: https://leetcode.com/problems/word-search/
+  - id: n-queens
+    title: N-Queens
+    difficulty: hard
+    leetcode:
+      number: 51
+      url: https://leetcode.com/problems/n-queens/
+  - id: rat-in-a-maze
+    title: Rat in a maze
+    difficulty: medium
+  - id: m-coloring
+    title: Color a graph with at most M colors
+    difficulty: medium
+  - id: sudoku-solver
+    title: Sudoku Solver
+    difficulty: hard
+    leetcode:
+      number: 37
+      url: https://leetcode.com/problems/sudoku-solver/
+  - id: expression-add-operators
+    title: Expression Add Operators
+    difficulty: hard
+    leetcode:
+      number: 282
+      url: https://leetcode.com/problems/expression-add-operators/

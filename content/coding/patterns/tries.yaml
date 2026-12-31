@@ -1,0 +1,39 @@
+id: tries
+title: Tries
+summary: Prefix trees for word lookups, prefix counts, and maximum-XOR queries.
+problems:
+  - id: implement-trie-prefix-tree
+    title: Implement Trie (Prefix Tree)
+    difficulty: medium
+    leetcode:
+      number: 208
+      url: https://leetcode.com/problems/implement-trie-prefix-tree/
+  - id: implement-trie-ii-prefix-tree
+    title: Implement Trie II (Prefix Tree)
+    difficulty: medium
+    leetcode:
+      number: 1804
+      url: https://leetcode.com/problems/implement-trie-ii-prefix-tree/
+      premium: true
+  - id: longest-word-with-all-prefixes
+    title: Longest Word With All Prefixes
+    difficulty: medium
+    leetcode:
+      number: 1858
+      url: https://leetcode.com/problems/longest-word-with-all-prefixes/
+      premium: true
+  - id: count-distinct-substrings
+    title: Count distinct substrings of a string
+    difficulty: medium
+  - id: maximum-xor-of-two-numbers-in-an-array
+    title: Maximum XOR of Two Numbers in an Array
+    difficulty: medium
+    leetcode:
+      number: 421
+      url: https://leetcode.com/problems/maximum-xor-of-two-numbers-in-an-array/
+  - id: maximum-xor-with-an-element-from-array
+    title: Maximum XOR With an Element From Array
+    difficulty: hard
+    leetcode:
+      number: 1707
+      url: https://leetcode.com/problems/maximum-xor-with-an-element-from-array/
