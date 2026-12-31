@@ -1,0 +1,101 @@
+---
+id: quick-sort
+type: coding-problem
+title: Quick sort
+summary: Sort an array in place by partitioning around a random pivot and recursing on both sides, in O(n log n) expected time.
+difficulty: medium
+pattern: sorting
+tags: [sorting, divide-and-conquer, in-place, randomization]
+approaches:
+  - id: solution
+    name: Random pivot, Lomuto partition
+    time: O(n log n)
+    space: O(log n)
+related: [merge-sort, heap-sort, sort-colors]
+status: draft
+authors: [akshay]
+updated: 2026-12-31
+---
+
+## Problem statement
+
+You get an array of integers `nums`. Sort it in ascending order, in place, using **quick sort**: no library sort.
+
+## Examples
+
+**Example 1**
+
+- Input: `nums = [5, 2, 9, 1, 5, 6]`
+- After the call: `nums = [1, 2, 5, 5, 6, 9]`
+
+**Example 2**
+
+- Input: `nums = [3, -1, 0, -1]`
+- After the call: `nums = [-1, -1, 0, 3]`
+
+## Constraints
+
+- `0 ≤ nums.length ≤ 10⁴`
+- `-2³¹ ≤ nums[i] ≤ 2³¹ − 1`
+
+## How to approach it
+
+Merge sort does its work while _combining_ halves. Quick sort does it while _splitting_: rearrange the array so everything smaller than a chosen pivot is on its left and everything else on its right. The pivot is then in its final place, and the two sides can be sorted independently, with nothing to combine.
+
+<ThinkFirst
+  question="Quick sort is O(n²) in the worst case. What input triggers that if you always pick the last element as the pivot, and how do you avoid it?"
+  hints={["What happens to the partition sizes on an already-sorted array?"]}
+>
+
+An already-sorted (or reversed) array: the last element is always the maximum, so each partition peels off just one element, giving `n` levels of O(n) work. Picking the pivot **at random** makes such bad splits unlikely for any input, so the expected time is O(n log n).
+
+</ThinkFirst>
+
+## Solution
+
+### Intuition
+
+Pick a random pivot and move it to the end. Sweep the range with a boundary `store`: every element smaller than the pivot is swapped to the `store` position, which then advances. Finally, swap the pivot into `store`. Everything left of it is smaller, everything right of it is at least as large. Recurse on both sides.
+
+### Algorithm
+
+1. `quickSort(lo, hi)`: if `lo ≥ hi`, return.
+2. Pick a random index `p` in `[lo, hi]` and swap `nums[p]` with `nums[hi]`.
+3. Partition: `store = lo`; for each `i` in `[lo, hi − 1]`, if `nums[i] < pivot`, swap `nums[i]` and `nums[store]`, then `store++`. Swap `nums[store]` and `nums[hi]`.
+4. Recurse on `[lo, store − 1]` and `[store + 1, hi]`.
+
+### Code
+
+<Solution approach="solution" />
+
+### Complexity
+
+- **Time: O(n log n) expected**, O(n²) in the unlucky worst case. In practice it's often the fastest comparison sort, thanks to in-place, cache-friendly partitioning.
+- **Space: O(log n) expected** for the recursion. Recursing into the smaller side first and looping on the larger one guarantees O(log n).
+
+## Worked example
+
+Partitioning `[5, 2, 9, 1, 6]` with pivot `5` (moved to the end: `[6, 2, 9, 1, 5]`):
+
+| `i` | `nums[i]` | `< 5`? | Array after       | `store`    |
+| --- | --------- | ------ | ----------------- | ---------- |
+| 0   | 6         | No     | `[6, 2, 9, 1, 5]` | 0          |
+| 1   | 2         | Yes    | `[2, 6, 9, 1, 5]` | 1          |
+| 2   | 9         | No     | `[2, 6, 9, 1, 5]` | 1          |
+| 3   | 1         | Yes    | `[2, 1, 9, 6, 5]` | 2          |
+| end | —         | —      | `[2, 1, 5, 6, 9]` | pivot to 2 |
+
+`5` is now in its final position; recurse on `[2, 1]` and `[6, 9]`.
+
+## Edge cases & common mistakes
+
+- **Many duplicates.** With Lomuto partitioning, an array of equal values still splits 0 and n − 1 every time: O(n²). Three-way partitioning (smaller, equal, larger, as in Sort Colors) fixes it.
+- **Fixed pivot choice.** First or last element is O(n²) on sorted input; use a random pivot or the median of three.
+- **Off-by-one in the recursion.** The pivot is already placed: recurse on `store − 1` and `store + 1`, not including it, or the recursion may never shrink.
+- **Stability.** Quick sort isn't stable.
+
+## Follow-up questions
+
+- **Hoare partitioning.** Two pointers moving inward swap out-of-place pairs; it does about three times fewer swaps than Lomuto.
+- **k-th smallest element** (LeetCode 215). Quickselect: partition, then recurse into only the side that holds index k: O(n) expected.
+- **Why do libraries use introsort?** It runs quick sort but switches to heap sort if the recursion gets too deep, guaranteeing O(n log n), and to insertion sort for small ranges.

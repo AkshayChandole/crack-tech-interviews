@@ -1,0 +1,101 @@
+---
+id: selection-sort
+type: coding-problem
+title: Selection sort
+summary: Sort an array by repeatedly selecting the smallest remaining element and swapping it into place.
+difficulty: easy
+pattern: sorting
+tags: [sorting, array, in-place]
+approaches:
+  - id: solution
+    name: Select the minimum, swap it forward
+    time: O(n²)
+    space: O(1)
+related: [bubble-sort, insertion-sort]
+status: draft
+authors: [akshay]
+updated: 2026-12-31
+---
+
+## Problem statement
+
+You get an array of integers `nums`. Sort it in ascending order, in place, using **selection sort**: no library sort.
+
+## Examples
+
+**Example 1**
+
+- Input: `nums = [5, 2, 9, 1, 5, 6]`
+- After the call: `nums = [1, 2, 5, 5, 6, 9]`
+
+**Example 2**
+
+- Input: `nums = [3, -1, 0, -1]`
+- After the call: `nums = [-1, -1, 0, 3]`
+
+## Constraints
+
+- `0 ≤ nums.length ≤ 10³`
+- `-2³¹ ≤ nums[i] ≤ 2³¹ − 1`
+
+## How to approach it
+
+Build the sorted array from the left, one position at a time. Position 0 must hold the smallest element, position 1 the second smallest, and so on.
+
+<ThinkFirst
+  question="Once positions 0..i − 1 hold the i smallest elements in order, how do you fill position i?"
+  hints={["Where can the next smallest element be?"]}
+>
+
+The next smallest element is the minimum of the unsorted part `nums[i..n − 1]`. Find its index with a linear scan and swap it into position `i`. After `n − 1` rounds, the array is sorted.
+
+</ThinkFirst>
+
+## Solution
+
+### Intuition
+
+Split the array into a sorted prefix and an unsorted suffix. Each round, _select_ the smallest element of the suffix and swap it to the end of the prefix, which grows by one.
+
+### Algorithm
+
+1. For `i` from `0` to `n − 2`:
+   1. Find `minIndex`, the index of the smallest element in `nums[i..n − 1]`.
+   2. Swap `nums[i]` and `nums[minIndex]`.
+
+### Code
+
+<Solution approach="solution" />
+
+### Complexity
+
+- **Time: O(n²)** in every case. Round `i` scans `n − 1 − i` elements, about `n² / 2` comparisons in total, even when the input is already sorted.
+- **Space: O(1).** It sorts in place.
+
+<Callout type="tip" title="Where it shines">
+
+Selection sort makes at most `n − 1` swaps, fewer than any other simple sort. That matters only when writes are much more expensive than reads, such as some flash memory.
+
+</Callout>
+
+## Worked example
+
+`nums = [5, 2, 9, 1]`:
+
+| `i` | Unsorted part  | Minimum      | Array after swap |
+| --- | -------------- | ------------ | ---------------- |
+| 0   | `[5, 2, 9, 1]` | 1 at index 3 | `[1, 2, 9, 5]`   |
+| 1   | `[2, 9, 5]`    | 2 at index 1 | `[1, 2, 9, 5]`   |
+| 2   | `[9, 5]`       | 5 at index 3 | `[1, 2, 5, 9]`   |
+
+## Edge cases & common mistakes
+
+- **Swapping inside the scan.** Swapping every time you see a smaller element still sorts, but does many more writes and loses the "at most `n − 1` swaps" property. Remember the index; swap once.
+- **Empty or single-element arrays.** The outer loop doesn't run.
+- **Stability.** Selection sort isn't stable: swapping `[2a, 2b, 1]` moves `2a` behind `2b`. Mention it if records have other fields.
+
+## Follow-up questions
+
+- **Make it stable.** Instead of swapping, shift the elements between `i` and `minIndex` right by one and insert the minimum, at the cost of more writes.
+- **Sort descending.** Select the maximum instead.
+- **Find only the k smallest elements.** Stop after k rounds: O(n·k). For large k, a heap or quickselect is faster.

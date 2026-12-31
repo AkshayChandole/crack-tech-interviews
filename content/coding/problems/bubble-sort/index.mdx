@@ -1,0 +1,97 @@
+---
+id: bubble-sort
+type: coding-problem
+title: Bubble sort
+summary: Sort an array by swapping out-of-order neighbors pass after pass, stopping early once a pass makes no swaps.
+difficulty: easy
+pattern: sorting
+tags: [sorting, array, in-place]
+approaches:
+  - id: solution
+    name: Adjacent swaps with an early exit
+    time: O(n²)
+    space: O(1)
+related: [selection-sort, insertion-sort]
+status: draft
+authors: [akshay]
+updated: 2026-12-31
+---
+
+## Problem statement
+
+You get an array of integers `nums`. Sort it in ascending order, in place, using **bubble sort**: no library sort.
+
+## Examples
+
+**Example 1**
+
+- Input: `nums = [5, 2, 9, 1, 5, 6]`
+- After the call: `nums = [1, 2, 5, 5, 6, 9]`
+
+**Example 2**
+
+- Input: `nums = [1, 2, 3, 4]`
+- After the call: `nums = [1, 2, 3, 4]`
+- Why: already sorted. With the early exit, one pass with no swaps proves it.
+
+## Constraints
+
+- `0 ≤ nums.length ≤ 10³`
+- `-2³¹ ≤ nums[i] ≤ 2³¹ − 1`
+
+## How to approach it
+
+Walk through the array and swap any neighbors that are out of order. Large values "bubble" toward the end.
+
+<ThinkFirst
+  question="After one full pass of neighbor swaps, which element is guaranteed to be in its final position? And when can you stop early?"
+  hints={["Follow the largest element during the first pass.", "What does a pass with zero swaps tell you?"]}
+>
+
+The largest element: once a pass reaches it, every swap carries it one step right, all the way to the end. So after pass `k`, the last `k` positions are final and the next pass can stop before them. And a pass with no swaps means every neighbor pair is in order, so the array is sorted: stop.
+
+</ThinkFirst>
+
+## Solution
+
+### Intuition
+
+Each pass compares neighbors left to right and swaps them when the left one is bigger. That moves the largest unsorted element to the end of the unsorted part. Repeat on a shorter range each time, and stop as soon as a pass makes no swaps.
+
+### Algorithm
+
+1. For `end` from `n − 1` down to `1`:
+   1. Set `swapped = false`.
+   2. For `j` from `0` to `end − 1`: if `nums[j] > nums[j + 1]`, swap them and set `swapped = true`.
+   3. If `swapped` is false, stop.
+
+### Code
+
+<Solution approach="solution" />
+
+### Complexity
+
+- **Time: O(n²)** in the worst and average case. **O(n)** on already-sorted input, thanks to the early exit.
+- **Space: O(1).**
+
+## Worked example
+
+`nums = [5, 1, 4, 2]`:
+
+| Pass | Swaps made          | Array after pass | Final suffix |
+| ---- | ------------------- | ---------------- | ------------ |
+| 1    | `5↔1`, `5↔4`, `5↔2` | `[1, 4, 2, 5]`   | `[5]`        |
+| 2    | `4↔2`               | `[1, 2, 4, 5]`   | `[4, 5]`     |
+| 3    | none                | `[1, 2, 4, 5]`   | stop early   |
+
+## Edge cases & common mistakes
+
+- **Comparing past the end.** The inner loop compares `j` with `j + 1`, so it must stop at `end − 1`.
+- **Using `≥` to swap.** Swapping equal neighbors makes the sort unstable and does useless work. Swap only on `>`.
+- **Forgetting the early exit.** It's what makes bubble sort O(n) on sorted input, which is the one case where it's competitive.
+
+## Follow-up questions
+
+- **Write it recursively.** One pass moves the maximum to position `n − 1`; then sort the first `n − 1` elements recursively, stopping at length 1 or when a pass makes no swaps. It's the same O(n²) work, plus O(n) stack space.
+- **Cocktail shaker sort.** Alternate left-to-right and right-to-left passes, so small elements near the end move quickly too.
+- **Count the swaps.** Bubble sort's swap count equals the number of inversions in the array (see Count inversions).

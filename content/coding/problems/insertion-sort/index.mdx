@@ -1,0 +1,103 @@
+---
+id: insertion-sort
+type: coding-problem
+title: Insertion sort
+summary: Sort an array by inserting each element into the sorted prefix to its left, shifting larger elements right.
+difficulty: easy
+pattern: sorting
+tags: [sorting, array, in-place]
+approaches:
+  - id: solution
+    name: Shift larger elements, insert the key
+    time: O(n²)
+    space: O(1)
+related: [selection-sort, bubble-sort, merge-sort]
+status: draft
+authors: [akshay]
+updated: 2026-12-31
+---
+
+## Problem statement
+
+You get an array of integers `nums`. Sort it in ascending order, in place, using **insertion sort**: no library sort.
+
+## Examples
+
+**Example 1**
+
+- Input: `nums = [5, 2, 9, 1, 5, 6]`
+- After the call: `nums = [1, 2, 5, 5, 6, 9]`
+
+**Example 2**
+
+- Input: `nums = [4, 3, 2, 1]`
+- After the call: `nums = [1, 2, 3, 4]`
+
+## Constraints
+
+- `0 ≤ nums.length ≤ 10³`
+- `-2³¹ ≤ nums[i] ≤ 2³¹ − 1`
+
+## How to approach it
+
+This is how most people sort a hand of cards: take the next card and slide it left until it sits after a smaller one.
+
+<ThinkFirst
+  question="With nums[0..i − 1] sorted, how do you insert key = nums[i] without swapping it step by step?"
+  hints={["Each element larger than key needs to move one place right."]}
+>
+
+Save `key`, then shift every element of the prefix that is larger than `key` one position right, scanning from `i − 1` leftwards. The gap that opens up is where `key` goes. Shifting does one write per step; swapping would do three.
+
+</ThinkFirst>
+
+## Solution
+
+### Intuition
+
+Keep a sorted prefix that grows by one element each round. The new element is inserted into its place by shifting the larger prefix elements one step right.
+
+### Algorithm
+
+1. For `i` from `1` to `n − 1`:
+   1. Set `key = nums[i]` and `j = i − 1`.
+   2. While `j ≥ 0` and `nums[j] > key`: set `nums[j + 1] = nums[j]` and decrement `j`.
+   3. Set `nums[j + 1] = key`.
+
+### Code
+
+<Solution approach="solution" />
+
+### Complexity
+
+- **Time: O(n²)** worst and average case (reversed input shifts the whole prefix every time). **O(n)** when the input is already sorted: each key stops after one comparison. More generally it's O(n + inversions).
+- **Space: O(1).**
+
+<Callout type="tip" title="Why libraries still use it">
+
+For small arrays (roughly 16–32 elements), insertion sort beats O(n log n) sorts because its inner loop is so tight. Production sorts such as Timsort and introsort switch to insertion sort for small ranges.
+
+</Callout>
+
+## Worked example
+
+`nums = [5, 2, 9, 1]`:
+
+| `i` | `key` | Shifted       | Array after    |
+| --- | ----- | ------------- | -------------- |
+| 1   | 2     | `5`           | `[2, 5, 9, 1]` |
+| 2   | 9     | nothing       | `[2, 5, 9, 1]` |
+| 3   | 1     | `9`, `5`, `2` | `[1, 2, 5, 9]` |
+
+## Edge cases & common mistakes
+
+- **Overwriting `key`.** The first shift writes over `nums[i]`, so save `key` before the loop.
+- **Checking `j ≥ 0` second.** In C++ and Java, `nums[j] > key && j >= 0` reads `nums[-1]`. Test the bound first.
+- **Using `≥` while shifting.** Shifting equal elements breaks stability for no benefit. Stop at the first element that is `≤ key`.
+
+## Follow-up questions
+
+- **Write it recursively.** Sort the first `n − 1` elements recursively, then insert `nums[n − 1]` into place. Same O(n²) work, plus O(n) stack space.
+- **Binary insertion sort.** Find the insertion point with binary search: O(n log n) comparisons, but still O(n²) shifts.
+- **Sort a linked list with insertion sort** (LeetCode 147). No shifting needed; relink nodes into a sorted list.
+- **Shell sort.** Run insertion sort on elements a gap apart, shrinking the gap; it moves far-away elements quickly.
