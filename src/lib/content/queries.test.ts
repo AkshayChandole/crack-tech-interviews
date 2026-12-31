@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import type { Concept, Lesson, Problem } from "#site/content";
+import type { CodingProblem, Concept, Lesson, Problem } from "#site/content";
 import {
   type ContentSource,
   createContentQueries,
@@ -51,6 +51,33 @@ function problem(id: string, extra: Partial<Problem> = {}) {
 
 function concept(id: string, term: string): Concept {
   return { id, term, aliases: [], definition: "Definition.", body: "" };
+}
+
+function codingProblem(
+  id: string,
+  pattern: string,
+  extra: Partial<CodingProblem> = {},
+) {
+  return {
+    id,
+    type: "coding-problem",
+    title: id,
+    summary: "Summary.",
+    difficulty: "easy",
+    pattern,
+    tags: [],
+    leetcode: { number: 1, url: `https://leetcode.com/problems/${id}/` },
+    approaches: [],
+    related: [],
+    status: "published",
+    authors: ["akshay"],
+    review: { by: "akshay", date: "2026-12-31" },
+    updated: "2026-12-31",
+    toc: [],
+    metadata: { readingTime: 1, wordCount: 100 },
+    body: "",
+    ...extra,
+  } satisfies CodingProblem;
 }
 
 // Source arrays are deliberately out of reading order: ordering must come
@@ -119,6 +146,35 @@ function source(): ContentSource {
       },
     ],
     scenarios: [],
+    codingProblems: [
+      codingProblem("trapping-rain-water", "two-pointers"),
+      codingProblem("two-sum", "hashing"),
+      codingProblem("draft-coding", "hashing", {
+        status: "draft",
+        review: undefined,
+      }),
+      codingProblem("three-sum", "hashing"),
+    ],
+    codingPatterns: [
+      {
+        id: "two-pointers",
+        title: "Two pointers",
+        summary: "S.",
+        problems: ["trapping-rain-water"],
+      },
+      {
+        id: "hashing",
+        title: "Hashing",
+        summary: "S.",
+        problems: ["two-sum", "draft-coding", "three-sum"],
+      },
+      { id: "graphs", title: "Graphs", summary: "S.", problems: [] },
+    ],
+    codingTrack: {
+      title: "Coding",
+      summary: "S.",
+      patterns: ["hashing", "graphs", "two-pointers"],
+    },
     diagrams: [
       {
         id: "lb",
@@ -325,5 +381,53 @@ describe("getPath", () => {
 
   it("returns undefined for an unknown path", () => {
     expect(production.getPath("missing")).toBeUndefined();
+  });
+});
+
+describe("coding problems", () => {
+  it("lists patterns in track order with visible problems, hiding empty ones", () => {
+    expect(
+      production
+        .getCodingPatterns()
+        .map(({ pattern, problems }) => [pattern.id, ids(problems)]),
+    ).toEqual([
+      ["hashing", ["two-sum", "three-sum"]],
+      ["two-pointers", ["trapping-rain-water"]],
+    ]);
+  });
+
+  it("shows drafts when drafts are included", () => {
+    expect(ids(development.getCodingProblems())).toEqual([
+      "two-sum",
+      "draft-coding",
+      "three-sum",
+      "trapping-rain-water",
+    ]);
+  });
+
+  it("hides draft problems in production", () => {
+    expect(production.getCodingProblem("draft-coding")).toBeUndefined();
+    expect(development.getCodingProblem("draft-coding")?.id).toBe(
+      "draft-coding",
+    );
+  });
+
+  it("finds neighbors across pattern boundaries", () => {
+    const { previous, next } =
+      production.getCodingProblemNeighbors("three-sum");
+    expect(previous?.id).toBe("two-sum");
+    expect(next?.id).toBe("trapping-rain-water");
+  });
+
+  it("resolves ids in order, dropping hidden ones", () => {
+    expect(
+      ids(
+        production.getCodingProblemsByIds([
+          "three-sum",
+          "draft-coding",
+          "two-sum",
+        ]),
+      ),
+    ).toEqual(["three-sum", "two-sum"]);
   });
 });

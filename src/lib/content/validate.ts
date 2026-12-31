@@ -1,4 +1,7 @@
+import { type ApproachId, approachSectionTitles } from "@/lib/content/coding";
 import { type Scenario, validateScenario } from "@/lib/scenarios/engine";
+
+export { approachSectionTitles };
 
 // Cross-content checks that a per-file schema can't express: references must
 // resolve, ids must be unique, prerequisites must not form cycles, published
@@ -19,6 +22,17 @@ interface ItemData {
 
 interface TocEntry {
   title: string;
+  items: TocEntry[];
+}
+
+interface CodingProblemData {
+  id: string;
+  status: Status;
+  pattern: string;
+  related: string[];
+  review?: { by: string; date: string };
+  approaches: { id: "brute-force" | "better" | "optimal" }[];
+  toc: TocEntry[];
 }
 
 export interface ContentData {
@@ -29,6 +43,9 @@ export interface ContentData {
   modules: { id: string; category: string; items: string[] }[];
   categories: { id: string; modules: string[]; problems: string[] }[];
   scenarios: Scenario[];
+  codingProblems: CodingProblemData[];
+  codingPatterns: { id: string; problems: string[] }[];
+  codingTrack: { patterns: string[] };
 }
 
 // Top-level (h2) headings every problem must have, in this order.
@@ -46,6 +63,31 @@ export const requiredProblemSections = [
   "Follow-up questions",
   "45-minute interview timeline",
 ] as const;
+
+// Sub-sections (h3) every approach section must have, in this order.
+export const requiredApproachSubsections = [
+  "Intuition",
+  "Algorithm",
+  "Code",
+  "Complexity",
+] as const;
+
+// Top-level (h2) headings of a coding problem, in order. The approach
+// sections come from its frontmatter, so "Better" appears only when declared.
+export function requiredCodingSections(
+  approaches: { id: ApproachId }[],
+): string[] {
+  return [
+    "Problem statement",
+    "Examples",
+    "Constraints",
+    "How to approach it",
+    ...approaches.map((approach) => approachSectionTitles[approach.id]),
+    "Worked example",
+    "Edge cases & common mistakes",
+    "Follow-up questions",
+  ];
+}
 
 // Lesson ids become /<category>/<id>, so they can't shadow static routes.
 export const reservedLessonIds = ["problems"] as const;
@@ -74,10 +116,11 @@ export function validateContent(data: ContentData): string[] {
       seen.add(id);
     }
   };
-  checkUnique(
-    "lesson/problem",
-    items.map((item) => item.id),
-  );
+  // Coding problems join the namespace too: progress and bookmarks are keyed by id.
+  checkUnique("lesson/problem", [
+    ...items.map((item) => item.id),
+    ...data.codingProblems.map((problem) => problem.id),
+  ]);
   checkUnique(
     "concept",
     data.concepts.map((concept) => concept.id),
@@ -236,7 +279,106 @@ export function validateContent(data: ContentData): string[] {
     errors.push(...validateScenario(scenario));
   }
 
+  errors.push(...validateCoding(data));
   errors.push(...findPrerequisiteCycles(items));
+  return errors;
+}
+
+// Patterns are listed in track.yaml, problems in exactly one pattern (the one
+// they name), and every problem follows the required section structure.
+function validateCoding(data: ContentData): string[] {
+  const errors: string[] = [];
+  const problemsById = new Map(data.codingProblems.map((p) => [p.id, p]));
+  const patternsById = new Map(data.codingPatterns.map((p) => [p.id, p]));
+
+  const seenPatterns = new Set<string>();
+  for (const pattern of data.codingPatterns) {
+    if (seenPatterns.has(pattern.id)) {
+      errors.push(`Duplicate coding pattern id "${pattern.id}"`);
+    }
+    seenPatterns.add(pattern.id);
+    if (!data.codingTrack.patterns.includes(pattern.id)) {
+      errors.push(
+        `coding pattern "${pattern.id}": not listed in coding/track.yaml`,
+      );
+    }
+    for (const ref of pattern.problems) {
+      const problem = problemsById.get(ref);
+      if (!problem) {
+        errors.push(
+          `coding pattern "${pattern.id}": problem "${ref}" does not exist`,
+        );
+      } else if (problem.pattern !== pattern.id) {
+        errors.push(
+          `coding pattern "${pattern.id}": problem "${ref}" belongs to pattern "${problem.pattern}"`,
+        );
+      }
+    }
+  }
+  for (const ref of data.codingTrack.patterns) {
+    if (!patternsById.has(ref)) {
+      errors.push(`coding/track.yaml: pattern "${ref}" does not exist`);
+    }
+  }
+
+  for (const problem of data.codingProblems) {
+    const label = `coding problem "${problem.id}"`;
+    const pattern = patternsById.get(problem.pattern);
+    if (!pattern) {
+      errors.push(`${label}: pattern "${problem.pattern}" does not exist`);
+    } else if (!pattern.problems.includes(problem.id)) {
+      errors.push(
+        `${label}: not listed in the problems of pattern "${problem.pattern}"`,
+      );
+    }
+
+    for (const ref of problem.related) {
+      const target = problemsById.get(ref);
+      if (!target) {
+        errors.push(`${label}: related entry "${ref}" is not a coding problem`);
+      } else if (
+        problem.status === "published" &&
+        target.status !== "published"
+      ) {
+        errors.push(
+          `${label}: is published but its related entry "${ref}" is not`,
+        );
+      }
+    }
+    if (problem.status === "published" && !problem.review) {
+      errors.push(
+        `${label}: is published but has no review block (review: { by, date })`,
+      );
+    }
+
+    const expected = requiredCodingSections(problem.approaches);
+    const headings = problem.toc.map((entry) => entry.title.trim());
+    if (headings.join("\n") !== expected.join("\n")) {
+      const missing = expected.filter((title) => !headings.includes(title));
+      const extra = headings.filter((title) => !expected.includes(title));
+      const details = [
+        missing.length && `missing: ${missing.join("; ")}`,
+        extra.length && `unexpected: ${extra.join("; ")}`,
+        !missing.length && !extra.length && "sections are out of order",
+      ].filter(Boolean);
+      errors.push(
+        `${label}: top-level sections must match the required list (${details.join(" | ")})`,
+      );
+    }
+
+    const approachTitles = new Set<string>(
+      problem.approaches.map((approach) => approachSectionTitles[approach.id]),
+    );
+    for (const entry of problem.toc) {
+      if (!approachTitles.has(entry.title.trim())) continue;
+      const subsections = entry.items.map((child) => child.title.trim());
+      if (subsections.join("\n") !== requiredApproachSubsections.join("\n")) {
+        errors.push(
+          `${label}: "${entry.title}" must have the sub-sections ${requiredApproachSubsections.join(", ")} (found: ${subsections.join(", ") || "none"})`,
+        );
+      }
+    }
+  }
   return errors;
 }
 

@@ -3,6 +3,8 @@ import type { MetadataRoute } from "next";
 import type { ContentQueries } from "@/lib/content/queries";
 import {
   categoryHref,
+  codingHref,
+  codingProblemHref,
   conceptHref,
   itemHref,
   pathHref,
@@ -34,6 +36,14 @@ export function buildSitemap(
         priority: 0.8,
       });
     }
+  }
+  entries.push({ url: url(codingHref), priority: 0.9 });
+  for (const problem of content.getCodingProblems()) {
+    entries.push({
+      url: url(codingProblemHref(problem.id)),
+      lastModified: problem.updated,
+      priority: 0.8,
+    });
   }
   for (const concept of content.getConcepts()) {
     entries.push({ url: url(conceptHref(concept.id)), priority: 0.5 });

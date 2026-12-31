@@ -158,6 +158,33 @@ groups:
 
 ---
 
+### 3.6 `coding-problem`
+
+LeetCode-style problems live in their own track, `content/coding/`, grouped by **pattern** (hashing, two pointers, sliding window, …) rather than by module. The track file orders patterns, and each pattern file orders its problems.
+
+```yaml
+id: two-sum
+type: coding-problem
+title: Two Sum
+summary: …
+difficulty: easy            # easy | medium | hard
+pattern: hashing            # the pattern it's listed under
+tags: [array, hash-map]
+leetcode: { number: 1, url: https://leetcode.com/problems/two-sum/ }
+approaches:                 # brute-force, optional better, optimal, in that order
+  - { id: brute-force, name: Check every pair, time: O(n²), space: O(1) }
+  - { id: optimal, name: One-pass hash map, time: O(n), space: O(n) }
+related: [trapping-rain-water]   # other coding problems
+status: draft
+authors: [akshay]
+updated: 2026-12-31
+```
+
+- Each approach's code lives next to the MDX in `solutions/<approach>.cpp` and `.py`. Velite reads and highlights the files at build time, so a missing file fails the build; `scripts/test-solutions.mjs` compiles and tests the same files in CI, against shared `tests/tests.cpp` and `tests/tests.py`.
+- Required `##` sections, in order: Problem statement, Examples, Constraints, How to approach it, one section per approach (Brute force, Better, Optimal), Worked example, Edge cases & common mistakes, Follow-up questions. Each approach section has `###` Intuition, Algorithm, Code, Complexity.
+- Coding problems share the lesson/problem id namespace (progress and bookmarks are keyed by id), but they don't take prerequisites or concepts yet, and `related` links only to other coding problems.
+- Problem statements are written in our own words, with a link to the original.
+
 ## 4. Diagrams
 
 Diagrams are first-class, registered assets — not loose images.
@@ -225,6 +252,8 @@ Module is **not** part of the URL, so reorganizing modules never breaks links.
 | Problem | `/system-design/problems/url-shortener` |
 | Concept | `/concepts/consistent-hashing` |
 | Path | `/paths/staff-loop-4-weeks` |
+| Coding hub | `/coding` (patterns are anchors: `/coding#two-pointers`) |
+| Coding problem | `/coding/problems/two-sum` |
 
 Renamed ids are handled in `content/redirects.yaml` (permanent redirects).
 
@@ -245,6 +274,15 @@ content/
   paths/
     staff-loop-4-weeks.yaml
   redirects.yaml
+  coding/
+    track.yaml                   # ordered pattern ids
+    patterns/
+      hashing.yaml               # pattern metadata + ordered problem ids
+    problems/
+      two-sum/
+        index.mdx
+        solutions/               # <approach>.cpp and <approach>.py
+        tests/                   # tests.cpp and tests.py
   diagrams/
     load-balancer-overview/
 scenarios/

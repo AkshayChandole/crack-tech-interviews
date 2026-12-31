@@ -12,6 +12,11 @@ export const content = createContentQueries(source, {
     process.env.NODE_ENV !== "production" || process.env.SHOW_DRAFTS === "true",
 });
 
-export type { Item, ModuleWithLessons, PathWithItems } from "./queries";
+export type {
+  Item,
+  ModuleWithLessons,
+  PathWithItems,
+  PatternWithProblems,
+} from "./queries";
 export * from "./labels";
 export * from "./urls";

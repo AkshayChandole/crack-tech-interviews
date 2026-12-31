@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Bookmark, BookmarkCheck, Check, CircleCheck } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { itemTypeLabel } from "@/lib/content/labels";
 import { cn } from "@/lib/utils";
 
 import { countCompleted } from "./state";
@@ -98,7 +99,7 @@ export interface BookmarkableItem {
   id: string;
   title: string;
   href: string;
-  type: "lesson" | "problem";
+  type: "lesson" | "problem" | "coding-problem";
 }
 
 // Bookmarked items, newest first.
@@ -134,8 +135,7 @@ export function BookmarksList({ items }: { items: BookmarkableItem[] }) {
               {item.title}
             </Link>
             <span className="text-xs text-muted-foreground">
-              {item.type === "lesson" ? "Lesson" : "Problem"} · saved{" "}
-              {state.bookmarked[item.id]}
+              {itemTypeLabel(item.type)} · saved {state.bookmarked[item.id]}
             </span>
           </span>
           <Button

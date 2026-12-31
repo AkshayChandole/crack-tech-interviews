@@ -105,6 +105,11 @@ Single Next.js application — not a monorepo. A monorepo is reconsidered only w
 - `lib/content` exposes typed query functions; it is the only consumer of Velite output. Queries are pure functions (`createContentQueries`) bound to the generated data, so they are unit tested against fixtures.
 - Visibility: production returns published items only; drafts and in-review items are included in development or when `SHOW_DRAFTS=true` (preview deployments).
 
+### 5.1a Coding solutions
+
+- Solution code isn't written inside MDX. Each approach is a real `.cpp` and `.py` file next to the problem; Velite reads and highlights them with Shiki at build time, and `<Solution approach="…" />` renders them as language tabs (a client component; the reader's language choice is kept in `localStorage`).
+- `pnpm test:solutions` (`scripts/test-solutions.mjs`) compiles each C++ file with a LeetCode-like prelude (`-std=c++20 -Wall -Wextra -Werror`) and runs it, and runs each Python file, against the problem's shared tests. CI runs it after the unit tests, so the site only shows code that compiles and passes.
+
 ### 5.2 Scenario engine (`features/scenarios`)
 
 Split into two layers:
@@ -138,6 +143,6 @@ Split into two layers:
 
 - **Partial prefetching** is off (see rule 2). Next.js plans to enable it everywhere in the next major version and remove the option; revisit then, keeping `ensureStatic` so unknown URLs still return 404.
 - **Branching:** `main` is protected. Every change is one branch → one commit → pull request.
-- **CI (GitHub Actions)** on every pull request: install → lint → typecheck → unit tests → build (which includes content validation). Playwright smoke tests are added in M5.
+- **CI (GitHub Actions)** on every pull request: install → format check → lint → typecheck → unit tests → solution tests → build (which includes content validation) → Playwright smoke tests.
 - **Previews:** Vercel deploys a preview for every pull request; merging to `main` deploys production.
 - **Testing focus:** content query layer, scenario engine, and progress store get unit tests; key pages get smoke tests.

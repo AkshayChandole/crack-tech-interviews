@@ -6,6 +6,7 @@ import { ScenarioPlayer } from "@/components/scenario/scenario-player";
 import { Button } from "@/components/ui/button";
 import {
   categoryHref,
+  codingPatternHref,
   content,
   countLabel,
   lessonHref,
@@ -41,6 +42,7 @@ export default function Home() {
   const tree = content.getModuleTree(CATEGORY);
   const firstLesson = tree[0]?.lessons[0];
   const problems = content.getProblems(CATEGORY).map(toProblemSummary);
+  const codingPatterns = content.getCodingPatterns();
   // The full planned curriculum, including modules whose lessons aren't
   // published yet.
   const modules = (category?.modules ?? []).flatMap(
@@ -166,6 +168,40 @@ export default function Home() {
             {problems.slice(0, 3).map((problem) => (
               <li key={problem.id}>
                 <ProblemCard problem={problem} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {codingPatterns.length > 0 && (
+        <section
+          aria-labelledby="coding-heading"
+          className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 pb-16 sm:px-6"
+        >
+          <div className="flex flex-col gap-2">
+            <h2
+              id="coding-heading"
+              className="text-2xl font-semibold tracking-tight"
+            >
+              Coding problems, pattern by pattern
+            </h2>
+            <p className="text-muted-foreground">
+              {content.getCodingTrack().summary}
+            </p>
+          </div>
+          <ul className="flex flex-wrap gap-2">
+            {codingPatterns.map(({ pattern, problems: list }) => (
+              <li key={pattern.id}>
+                <Link
+                  href={codingPatternHref(pattern.id)}
+                  className="inline-flex items-center gap-2 rounded-lg border px-4 py-2.5 font-medium transition-colors hover:border-primary hover:text-primary focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                >
+                  {pattern.title}
+                  <span className="text-sm font-normal text-muted-foreground">
+                    {countLabel(list.length, "problem")}
+                  </span>
+                </Link>
               </li>
             ))}
           </ul>

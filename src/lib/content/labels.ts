@@ -6,6 +6,20 @@ const difficultyLabels = {
   advanced: "Advanced",
 } as const;
 
+const codingDifficultyLabels = {
+  easy: "Easy",
+  medium: "Medium",
+  hard: "Hard",
+} as const;
+
+const itemTypeLabels = {
+  lesson: "Lesson",
+  problem: "Problem",
+  "coding-problem": "Coding problem",
+} as const;
+
+const codeLanguageLabels = { cpp: "C++", python: "Python" } as const;
+
 const seniorityLabels = { senior: "Senior", staff: "Staff" } as const;
 
 const lessonKindLabels = {
@@ -22,6 +36,20 @@ const statusLabels = {
 
 export function difficultyLabel(value: keyof typeof difficultyLabels) {
   return difficultyLabels[value];
+}
+
+export function codingDifficultyLabel(
+  value: keyof typeof codingDifficultyLabels,
+) {
+  return codingDifficultyLabels[value];
+}
+
+export function itemTypeLabel(value: keyof typeof itemTypeLabels) {
+  return itemTypeLabels[value];
+}
+
+export function codeLanguageLabel(value: keyof typeof codeLanguageLabels) {
+  return codeLanguageLabels[value];
 }
 
 export function seniorityLabel(values: (keyof typeof seniorityLabels)[]) {

@@ -56,6 +56,10 @@ const textPairs: [string, string][] = [
   ["callout-tip", "muted"],
   ["callout-staff", "muted"],
   ["callout-mistake", "muted"],
+  ...["easy", "medium", "hard"].flatMap((level): [string, string][] => [
+    [`difficulty-${level}`, "background"],
+    [`difficulty-${level}`, "muted"],
+  ]),
   ...diagramRoles.map((role): [string, string] => [
     `diagram-${role}`,
     `diagram-${role}-subtle`,

@@ -2,6 +2,9 @@ import { describe, expect, it } from "vitest";
 
 import {
   categoryHref,
+  codingHref,
+  codingPatternHref,
+  codingProblemHref,
   conceptHref,
   itemHref,
   lessonHref,
@@ -33,5 +36,14 @@ describe("content URLs", () => {
     expect(
       itemHref({ type: "problem", category: "system-design", id: "chat" }),
     ).toBe("/system-design/problems/chat");
+    expect(itemHref({ type: "coding-problem", id: "two-sum" })).toBe(
+      "/coding/problems/two-sum",
+    );
+  });
+
+  it("builds coding URLs", () => {
+    expect(codingHref).toBe("/coding");
+    expect(codingPatternHref("two-pointers")).toBe("/coding#two-pointers");
+    expect(codingProblemHref("two-sum")).toBe("/coding/problems/two-sum");
   });
 });

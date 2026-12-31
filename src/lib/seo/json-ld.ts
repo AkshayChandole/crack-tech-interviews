@@ -7,7 +7,7 @@ interface ArticleInput {
   updated: string;
   authors: string[];
   difficulty: string;
-  type: "lesson" | "problem";
+  type: "lesson" | "problem" | "coding-problem";
 }
 
 export function articleJsonLd(item: ArticleInput, siteName: string) {
@@ -20,10 +20,11 @@ export function articleJsonLd(item: ArticleInput, siteName: string) {
     dateModified: item.updated,
     author: item.authors.map((name) => ({ "@type": "Person", name })),
     publisher: { "@type": "Organization", name: siteName },
-    proficiencyLevel:
-      item.difficulty === "foundational" ? "Beginner" : "Expert",
+    proficiencyLevel: ["foundational", "easy"].includes(item.difficulty)
+      ? "Beginner"
+      : "Expert",
     learningResourceType:
-      item.type === "problem" ? "Practice problem" : "Lesson",
+      item.type === "lesson" ? "Lesson" : "Practice problem",
   };
 }
 

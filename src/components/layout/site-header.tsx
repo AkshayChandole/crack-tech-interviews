@@ -17,22 +17,22 @@ export function SiteHeader() {
         <Wordmark />
         <MainNav
           items={siteConfig.nav}
-          className="hidden items-center gap-1 md:flex"
+          className="hidden items-center gap-1 lg:flex"
         />
         <div className="ml-auto flex items-center gap-2">
           <SearchPalette />
-          {/* Below md, bookmarks and the theme toggle move into the menu. */}
+          {/* Below lg, bookmarks and the theme toggle move into the menu. */}
           <Button
             variant="ghost"
             size="icon-sm"
             asChild
-            className="hidden md:inline-flex"
+            className="hidden lg:inline-flex"
           >
             <Link href="/bookmarks" aria-label="Bookmarks" title="Bookmarks">
               <Bookmark aria-hidden="true" />
             </Link>
           </Button>
-          <div className="hidden md:block">
+          <div className="hidden lg:block">
             <ThemeToggle />
           </div>
           <MobileNav />

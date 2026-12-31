@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 
 const lesson = "/system-design/load-balancing";
 const problem = "/system-design/problems/url-shortener";
+const codingProblem = "/coding/problems/two-sum";
 
 test("home page loads with the site navigation", async ({ page }) => {
   await page.goto("/");
@@ -16,7 +17,12 @@ test("landing hero plays the scenario on its own", async ({ page }) => {
 });
 
 test("unknown URLs return a real 404", async ({ request, page }) => {
-  for (const path of ["/system-design/typo", "/nope", "/concepts/nope"]) {
+  for (const path of [
+    "/system-design/typo",
+    "/nope",
+    "/concepts/nope",
+    "/coding/problems/nope",
+  ]) {
     expect((await request.get(path)).status()).toBe(404);
   }
   await page.goto("/system-design/typo");
@@ -112,4 +118,54 @@ test("mobile menu opens the site navigation @mobile", async ({ page }) => {
     .getByRole("button", { name: "Dark theme" })
     .click();
   await expect(page.locator("html")).toHaveClass(/dark/);
+});
+
+test("coding hub groups problems by pattern and filters them", async ({
+  page,
+}) => {
+  await page.goto("/coding");
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Coding" }),
+  ).toBeVisible();
+  await expect(
+    page
+      .getByRole("region", { name: "Hashing" })
+      .getByRole("link", { name: /Two Sum/ }),
+  ).toBeVisible();
+  await page.getByRole("searchbox", { name: "Filter problems" }).fill("rain");
+  await expect(page.getByText("1 problem", { exact: true })).toBeVisible();
+  await expect(page.getByRole("link", { name: /Two Sum/ })).toHaveCount(0);
+});
+
+test("coding solutions switch languages and remember the choice", async ({
+  page,
+}) => {
+  await page.goto(codingProblem);
+  // Think-first prompts are on by default, so code starts collapsed.
+  await page.getByRole("button", { name: "Show code" }).first().click();
+  const solution = page.getByRole("figure", { name: /Check every pair/ });
+  await expect(
+    solution.getByRole("tab", { name: "C++", selected: true }),
+  ).toBeVisible();
+  await expect(solution.getByRole("tabpanel")).toContainText("vector<int>");
+
+  await solution.getByRole("tab", { name: "Python" }).click();
+  await expect(solution.getByRole("tabpanel")).toContainText("def twoSum");
+
+  await page.reload();
+  await page.getByRole("button", { name: "Show code" }).first().click();
+  await expect(
+    page
+      .getByRole("figure", { name: /Check every pair/ })
+      .getByRole("tab", { name: "Python", selected: true }),
+  ).toBeVisible();
+});
+
+test("coding problem fits a phone screen @mobile", async ({ page }) => {
+  await page.goto(codingProblem);
+  await page.getByRole("button", { name: "Show code" }).first().click();
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(0);
 });

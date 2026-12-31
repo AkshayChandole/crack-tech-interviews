@@ -51,6 +51,11 @@ jobs:
       - name: Unit tests
         run: pnpm test
 
+      # Compiles and runs every coding solution (C++ and Python) against its
+      # tests. The runner image ships g++ and Python 3.
+      - name: Solution tests
+        run: pnpm test:solutions
+
       # Include drafts so every lesson is rendered, catching MDX errors
       # (e.g. an unregistered component) before content is published.
       - name: Build

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import type { Lesson, Problem } from "#site/content";
+import type { CodingProblem, Lesson, Problem } from "#site/content";
 import { createContentQueries } from "@/lib/content/queries";
 import {
   articleJsonLd,
@@ -85,6 +85,36 @@ const source = {
   ],
   diagrams: [],
   scenarios: [],
+  codingProblems: (["published", "draft"] as const).map(
+    (status) =>
+      ({
+        id: status === "published" ? "two-sum" : "coding-draft",
+        type: "coding-problem",
+        title: "Two Sum",
+        summary: "x",
+        difficulty: "easy",
+        pattern: "hashing",
+        tags: [],
+        leetcode: { number: 1, url: "https://leetcode.com/problems/two-sum/" },
+        approaches: [],
+        related: [],
+        status,
+        authors: ["akshay"],
+        updated: "2026-12-31",
+        toc: [],
+        metadata: { readingTime: 1, wordCount: 1 },
+        body: "",
+      }) satisfies CodingProblem,
+  ),
+  codingPatterns: [
+    {
+      id: "hashing",
+      title: "Hashing",
+      summary: "x",
+      problems: ["two-sum", "coding-draft"],
+    },
+  ],
+  codingTrack: { title: "Coding", summary: "x", patterns: ["hashing"] },
 };
 
 describe("buildSitemap", () => {
@@ -102,6 +132,8 @@ describe("buildSitemap", () => {
       "https://example.com/system-design/problems",
       "https://example.com/system-design/sharding",
       "https://example.com/system-design/problems/chat",
+      "https://example.com/coding",
+      "https://example.com/coding/problems/two-sum",
       "https://example.com/concepts/quorum",
       "https://example.com/paths/staff",
     ]);
@@ -109,6 +141,9 @@ describe("buildSitemap", () => {
 
   it("leaves out drafts", () => {
     expect(urls).not.toContain("https://example.com/system-design/draft");
+    expect(urls).not.toContain(
+      "https://example.com/coding/problems/coding-draft",
+    );
   });
 });
 

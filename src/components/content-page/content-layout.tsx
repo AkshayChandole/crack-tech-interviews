@@ -21,7 +21,7 @@ export function ContentLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[16rem_minmax(0,1fr)] xl:grid-cols-[16rem_minmax(0,1fr)_14rem]">
+    <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)] gap-10 px-4 sm:px-6 lg:grid-cols-[16rem_minmax(0,1fr)] xl:grid-cols-[16rem_minmax(0,1fr)_14rem]">
       <ReadingProgress targetId="content-article" />
 
       {/* Sticky below the 3.5rem header; scrolls on its own when long. */}

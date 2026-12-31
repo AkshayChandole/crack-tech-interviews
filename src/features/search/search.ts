@@ -4,7 +4,7 @@ import MiniSearch from "minisearch";
 // (see app/search-index.json/route.ts), so it only contains visible content.
 export interface SearchDocument {
   id: string;
-  type: "lesson" | "problem" | "concept";
+  type: "lesson" | "problem" | "coding-problem" | "concept";
   title: string;
   summary: string;
   href: string;

@@ -1,14 +1,8 @@
 "use client";
 
-import {
-  useEffect,
-  useId,
-  useRef,
-  useState,
-  useSyncExternalStore,
-} from "react";
+import { useEffect, useId, useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
-import { BookOpen, Lightbulb, Puzzle, Search } from "lucide-react";
+import { BookOpen, Code, Lightbulb, Puzzle, Search } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -26,8 +20,18 @@ import {
   type SearchResult,
 } from "./search";
 
-const typeIcons = { lesson: BookOpen, problem: Puzzle, concept: Lightbulb };
-const typeLabels = { lesson: "Lesson", problem: "Problem", concept: "Concept" };
+const typeIcons = {
+  lesson: BookOpen,
+  problem: Puzzle,
+  "coding-problem": Code,
+  concept: Lightbulb,
+};
+const typeLabels = {
+  lesson: "Lesson",
+  problem: "Problem",
+  "coding-problem": "Coding problem",
+  concept: "Concept",
+};
 
 // The index downloads the first time the palette opens, then stays in memory.
 let indexPromise: Promise<ReturnType<typeof createSearchIndex>> | undefined;

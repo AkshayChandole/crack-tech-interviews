@@ -1,5 +1,10 @@
 import type { SearchDocument } from "@/features/search/search";
-import { conceptHref, content, itemHref } from "@/lib/content";
+import {
+  codingProblemHref,
+  conceptHref,
+  content,
+  itemHref,
+} from "@/lib/content";
 
 // Search index, prerendered at build time as a static JSON file. Built from
 // the query layer, so drafts are only included where drafts are visible.
@@ -23,6 +28,23 @@ export function GET() {
         ...entry.items.map((child) => child.title),
       ]),
       terms: item.tags,
+    })),
+    ...content.getCodingProblems().map((problem) => ({
+      id: problem.id,
+      type: "coding-problem" as const,
+      title: problem.title,
+      summary: problem.summary,
+      href: codingProblemHref(problem.id),
+      // Approach names ("One-pass hash map") are useful search terms; section
+      // headings are the same on every coding problem, so they're left out.
+      headings: problem.approaches.map((approach) => approach.name),
+      terms: [
+        ...new Set([
+          ...problem.tags,
+          problem.pattern,
+          `leetcode ${problem.leetcode.number}`,
+        ]),
+      ],
     })),
     ...content.getConcepts().map((concept) => ({
       id: concept.id,

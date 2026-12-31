@@ -45,6 +45,9 @@
   --color-callout-tip: var(--callout-tip);
   --color-callout-staff: var(--callout-staff);
   --color-callout-mistake: var(--callout-mistake);
+  --color-difficulty-easy: var(--difficulty-easy);
+  --color-difficulty-medium: var(--difficulty-medium);
+  --color-difficulty-hard: var(--difficulty-hard);
 
   --color-diagram-client: var(--diagram-client);
   --color-diagram-client-subtle: var(--diagram-client-subtle);

@@ -1,5 +1,8 @@
 import type {
   Category,
+  CodingPattern,
+  CodingProblem,
+  CodingTrack,
   Concept,
   Diagram,
   Lesson,
@@ -23,6 +26,9 @@ export interface ContentSource {
   categories: Category[];
   diagrams: Diagram[];
   scenarios: Scenario[];
+  codingProblems: CodingProblem[];
+  codingPatterns: CodingPattern[];
+  codingTrack: CodingTrack;
 }
 
 export interface QueryOptions {
@@ -40,11 +46,16 @@ export interface PathWithItems {
   groups: { title: string; items: Item[] }[];
 }
 
+export interface PatternWithProblems {
+  pattern: CodingPattern;
+  problems: CodingProblem[];
+}
+
 export function createContentQueries(
   source: ContentSource,
   { includeDrafts }: QueryOptions,
 ) {
-  const isVisible = (item: Item) =>
+  const isVisible = (item: { status: Item["status"] }) =>
     includeDrafts || item.status === "published";
 
   const lessonsById = new Map(source.lessons.map((l) => [l.id, l]));
@@ -57,6 +68,32 @@ export function createContentQueries(
   const pathsById = new Map(source.paths.map((p) => [p.id, p]));
   const diagramsById = new Map(source.diagrams.map((d) => [d.id, d]));
   const scenariosById = new Map(source.scenarios.map((s) => [s.id, s]));
+  const codingProblemsById = new Map(
+    source.codingProblems.map((p) => [p.id, p]),
+  );
+  const codingPatternsById = new Map(
+    source.codingPatterns.map((p) => [p.id, p]),
+  );
+
+  const getCodingProblem = (id: string): CodingProblem | undefined => {
+    const problem = codingProblemsById.get(id);
+    return problem && isVisible(problem) ? problem : undefined;
+  };
+
+  // Patterns in track order with their visible problems; empty ones are hidden.
+  const getCodingPatterns = (): PatternWithProblems[] =>
+    source.codingTrack.patterns.flatMap((patternId) => {
+      const pattern = codingPatternsById.get(patternId);
+      if (!pattern) return [];
+      const problems = pattern.problems.flatMap(
+        (id) => getCodingProblem(id) ?? [],
+      );
+      return problems.length > 0 ? [{ pattern, problems }] : [];
+    });
+
+  // All visible coding problems in hub order.
+  const getCodingProblems = (): CodingProblem[] =>
+    getCodingPatterns().flatMap(({ problems }) => problems);
 
   // Lessons and problems share one id namespace (enforced by validate.ts).
   const getItem = (id: string): Item | undefined => {
@@ -162,6 +199,28 @@ export function createContentQueries(
 
     getDiagram: (id: string): Diagram | undefined => diagramsById.get(id),
     getScenario: (id: string): Scenario | undefined => scenariosById.get(id),
+
+    getCodingTrack: (): CodingTrack => source.codingTrack,
+    getCodingPattern: (id: string): CodingPattern | undefined =>
+      codingPatternsById.get(id),
+    getCodingPatterns,
+    getCodingProblems,
+    getCodingProblem,
+    getCodingProblemsByIds: (ids: string[]): CodingProblem[] =>
+      ids.flatMap((id) => getCodingProblem(id) ?? []),
+
+    // Previous and next coding problem in hub order, across patterns.
+    getCodingProblemNeighbors: (id: string) => {
+      const problems = getCodingProblems();
+      const index = problems.findIndex((problem) => problem.id === id);
+      return {
+        previous: index > 0 ? problems[index - 1] : undefined,
+        next:
+          index >= 0 && index < problems.length - 1
+            ? problems[index + 1]
+            : undefined,
+      };
+    },
 
     getPaths: (): Path[] => source.paths,
     getPath: (id: string): PathWithItems | undefined => {
